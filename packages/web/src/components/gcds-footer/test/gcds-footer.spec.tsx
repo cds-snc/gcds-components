@@ -242,7 +242,7 @@ describe('gcds-footer', () => {
       html: `<gcds-footer display="compact" lang="fr"></gcds-footer>`,
     });
     expect(page.root).toEqualHtml(`
-      <gcds-footer role="contentinfo" display="compact" lang="fr" aria-label="Footer">
+      <gcds-footer role="contentinfo" display="compact" lang="fr" aria-label="Pied de page">
         <mock:shadow-root>
           <gcds-sr-only tag="h2">À propos de ce site</gcds-sr-only>
           <div class="gcds-footer__sub">
@@ -295,7 +295,7 @@ describe('gcds-footer', () => {
       html: `<gcds-footer display="full" lang="fr"></gcds-footer>`,
     });
     expect(page.root).toEqualHtml(`
-      <gcds-footer role="contentinfo" display="full" lang="fr" aria-label="Footer">
+      <gcds-footer role="contentinfo" display="full" lang="fr" aria-label="Pied de page">
         <mock:shadow-root>
           <gcds-sr-only tag="h2">À propos de ce site</gcds-sr-only>
           <div class="gcds-footer__main">
@@ -727,5 +727,14 @@ describe('gcds-footer', () => {
         </mock:shadow-root>
       </gcds-footer>
     `);
+  });
+
+  it('labels the footer landmark in French when the page is in French', async () => {
+    const page = await newSpecPage({
+      components: [GcdsFooter],
+      html: `<div lang="fr"><gcds-footer></gcds-footer></div>`,
+    });
+    const footer = page.body.querySelector('gcds-footer');
+    expect(footer.getAttribute('aria-label')).toBe('Pied de page');
   });
 });

@@ -164,7 +164,7 @@ export class GcdsFooter {
     let subLinkCount = 0;
 
     return (
-      <Host role="contentinfo" aria-label="Footer">
+      <Host role="contentinfo" aria-label={I18N[lang].label}>
         <gcds-sr-only tag="h2">{I18N[lang].about}</gcds-sr-only>
         {contextualLinksObject && contextualHeading && (
           <div class="gcds-footer__contextual">
