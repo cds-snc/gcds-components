@@ -148,6 +148,11 @@ export class GcdsInput {
   @Watch('value')
   watchValue(val) {
     this.internals.setFormValue(val ? val : null);
+
+    if (this.shadowElement && this.shadowElement.value !== (val ?? '')) {
+      this.shadowElement.value = val ?? '';
+      this.updateValidity();
+    }
   }
 
   /**
