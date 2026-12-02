@@ -1428,6 +1428,14 @@ export namespace Components {
           * @default 'regular'
          */
         "size"?: 'regular' | 'small';
+        /**
+          * Sets the preferred side for the tooltip shown when the tag text is truncated. The tooltip moves to another side if there is not enough room.
+          * @default 'top'
+         */
+        "tooltipPosition"?: | 'top'
+    | 'right'
+    | 'bottom'
+    | 'left';
     }
     /**
      * Text is a styled and formatted paragraph that displays written content in an accessible way and matches Canada.ca typography styles.
@@ -4075,6 +4083,14 @@ declare namespace LocalJSX {
           * @default 'regular'
          */
         "size"?: 'regular' | 'small';
+        /**
+          * Sets the preferred side for the tooltip shown when the tag text is truncated. The tooltip moves to another side if there is not enough room.
+          * @default 'top'
+         */
+        "tooltipPosition"?: | 'top'
+    | 'right'
+    | 'bottom'
+    | 'left';
     }
     /**
      * Text is a styled and formatted paragraph that displays written content in an accessible way and matches Canada.ca typography styles.
@@ -4610,6 +4626,10 @@ declare namespace LocalJSX {
     | 'red'
     | 'yellow';
         "size": 'regular' | 'small';
+        "tooltipPosition": | 'top'
+    | 'right'
+    | 'bottom'
+    | 'left';
     }
     interface GcdsTextAttributes {
         "textRole": 'light' | 'primary' | 'secondary';

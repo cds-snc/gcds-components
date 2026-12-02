@@ -5864,6 +5864,29 @@
                   "name": "small"
                 }
               ]
+            },
+            {
+              "name": "tooltip-position",
+              "description": "Sets the preferred side for the tooltip shown when the tag text is truncated.\nThe tooltip moves to another side if there is not enough room.",
+              "default": "'top'",
+              "value": {
+                "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+                "required": true
+              },
+              "values": [
+                {
+                  "name": "bottom"
+                },
+                {
+                  "name": "left"
+                },
+                {
+                  "name": "right"
+                },
+                {
+                  "name": "top"
+                }
+              ]
             }
           ],
           "slots": [],
@@ -5880,6 +5903,12 @@
                 "description": "Sets the size of the tag.",
                 "type": "\"regular\" | \"small\"",
                 "default": "'regular'"
+              },
+              {
+                "name": "tooltipPosition",
+                "description": "Sets the preferred side for the tooltip shown when the tag text is truncated.\nThe tooltip moves to another side if there is not enough room.",
+                "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+                "default": "'top'"
               }
             ],
             "events": []

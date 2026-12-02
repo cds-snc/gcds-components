@@ -1,4 +1,4 @@
-@layer reset, default, color, size;
+@layer reset, default, color, size, truncated, focus, tooltip;
 
 @layer reset {
   :host {
@@ -122,6 +122,142 @@
         padding: var(--gcds-tag-padding-small-mobile);
         gap: var(--gcds-tag-gap-small-mobile);
       }
+    }
+  }
+}
+
+@layer truncated {
+  :host .gcds-tag.is-truncated .gcds-tag-text {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-thickness: var(--gcds-tag-truncated-decoration-thickness);
+    text-underline-offset: var(--gcds-tag-truncated-underline-offset);
+  }
+}
+
+@layer focus {
+  :host .gcds-tag:focus-visible {
+    background-color: var(--gcds-tag-focus-background);
+    color: var(--gcds-tag-focus-text);
+    outline: var(--gcds-tag-focus-outline-width) solid
+      var(--gcds-tag-focus-background);
+    outline-offset: var(--gcds-tag-focus-outline-offset);
+    box-shadow: var(--gcds-tag-focus-box-shadow);
+
+    &::before {
+      background-color: var(--gcds-tag-focus-dot);
+    }
+  }
+}
+
+@layer tooltip {
+  /* Override popover defaults; position is set in JS */
+  :host .gcds-tag-tooltip {
+    --tooltip-space: calc(
+      var(--gcds-tag-tooltip-arrow-height) + var(--gcds-tag-tooltip-offset)
+    );
+    /* Arrow overlaps the bubble by 1px to avoid a hairline gap */
+    --tooltip-arrow-overlap: 1px;
+
+    display: none;
+    position: fixed;
+    inset: auto;
+    box-sizing: border-box;
+    width: max-content;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    overflow: visible;
+
+    /* Reserve space for the arrow + offset. Also keeps hover active between the tag and the tooltip */
+    &.position-top {
+      padding-block-end: var(--tooltip-space);
+    }
+
+    &.position-bottom {
+      padding-block-start: var(--tooltip-space);
+    }
+
+    &.position-left {
+      padding-inline-end: var(--tooltip-space);
+    }
+
+    &.position-right {
+      padding-inline-start: var(--tooltip-space);
+    }
+
+    &.is-open {
+      display: block;
+    }
+
+    .gcds-tag-tooltip-bubble {
+      display: block;
+      position: relative;
+      box-sizing: border-box;
+      max-width: min(
+        var(--gcds-tag-tooltip-max-width),
+        calc(100vw - 1rem - var(--tooltip-space))
+      );
+      padding: var(--gcds-tag-tooltip-padding);
+      border-radius: var(--gcds-tag-tooltip-border-radius);
+      background-color: var(--gcds-tag-tooltip-background);
+      color: var(--gcds-tag-tooltip-text);
+      font: var(--gcds-tag-tooltip-font-desktop);
+      text-align: center;
+      overflow-wrap: anywhere;
+
+      @media only screen and (width < 48em) {
+        font: var(--gcds-tag-tooltip-font-mobile);
+      }
+
+      /* Arrow pointing at the tag */
+      &::after {
+        content: '';
+        position: absolute;
+        background-color: var(--gcds-tag-tooltip-background);
+      }
+    }
+
+    &.position-top .gcds-tag-tooltip-bubble::after,
+    &.position-bottom .gcds-tag-tooltip-bubble::after {
+      left: var(--tooltip-arrow-x, 50%);
+      width: var(--gcds-tag-tooltip-arrow-width);
+      height: calc(
+        var(--gcds-tag-tooltip-arrow-height) + var(--tooltip-arrow-overlap)
+      );
+      transform: translateX(-50%);
+    }
+
+    &.position-left .gcds-tag-tooltip-bubble::after,
+    &.position-right .gcds-tag-tooltip-bubble::after {
+      top: var(--tooltip-arrow-y, 50%);
+      width: calc(
+        var(--gcds-tag-tooltip-arrow-height) + var(--tooltip-arrow-overlap)
+      );
+      height: var(--gcds-tag-tooltip-arrow-width);
+      transform: translateY(-50%);
+    }
+
+    &.position-top .gcds-tag-tooltip-bubble::after {
+      top: calc(100% - var(--tooltip-arrow-overlap));
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    &.position-bottom .gcds-tag-tooltip-bubble::after {
+      bottom: calc(100% - var(--tooltip-arrow-overlap));
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+
+    &.position-left .gcds-tag-tooltip-bubble::after {
+      left: calc(100% - var(--tooltip-arrow-overlap));
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
+
+    &.position-right .gcds-tag-tooltip-bubble::after {
+      right: calc(100% - var(--tooltip-arrow-overlap));
+      clip-path: polygon(100% 0, 0 50%, 100% 100%);
     }
   }
 }

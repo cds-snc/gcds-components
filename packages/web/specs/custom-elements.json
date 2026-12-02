@@ -7307,6 +7307,15 @@
               },
               "default": "'regular'",
               "fieldName": "size"
+            },
+            {
+              "name": "tooltip-position",
+              "description": "Sets the preferred side for the tooltip shown when the tag text is truncated.\nThe tooltip moves to another side if there is not enough room.",
+              "type": {
+                "text": "\"bottom\" | \"left\" | \"right\" | \"top\""
+              },
+              "default": "'top'",
+              "fieldName": "tooltipPosition"
             }
           ],
           "members": [
@@ -7329,12 +7338,22 @@
               },
               "default": "'regular'",
               "attribute": "size"
+            },
+            {
+              "kind": "field",
+              "name": "tooltipPosition",
+              "description": "Sets the preferred side for the tooltip shown when the tag text is truncated.\nThe tooltip moves to another side if there is not enough room.",
+              "type": {
+                "text": "\"bottom\" | \"left\" | \"right\" | \"top\""
+              },
+              "default": "'top'",
+              "attribute": "tooltip-position"
             }
           ],
           "slots": [
             {
               "name": "default",
-              "description": "Slot for the tag text. Text longer than 20 characters is truncated with an ellipsis."
+              "description": "Slot for the tag text. Text longer than 20 characters is truncated\nwith an ellipsis and the full text is shown in a tooltip."
             }
           ]
         }

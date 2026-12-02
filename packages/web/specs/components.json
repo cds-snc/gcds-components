@@ -11870,12 +11870,12 @@
       "filePath": "src/components/gcds-tag/gcds-tag.tsx",
       "encapsulation": "shadow",
       "tag": "gcds-tag",
-      "readme": "# gcds-tag\n\n\n",
+      "readme": "# gcds-tag\n",
       "docs": "A tag is a static label used to categorize, identify, or describe content.",
       "docsTags": [
         {
           "name": "slot",
-          "text": "default - Slot for the tag text. Text longer than 20 characters is truncated with an ellipsis."
+          "text": "default - Slot for the tag text. Text longer than 20 characters is truncated\nwith an ellipsis and the full text is shown in a tooltip."
         }
       ],
       "usage": {},
@@ -11963,16 +11963,103 @@
           "required": false,
           "getter": false,
           "setter": false
+        },
+        {
+          "name": "tooltipPosition",
+          "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+          "complexType": {
+            "original": "| 'top'\n    | 'right'\n    | 'bottom'\n    | 'left'",
+            "resolved": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "tooltip-position",
+          "reflectToAttr": false,
+          "docs": "Sets the preferred side for the tooltip shown when the tag text is truncated.\nThe tooltip moves to another side if there is not enough room.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "'top'"
+            }
+          ],
+          "default": "'top'",
+          "values": [
+            {
+              "value": "bottom",
+              "type": "string"
+            },
+            {
+              "value": "left",
+              "type": "string"
+            },
+            {
+              "value": "right",
+              "type": "string"
+            },
+            {
+              "value": "top",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
         }
       ],
       "methods": [],
       "events": [],
-      "listeners": [],
+      "listeners": [
+        {
+          "event": "pointerenter",
+          "capture": false,
+          "passive": true
+        },
+        {
+          "event": "pointerleave",
+          "capture": false,
+          "passive": true
+        },
+        {
+          "event": "pointerdown",
+          "capture": false,
+          "passive": true
+        },
+        {
+          "event": "pointerup",
+          "capture": false,
+          "passive": true
+        },
+        {
+          "event": "pointerdown",
+          "target": "document",
+          "capture": false,
+          "passive": true
+        },
+        {
+          "event": "keydown",
+          "target": "document",
+          "capture": false,
+          "passive": false
+        },
+        {
+          "event": "scroll",
+          "target": "document",
+          "capture": true,
+          "passive": true
+        },
+        {
+          "event": "resize",
+          "target": "window",
+          "capture": false,
+          "passive": true
+        }
+      ],
       "styles": [],
       "slots": [
         {
           "name": "default",
-          "docs": "Slot for the tag text. Text longer than 20 characters is truncated with an ellipsis."
+          "docs": "Slot for the tag text. Text longer than 20 characters is truncated\nwith an ellipsis and the full text is shown in a tooltip."
         }
       ],
       "parts": [],

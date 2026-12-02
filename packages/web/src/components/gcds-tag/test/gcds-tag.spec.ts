@@ -88,6 +88,14 @@ describe('gcds-tag', () => {
     );
   });
 
+  it('falls back to top for an invalid tooltip position', async () => {
+    const { root } = await newSpecPage({
+      components: [GcdsTag],
+      html: `<gcds-tag tooltip-position="middle">Tag text</gcds-tag>`,
+    });
+    expect(root.tooltipPosition).toBe('top');
+  });
+
   it('updates classes when props change', async () => {
     const page = await newSpecPage({
       components: [GcdsTag],

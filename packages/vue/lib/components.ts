@@ -634,7 +634,8 @@ export const GcdsTable: StencilVueComponent<JSX.GcdsTable> = /*@__PURE__*/ defin
 
 export const GcdsTag: StencilVueComponent<JSX.GcdsTag> = /*@__PURE__*/ defineContainer<JSX.GcdsTag>('gcds-tag', defineGcdsTag, [
   'color',
-  'size'
+  'size',
+  'tooltipPosition'
 ]);
 
 
