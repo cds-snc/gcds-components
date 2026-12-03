@@ -1,6 +1,6 @@
 {
-  "packages/angular": "1.7.1",
-  "packages/react": "1.7.1",
-  "packages/vue": "1.7.1",
-  "packages/web": "1.7.1"
+  "packages/angular": "1.7.2",
+  "packages/react": "1.7.2",
+  "packages/vue": "1.7.2",
+  "packages/web": "1.7.2"
 }
