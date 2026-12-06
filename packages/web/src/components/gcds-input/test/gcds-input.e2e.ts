@@ -48,6 +48,40 @@ test.describe('gcds-input', () => {
     expect(errorMessage).toEqual('');
   });
 
+  test('submits a required input after browser state restoration', async ({
+    page,
+  }) => {
+    const element = page.locator('gcds-input');
+    await expect(element).toHaveClass('hydrated');
+
+    await element.evaluate(el => {
+      const input = el as HTMLGcdsInputElement & {
+        formStateRestoreCallback(state: string, mode: 'restore'): void;
+      };
+      input.formStateRestoreCallback('Ottawa', 'restore');
+    });
+
+    await expect(element.locator('input')).toHaveValue('Ottawa');
+
+    const submittedValue = await page.locator('form').evaluate(el => {
+      const form = el as HTMLFormElement;
+      let value: FormDataEntryValue | null = null;
+
+      form.addEventListener(
+        'submit',
+        event => {
+          event.preventDefault();
+          value = new FormData(form).get('example-default');
+        },
+        { once: true },
+      );
+      form.requestSubmit();
+      return value;
+    });
+
+    expect(submittedValue).toBe('Ottawa');
+  });
+
   test('Validation - custom validation', async ({ page }) => {
     const element = page.locator('gcds-input');
 
