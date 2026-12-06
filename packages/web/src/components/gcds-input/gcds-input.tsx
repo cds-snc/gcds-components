@@ -470,9 +470,15 @@ export class GcdsInput {
     }
   }
 
-  formStateRestoreCallback(state) {
+  formStateRestoreCallback(state: string) {
     this.internals.setFormValue(state);
     this.value = state;
+
+    // Refresh form validity before Stencil renders the restored value.
+    if (this.shadowElement) {
+      this.shadowElement.value = state;
+      this.updateValidity();
+    }
   }
 
   /**
