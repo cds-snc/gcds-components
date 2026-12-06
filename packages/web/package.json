@@ -50,7 +50,7 @@
   },
   "dependencies": {
     "@tanstack/table-core": "^8.21.3",
-    "dompurify": "^3.4.17"
+    "dompurify": "^3.5.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",
