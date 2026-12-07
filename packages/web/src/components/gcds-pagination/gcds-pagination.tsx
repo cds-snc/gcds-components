@@ -156,14 +156,16 @@ export class GcdsPagination {
             .replace('{total}', this.totalPages)
             .replace('{label}', this.label)
         : end == 'next'
-          ? `${I18N[this.lang].nextPage}: ${I18N[this.lang].pageNumberOf
+          ? `${I18N[this.lang].next}${I18N[this.lang].labelSeparator}${I18N[
+              this.lang
+            ].pageNumberOfTotal
               .replace('{#}', ++page)
-              .replace('{total}', this.totalPages)
-              .replace('{label}', this.label)}`
-          : `${I18N[this.lang].previousPage}: ${I18N[this.lang].pageNumberOf
+              .replace('{total}', this.totalPages)}`
+          : `${I18N[this.lang].previous}${I18N[this.lang].labelSeparator}${I18N[
+              this.lang
+            ].pageNumberOfTotal
               .replace('{#}', --page)
-              .replace('{total}', this.totalPages)
-              .replace('{label}', this.label)}`,
+              .replace('{total}', this.totalPages)}`,
       'onBlur': () => this.gcdsBlur.emit(),
       'onFocus': () => this.gcdsFocus.emit(),
       'onClick': e => emitEvent(e, this.gcdsClick, { page: page, href }),
@@ -185,7 +187,7 @@ export class GcdsPagination {
                   : 'gcds-pagination-end-button-mobile'
               }
             >
-              <span>{I18N[this.lang].listNext}</span>
+              <span>{I18N[this.lang].next}</span>
               <gcds-icon margin-left="150" name="chevron-right"></gcds-icon>
             </a>
           ) : (
@@ -198,11 +200,7 @@ export class GcdsPagination {
               }
             >
               <gcds-icon margin-right="150" name="chevron-left"></gcds-icon>
-              <span>
-                {mobile
-                  ? I18N[this.lang].previousMobile
-                  : I18N[this.lang].listPrevious}
-              </span>
+              <span>{I18N[this.lang].previous}</span>
             </a>
           )}
         </li>
@@ -396,8 +394,10 @@ export class GcdsPagination {
                   <a
                     href={previousHref}
                     tabindex={0}
-                    aria-label={`${I18N[lang].previousPage}${
-                      previousLabel ? `: ${previousLabel}` : ''
+                    aria-label={`${I18N[lang].previous}${
+                      previousLabel
+                        ? `${I18N[lang].labelSeparator}${previousLabel}`
+                        : ''
                     }`}
                     onBlur={() => this.gcdsBlur.emit()}
                     onFocus={() => this.gcdsFocus.emit()}
@@ -420,8 +420,10 @@ export class GcdsPagination {
                   <a
                     href={nextHref}
                     tabindex={0}
-                    aria-label={`${I18N[lang].nextPage}${
-                      nextLabel ? `: ${nextLabel}` : ''
+                    aria-label={`${I18N[lang].next}${
+                      nextLabel
+                        ? `${I18N[lang].labelSeparator}${nextLabel}`
+                        : ''
                     }`}
                     onBlur={() => this.gcdsBlur.emit()}
                     onFocus={() => this.gcdsFocus.emit()}
