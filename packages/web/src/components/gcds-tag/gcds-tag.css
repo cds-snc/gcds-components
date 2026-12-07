@@ -127,6 +127,10 @@
 }
 
 @layer truncated {
+  :host .gcds-tag.is-truncated {
+    cursor: help;
+  }
+
   :host .gcds-tag.is-truncated .gcds-tag-text {
     text-decoration-line: underline;
     text-decoration-style: dotted;
