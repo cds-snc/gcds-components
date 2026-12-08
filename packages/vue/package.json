@@ -1,6 +1,6 @@
 {
   "name": "@gcds-core/components-vue",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "Vue wrapper for GC Design System components",
   "author": "Government of Canada / Gouvernement du Canada",
   "homepage": "https://design-system.canada.ca/",
@@ -31,7 +31,7 @@
     "url": "https://github.com/cds-snc/gcds-components"
   },
   "dependencies": {
-    "@gcds-core/components": "^1.7.0",
+    "@gcds-core/components": "^1.7.1",
     "@stencil/vue-output-target": "^0.13.1"
   },
   "devDependencies": {
@@ -39,7 +39,7 @@
     "@types/node": "^20.14.2",
     "@vitejs/plugin-vue": "^5.0.4",
     "@vue/compiler-dom": "^3.4.26",
-    "@vue/server-renderer": "^3.4.27",
+    "@vue/server-renderer": "^3.5.42",
     "vue": "^3.4.26"
   }
 }
