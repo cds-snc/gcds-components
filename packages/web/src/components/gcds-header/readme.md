@@ -57,6 +57,7 @@ graph TD;
   gcds-lang-toggle --> gcds-sr-only
   gcds-lang-toggle --> gcds-link
   gcds-signature --> gcds-sr-only
+  gcds-signature --> gcds-link
   style gcds-header fill:#26374a,stroke:#333,stroke-width:4px
 ```
 
