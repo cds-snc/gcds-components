@@ -22,6 +22,24 @@ test.describe('gcds-input', () => {
     expect(states).toEqual([false, true, false]);
   });
 
+  test('enforces length limits after programmatic value changes', async ({ page }) => {
+    const states = await page.evaluate(async () => {
+      const form = document.createElement('form');
+      form.innerHTML = '<gcds-input label="Name" input-id="name" minlength="2" maxlength="3" value="x"></gcds-input>';
+      document.body.append(form);
+      const input = form.querySelector('gcds-input');
+      await input.componentOnReady();
+
+      const validity = [form.checkValidity()];
+      for (const value of ['ab', 'a', 'abcd', 'abc', '']) {
+        input.value = value;
+        validity.push(form.checkValidity());
+      }
+      return validity;
+    });
+    expect(states).toEqual([false, true, false, false, true, true]);
+  });
+
   test('renders', async ({ page }) => {
     const element = page.locator('gcds-input');
 
