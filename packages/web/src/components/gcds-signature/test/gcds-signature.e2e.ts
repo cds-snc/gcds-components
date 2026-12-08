@@ -20,6 +20,31 @@ test.describe('gcds-signature', () => {
       await expect(signature).toHaveClass('hydrated');
     }
   });
+  test('Emits gcdsClick and click event', async ({ page }) => {
+    const signature = page.locator('gcds-signature').first();
+
+    // Wait for element to attach and become visible, allowing up to 10s
+    await signature.waitFor({ state: 'attached' });
+    await signature.waitFor({ state: 'visible' });
+    await signature.waitFor({ timeout: 10000 });
+
+    // Prevent page change
+    await signature.evaluate((el) => {
+      el.addEventListener('gcdsClick', (e) => {
+        e.preventDefault();
+      });
+    });
+
+    const gcdsClick = await page.spyOnEvent('gcdsClick');
+    const click = await page.spyOnEvent('click');
+
+    await page.locator('a').click();
+
+    await page.waitForChanges();
+
+    expect(gcdsClick).toHaveReceivedEvent();
+    expect(click).toHaveReceivedEvent();
+  });
 });
 
 /**

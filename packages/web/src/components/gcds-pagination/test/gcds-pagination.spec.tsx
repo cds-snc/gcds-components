@@ -21,7 +21,7 @@ describe('gcds-pagination', () => {
           <div class="gcds-pagination">
             <ul class="gcds-pagination-simple">
               <li class="gcds-pagination-simple-listitem">
-                <a aria-label="Previous page: Previous label" href="#previous" tabindex="0">
+                <a aria-label="Previous: Previous label" href="#previous" tabindex="0">
                   <gcds-icon margin-right="150" name="chevron-left" size="h6"></gcds-icon>
                   <div class="gcds-pagination-simple-text">
                     Previous
@@ -32,7 +32,7 @@ describe('gcds-pagination', () => {
                 </a>
               </li>
               <li class="gcds-pagination-simple-listitem">
-                <a aria-label="Next page: Next label" href="#next" tabindex="0">
+                <a aria-label="Next: Next label" href="#next" tabindex="0">
                   <gcds-icon margin-right="150" name="chevron-right" size="h6"></gcds-icon>
                   <div class="gcds-pagination-simple-text">
                     Next
@@ -66,7 +66,7 @@ describe('gcds-pagination', () => {
           <div class="gcds-pagination">
             <ul class="gcds-pagination-simple">
               <li class="gcds-pagination-simple-listitem">
-                <a aria-label="Previous page" href="#previous" tabindex="0">
+                <a aria-label="Previous" href="#previous" tabindex="0">
                   <gcds-icon margin-right="150" name="chevron-left" size="h6"></gcds-icon>
                   <div class="gcds-pagination-simple-text">
                     Previous
@@ -76,7 +76,7 @@ describe('gcds-pagination', () => {
                 </a>
               </li>
               <li class="gcds-pagination-simple-listitem">
-                <a aria-label="Next page" href="#next" tabindex="0">
+                <a aria-label="Next" href="#next" tabindex="0">
                   <gcds-icon margin-right="150" name="chevron-right" size="h6"></gcds-icon>
                   <div class="gcds-pagination-simple-text">
                     Next
@@ -111,7 +111,7 @@ describe('gcds-pagination', () => {
           <div class="gcds-pagination">
             <ul class="gcds-pagination-simple">
               <li class="gcds-pagination-simple-listitem">
-                <a aria-label="Page précédente: Previous label" href="#previous" tabindex="0">
+                <a aria-label="Précédent : Previous label" href="#previous" tabindex="0">
                   <gcds-icon margin-right="150" name="chevron-left" size="h6"></gcds-icon>
                   <div class="gcds-pagination-simple-text">
                   Précédent
@@ -122,7 +122,7 @@ describe('gcds-pagination', () => {
                 </a>
               </li>
               <li class="gcds-pagination-simple-listitem">
-                <a aria-label="Page suivante: Next label" href="#next" tabindex="0">
+                <a aria-label="Suivant : Next label" href="#next" tabindex="0">
                   <gcds-icon margin-right="150" name="chevron-right" size="h6"></gcds-icon>
                   <div class="gcds-pagination-simple-text">
                     Suivant
@@ -156,7 +156,7 @@ describe('gcds-pagination', () => {
           <div class="gcds-pagination">
             <ul class="gcds-pagination-simple">
               <li class="gcds-pagination-simple-listitem">
-                <a aria-label="Page précédente" href="#previous" tabindex="0">
+                <a aria-label="Précédent" href="#previous" tabindex="0">
                   <gcds-icon margin-right="150" name="chevron-left" size="h6"></gcds-icon>
                   <div class="gcds-pagination-simple-text">
                     Précédent
@@ -166,7 +166,7 @@ describe('gcds-pagination', () => {
                 </a>
               </li>
               <li class="gcds-pagination-simple-listitem">
-                <a aria-label="Page suivante" href="#next" tabindex="0">
+                <a aria-label="Suivant" href="#next" tabindex="0">
                   <gcds-icon margin-right="150" name="chevron-right" size="h6"></gcds-icon>
                   <div class="gcds-pagination-simple-text">
                     Suivant
@@ -201,7 +201,7 @@ describe('gcds-pagination', () => {
             <div>
               <ul class="gcds-pagination-list">
                 <li class="list-btn-prev">
-                  <a aria-label="Previous page: Page 4 of 9 of Search results" class="gcds-pagination-end-button" href="javascript:void(0)" tabindex="0">
+                  <a aria-label="Previous: Page 4 of 9" class="gcds-pagination-end-button" href="javascript:void(0)" tabindex="0">
                     <gcds-icon margin-right="150" name="chevron-left"></gcds-icon>
                     <span>Previous</span>
                   </a>
@@ -252,7 +252,7 @@ describe('gcds-pagination', () => {
                   </a>
                 </li>
                 <li class="list-btn-next">
-                  <a aria-label="Next page: Page 6 of 9 of Search results" class="gcds-pagination-end-button" href="javascript:void(0)" tabindex="0">
+                  <a aria-label="Next: Page 6 of 9" class="gcds-pagination-end-button" href="javascript:void(0)" tabindex="0">
                     <span>Next</span>
                     <gcds-icon margin-left="150" name="chevron-right"></gcds-icon>
                   </a>
@@ -260,13 +260,13 @@ describe('gcds-pagination', () => {
               </ul>
               <ul class="gcds-pagination-list-mobile-prevnext">
                 <li class="list-btn-prev">
-                  <a aria-label="Previous page: Page 4 of 9 of Search results" class="gcds-pagination-end-button-mobile" href="javascript:void(0)" tabindex="0">
+                  <a aria-label="Previous: Page 4 of 9" class="gcds-pagination-end-button-mobile" href="javascript:void(0)" tabindex="0">
                     <gcds-icon margin-right="150" name="chevron-left"></gcds-icon>
-                    <span>Prev</span>
+                    <span>Previous</span>
                   </a>
                 </li>
                 <li class="list-btn-next">
-                  <a aria-label="Next page: Page 6 of 9 of Search results" class="gcds-pagination-end-button-mobile" href="javascript:void(0)" tabindex="0">
+                  <a aria-label="Next: Page 6 of 9" class="gcds-pagination-end-button-mobile" href="javascript:void(0)" tabindex="0">
                     <span>Next</span>
                     <gcds-icon margin-left="150" name="chevron-right"></gcds-icon>
                   </a>
@@ -298,7 +298,7 @@ describe('gcds-pagination', () => {
             <div>
               <ul class="gcds-pagination-list">
                 <li class="list-btn-prev">
-                  <a aria-label="Previous page: Page 9 of 20 of Search results" class="gcds-pagination-end-button" href="javascript:void(0)" tabindex="0">
+                  <a aria-label="Previous: Page 9 of 20" class="gcds-pagination-end-button" href="javascript:void(0)" tabindex="0">
                     <gcds-icon margin-right="150" name="chevron-left"></gcds-icon>
                     <span>Previous</span>
                   </a>
@@ -349,7 +349,7 @@ describe('gcds-pagination', () => {
                   </a>
                 </li>
                 <li class="list-btn-next">
-                  <a aria-label="Next page: Page 11 of 20 of Search results" class="gcds-pagination-end-button" href="javascript:void(0)" tabindex="0">
+                  <a aria-label="Next: Page 11 of 20" class="gcds-pagination-end-button" href="javascript:void(0)" tabindex="0">
                     <span>Next</span>
                     <gcds-icon margin-left="150" name="chevron-right"></gcds-icon>
                   </a>
@@ -357,13 +357,13 @@ describe('gcds-pagination', () => {
               </ul>
               <ul class="gcds-pagination-list-mobile-prevnext">
                 <li class="list-btn-prev">
-                  <a aria-label="Previous page: Page 9 of 20 of Search results" class="gcds-pagination-end-button-mobile" href="javascript:void(0)" tabindex="0">
+                  <a aria-label="Previous: Page 9 of 20" class="gcds-pagination-end-button-mobile" href="javascript:void(0)" tabindex="0">
                     <gcds-icon margin-right="150" name="chevron-left"></gcds-icon>
-                    <span>Prev</span>
+                    <span>Previous</span>
                   </a>
                 </li>
                 <li class="list-btn-next">
-                  <a aria-label="Next page: Page 11 of 20 of Search results" class="gcds-pagination-end-button-mobile" href="javascript:void(0)" tabindex="0">
+                  <a aria-label="Next: Page 11 of 20" class="gcds-pagination-end-button-mobile" href="javascript:void(0)" tabindex="0">
                     <span>Next</span>
                     <gcds-icon margin-left="150" name="chevron-right"></gcds-icon>
                   </a>
@@ -395,9 +395,9 @@ describe('gcds-pagination', () => {
             <div>
               <ul class="gcds-pagination-list">
                 <li class="list-btn-prev">
-                  <a aria-label="Page précédente: Page 4 sur 9 des Search results" class="gcds-pagination-end-button" href="javascript:void(0)" tabindex="0">
+                  <a aria-label="Précédent : page 4 sur 9" class="gcds-pagination-end-button" href="javascript:void(0)" tabindex="0">
                     <gcds-icon margin-right="150" name="chevron-left"></gcds-icon>
-                    <span>Préc.</span>
+                    <span>Précédent</span>
                   </a>
                 </li>
                 <li>
@@ -446,22 +446,22 @@ describe('gcds-pagination', () => {
                   </a>
                 </li>
                 <li class="list-btn-next">
-                  <a aria-label="Page suivante: Page 6 sur 9 des Search results" class="gcds-pagination-end-button" href="javascript:void(0)" tabindex="0">
-                    <span>Suiv.</span>
+                  <a aria-label="Suivant : page 6 sur 9" class="gcds-pagination-end-button" href="javascript:void(0)" tabindex="0">
+                    <span>Suivant</span>
                     <gcds-icon margin-left="150" name="chevron-right"></gcds-icon>
                   </a>
                 </li>
               </ul>
               <ul class="gcds-pagination-list-mobile-prevnext">
                 <li class="list-btn-prev">
-                  <a aria-label="Page précédente: Page 4 sur 9 des Search results" class="gcds-pagination-end-button-mobile" href="javascript:void(0)" tabindex="0">
+                  <a aria-label="Précédent : page 4 sur 9" class="gcds-pagination-end-button-mobile" href="javascript:void(0)" tabindex="0">
                     <gcds-icon margin-right="150" name="chevron-left"></gcds-icon>
-                    <span>Préc.</span>
+                    <span>Précédent</span>
                   </a>
                 </li>
                 <li class="list-btn-next">
-                  <a aria-label="Page suivante: Page 6 sur 9 des Search results" class="gcds-pagination-end-button-mobile" href="javascript:void(0)" tabindex="0">
-                    <span>Suiv.</span>
+                  <a aria-label="Suivant : page 6 sur 9" class="gcds-pagination-end-button-mobile" href="javascript:void(0)" tabindex="0">
+                    <span>Suivant</span>
                     <gcds-icon margin-left="150" name="chevron-right"></gcds-icon>
                   </a>
                 </li>
@@ -492,9 +492,9 @@ describe('gcds-pagination', () => {
             <div>
               <ul class="gcds-pagination-list">
                 <li class="list-btn-prev">
-                  <a aria-label="Page précédente: Page 9 sur 20 des Search results" class="gcds-pagination-end-button" href="javascript:void(0)" tabindex="0">
+                  <a aria-label="Précédent : page 9 sur 20" class="gcds-pagination-end-button" href="javascript:void(0)" tabindex="0">
                     <gcds-icon margin-right="150" name="chevron-left"></gcds-icon>
-                    <span>Préc.</span>
+                    <span>Précédent</span>
                   </a>
                 </li>
                 <li>
@@ -543,22 +543,22 @@ describe('gcds-pagination', () => {
                   </a>
                 </li>
                 <li class="list-btn-next">
-                  <a aria-label="Page suivante: Page 11 sur 20 des Search results" class="gcds-pagination-end-button" href="javascript:void(0)" tabindex="0">
-                    <span>Suiv.</span>
+                  <a aria-label="Suivant : page 11 sur 20" class="gcds-pagination-end-button" href="javascript:void(0)" tabindex="0">
+                    <span>Suivant</span>
                     <gcds-icon margin-left="150" name="chevron-right"></gcds-icon>
                   </a>
                 </li>
               </ul>
               <ul class="gcds-pagination-list-mobile-prevnext">
                 <li class="list-btn-prev">
-                  <a aria-label="Page précédente: Page 9 sur 20 des Search results" class="gcds-pagination-end-button-mobile" href="javascript:void(0)" tabindex="0">
+                  <a aria-label="Précédent : page 9 sur 20" class="gcds-pagination-end-button-mobile" href="javascript:void(0)" tabindex="0">
                     <gcds-icon margin-right="150" name="chevron-left"></gcds-icon>
-                    <span>Préc.</span>
+                    <span>Précédent</span>
                   </a>
                 </li>
                 <li class="list-btn-next">
-                  <a aria-label="Page suivante: Page 11 sur 20 des Search results" class="gcds-pagination-end-button-mobile" href="javascript:void(0)" tabindex="0">
-                    <span>Suiv.</span>
+                  <a aria-label="Suivant : page 11 sur 20" class="gcds-pagination-end-button-mobile" href="javascript:void(0)" tabindex="0">
+                    <span>Suivant</span>
                     <gcds-icon margin-left="150" name="chevron-right"></gcds-icon>
                   </a>
                 </li>
