@@ -9,7 +9,7 @@ import {
   EventEmitter,
   Watch,
 } from '@stencil/core';
-import { assignLanguage, observerConfig, logError } from '../../utils/utils';
+import { assignLanguage, observerConfig, logError, handleErrors } from '../../utils/utils';
 import i18n from './i18n/i18n';
 
 /**
@@ -37,11 +37,7 @@ export class GcdsCard {
   @Prop({ reflect: true }) cardTitle!: string;
   @Watch('cardTitle')
   validateCardTitle() {
-    if ((!this.cardTitle || this.cardTitle.trim() == '') && !this.el.querySelector('[slot="title"]')) {
-      this.errors.push('cardTitle');
-    } else if (this.errors.includes('cardTitle')) {
-      this.errors.splice(this.errors.indexOf('cardTitle'), 1);
-    }
+    handleErrors(this.errors, 'cardTitle', this.cardTitle?.trim() || this.el.querySelector('[slot="title"]'));
   }
 
   /**
@@ -50,11 +46,7 @@ export class GcdsCard {
   @Prop({ reflect: true }) href!: string;
   @Watch('href')
   validateHref() {
-    if (!this.href || this.href.trim() == '') {
-      this.errors.push('href');
-    } else if (this.errors.includes('href')) {
-      this.errors.splice(this.errors.indexOf('href'), 1);
-    }
+    handleErrors(this.errors, 'href', this.href);
   }
 
   /**
