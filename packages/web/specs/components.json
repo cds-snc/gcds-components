@@ -4485,7 +4485,8 @@
           "gcds-link"
         ],
         "gcds-signature": [
-          "gcds-sr-only"
+          "gcds-sr-only",
+          "gcds-link"
         ],
         "gcds-link": [
           "gcds-icon"
@@ -5748,7 +5749,8 @@
           "gcds-link"
         ],
         "gcds-signature": [
-          "gcds-sr-only"
+          "gcds-sr-only",
+          "gcds-link"
         ]
       }
     },
@@ -8438,7 +8440,8 @@
         "gcds-error-summary",
         "gcds-footer",
         "gcds-header",
-        "gcds-lang-toggle"
+        "gcds-lang-toggle",
+        "gcds-signature"
       ],
       "dependencies": [
         "gcds-icon"
@@ -8463,6 +8466,9 @@
           "gcds-link"
         ],
         "gcds-lang-toggle": [
+          "gcds-link"
+        ],
+        "gcds-signature": [
           "gcds-link"
         ]
       }
@@ -11160,11 +11166,16 @@
         "gcds-header"
       ],
       "dependencies": [
-        "gcds-sr-only"
+        "gcds-sr-only",
+        "gcds-link"
       ],
       "dependencyGraph": {
         "gcds-signature": [
-          "gcds-sr-only"
+          "gcds-sr-only",
+          "gcds-link"
+        ],
+        "gcds-link": [
+          "gcds-icon"
         ],
         "gcds-footer": [
           "gcds-signature"
