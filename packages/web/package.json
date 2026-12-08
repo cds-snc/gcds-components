@@ -50,7 +50,7 @@
   },
   "dependencies": {
     "@tanstack/table-core": "^8.21.3",
-    "dompurify": "^3.4.17"
+    "dompurify": "^3.5.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",
@@ -101,7 +101,7 @@
     "puppeteer": "^24.9.0",
     "react-syntax-highlighter": "^15.5.0",
     "sass": "^1.43.5",
-    "serve": "^14.2.4",
+    "serve": "^14.2.8",
     "stencil-inline-svg": "^1.1.0",
     "storybook": "^8.6.19",
     "workbox-build": "^7.0.0"
