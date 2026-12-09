@@ -6,7 +6,7 @@
 
 ### :rocket: New Features
 
-* add new tag component ([#1472](https://github.com/cds-snc/gcds-components/issues/1472)) ([ce31341](https://github.com/cds-snc/gcds-components/commit/ce31341accbf4c5d902d32eb9c095e81297fb717))
+* **gcds-tag:** Add new tag component ([#1472](https://github.com/cds-snc/gcds-components/issues/1472)) ([ce31341](https://github.com/cds-snc/gcds-components/commit/ce31341accbf4c5d902d32eb9c095e81297fb717))
 
 
 ### Dependencies
