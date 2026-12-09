@@ -1,6 +1,20 @@
 ([Français](#journal-des-modifications))
 # Changelog
 
+## [1.8.0](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-angular-v1.7.1...@gcds-core/components-angular-v1.8.0) (2026-12-09)
+
+
+### :rocket: New Features
+
+* add new tag component ([#1472](https://github.com/cds-snc/gcds-components/issues/1472)) ([ce31341](https://github.com/cds-snc/gcds-components/commit/ce31341accbf4c5d902d32eb9c095e81297fb717))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * peerDependencies
+    * @gcds-core/components bumped from ^1.7.1 to ^1.8.0
+
 ## [1.7.1](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-angular-v1.7.0...@gcds-core/components-angular-v1.7.1) (2026-11-16)
 
 
