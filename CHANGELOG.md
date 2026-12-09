@@ -24,7 +24,9 @@ Released on: 2026-12-09
 
 * remove incorrect slot comment/doc from gcds-label ([#1500](https://github.com/cds-snc/gcds-components/issues/1500)) ([7a0ebb1](https://github.com/cds-snc/gcds-components/commit/7a0ebb16dd4820e509f8bc5209e9f397a7208f3c))
 
-## [1.7.1](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.7.0...@gcds-core/components-v1.7.1) (2026-11-16)
+## [1.7.1](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.7.0...@gcds-core/components-v1.7.1)
+
+Released on: 2026-11-16
 
 ### :bug: :wrench: Bug Fixes
 
