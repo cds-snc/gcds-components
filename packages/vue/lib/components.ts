@@ -15,6 +15,7 @@ import { defineCustomElement as defineGcdsContainer } from '@gcds-core/component
 import { defineCustomElement as defineGcdsDateInput } from '@gcds-core/components/dist/components/gcds-date-input.js';
 import { defineCustomElement as defineGcdsDateModified } from '@gcds-core/components/dist/components/gcds-date-modified.js';
 import { defineCustomElement as defineGcdsDetails } from '@gcds-core/components/dist/components/gcds-details.js';
+import { defineCustomElement as defineGcdsDialog } from '@gcds-core/components/dist/components/gcds-dialog.js';
 import { defineCustomElement as defineGcdsErrorMessage } from '@gcds-core/components/dist/components/gcds-error-message.js';
 import { defineCustomElement as defineGcdsErrorSummary } from '@gcds-core/components/dist/components/gcds-error-summary.js';
 import { defineCustomElement as defineGcdsFieldset } from '@gcds-core/components/dist/components/gcds-fieldset.js';
@@ -216,6 +217,19 @@ export const GcdsDetails: StencilVueComponent<JSX.GcdsDetails> = /*@__PURE__*/ d
   'gcdsFocus',
   'gcdsBlur',
   'gcdsClick'
+]);
+
+
+export const GcdsDialog: StencilVueComponent<JSX.GcdsDialog> = /*@__PURE__*/ defineContainer<JSX.GcdsDialog>('gcds-dialog', defineGcdsDialog, [
+  'open',
+  'dialogTitle',
+  'size',
+  'layout',
+  'gcdsOpen',
+  'gcdsClose'
+], [
+  'gcdsOpen',
+  'gcdsClose'
 ]);
 
 

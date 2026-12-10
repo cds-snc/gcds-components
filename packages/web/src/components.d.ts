@@ -407,6 +407,38 @@ export namespace Components {
         "toggle": () => Promise<void>;
     }
     /**
+     * The modal dialog is a window that appears over page content and limits interaction to the dialog until it's closed.
+     */
+    interface GcdsDialog {
+        /**
+          * Close the dialog. Focus returns to the element that opened it.
+         */
+        "closeDialog": () => Promise<void>;
+        /**
+          * The dialog title, it's also the accessible name of the dialog.
+         */
+        "dialogTitle": string;
+        /**
+          * Sets the layout on small screens and phones in landscape. Has no effect on larger screens. - centered: a box in the middle of the screen - sheet: attached to the bottom of the screen - full: covers the whole screen
+          * @default 'centered'
+         */
+        "layout": 'centered' | 'sheet' | 'full';
+        /**
+          * Controls the visibility of the dialog. Adding the attribute opens the dialog, removing it closes it.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * Open the dialog.
+         */
+        "openDialog": () => Promise<void>;
+        /**
+          * Sets the maximum width of the dialog on larger screens, and of the centered and sheet layouts on phones in landscape.
+          * @default 'md'
+         */
+        "size": 'sm' | 'md' | 'lg';
+    }
+    /**
      * An error message is a description of a problem blocking a user goal.
      */
     interface GcdsErrorMessage {
@@ -1295,7 +1327,7 @@ export namespace Components {
      * A side navigation is a vertical list of page links on the left side of the screen.
      */
     interface GcdsSideNav {
-        "getNavSize": () => Promise<"desktop" | "mobile">;
+        "getNavSize": () => Promise<"mobile" | "desktop">;
         /**
           * Label for navigation landmark
          */
@@ -1560,7 +1592,7 @@ export namespace Components {
           * @default 'start'
          */
         "alignment": 'start' | 'end';
-        "getNavSize": () => Promise<"desktop" | "mobile">;
+        "getNavSize": () => Promise<"mobile" | "desktop">;
         /**
           * Label for navigation landmark
          */
@@ -1576,7 +1608,7 @@ export namespace Components {
           * Close all theme menus
          */
         "closeAllMenus": () => Promise<void>;
-        "getNavSize": () => Promise<"desktop" | "mobile">;
+        "getNavSize": () => Promise<"mobile" | "desktop">;
         /**
           * Sets the homepage styling
           * @default false
@@ -1620,6 +1652,10 @@ export interface GcdsDateInputCustomEvent<T> extends CustomEvent<T> {
 export interface GcdsDetailsCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLGcdsDetailsElement;
+}
+export interface GcdsDialogCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLGcdsDialogElement;
 }
 export interface GcdsErrorSummaryCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -1867,6 +1903,27 @@ declare global {
     var HTMLGcdsDetailsElement: {
         prototype: HTMLGcdsDetailsElement;
         new (): HTMLGcdsDetailsElement;
+    };
+    interface HTMLGcdsDialogElementEventMap {
+        "gcdsOpen": void;
+        "gcdsClose": string | null;
+    }
+    /**
+     * The modal dialog is a window that appears over page content and limits interaction to the dialog until it's closed.
+     */
+    interface HTMLGcdsDialogElement extends Components.GcdsDialog, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLGcdsDialogElementEventMap>(type: K, listener: (this: HTMLGcdsDialogElement, ev: GcdsDialogCustomEvent<HTMLGcdsDialogElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLGcdsDialogElementEventMap>(type: K, listener: (this: HTMLGcdsDialogElement, ev: GcdsDialogCustomEvent<HTMLGcdsDialogElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLGcdsDialogElement: {
+        prototype: HTMLGcdsDialogElement;
+        new (): HTMLGcdsDialogElement;
     };
     /**
      * An error message is a description of a problem blocking a user goal.
@@ -2370,6 +2427,7 @@ declare global {
         "gcds-date-input": HTMLGcdsDateInputElement;
         "gcds-date-modified": HTMLGcdsDateModifiedElement;
         "gcds-details": HTMLGcdsDetailsElement;
+        "gcds-dialog": HTMLGcdsDialogElement;
         "gcds-error-message": HTMLGcdsErrorMessageElement;
         "gcds-error-summary": HTMLGcdsErrorSummaryElement;
         "gcds-fieldset": HTMLGcdsFieldsetElement;
@@ -2865,6 +2923,38 @@ declare namespace LocalJSX {
           * @default false
          */
         "open"?: boolean;
+    }
+    /**
+     * The modal dialog is a window that appears over page content and limits interaction to the dialog until it's closed.
+     */
+    interface GcdsDialog {
+        /**
+          * The dialog title, it's also the accessible name of the dialog.
+         */
+        "dialogTitle": string;
+        /**
+          * Sets the layout on small screens and phones in landscape. Has no effect on larger screens. - centered: a box in the middle of the screen - sheet: attached to the bottom of the screen - full: covers the whole screen
+          * @default 'centered'
+         */
+        "layout"?: 'centered' | 'sheet' | 'full';
+        /**
+          * Emitted before the dialog closes (close button, Escape or `data-gcds-close`). Use `preventDefault()` to keep it open. `detail` is the `data-gcds-close` value.
+         */
+        "onGcdsClose"?: (event: GcdsDialogCustomEvent<string | null>) => void;
+        /**
+          * Emitted when the dialog opens.
+         */
+        "onGcdsOpen"?: (event: GcdsDialogCustomEvent<void>) => void;
+        /**
+          * Controls the visibility of the dialog. Adding the attribute opens the dialog, removing it closes it.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * Sets the maximum width of the dialog on larger screens, and of the centered and sheet layouts on phones in landscape.
+          * @default 'md'
+         */
+        "size"?: 'sm' | 'md' | 'lg';
     }
     /**
      * An error message is a description of a problem blocking a user goal.
@@ -4293,6 +4383,12 @@ declare namespace LocalJSX {
         "detailsTitle": string;
         "open": boolean;
     }
+    interface GcdsDialogAttributes {
+        "open": boolean;
+        "dialogTitle": string;
+        "size": 'sm' | 'md' | 'lg';
+        "layout": 'centered' | 'sheet' | 'full';
+    }
     interface GcdsErrorMessageAttributes {
         "messageId": string;
     }
@@ -4603,6 +4699,7 @@ declare namespace LocalJSX {
         "gcds-date-input": Omit<GcdsDateInput, keyof GcdsDateInputAttributes> & { [K in keyof GcdsDateInput & keyof GcdsDateInputAttributes]?: GcdsDateInput[K] } & { [K in keyof GcdsDateInput & keyof GcdsDateInputAttributes as `attr:${K}`]?: GcdsDateInputAttributes[K] } & { [K in keyof GcdsDateInput & keyof GcdsDateInputAttributes as `prop:${K}`]?: GcdsDateInput[K] } & OneOf<"name", GcdsDateInput["name"], GcdsDateInputAttributes["name"]> & OneOf<"legend", GcdsDateInput["legend"], GcdsDateInputAttributes["legend"]> & OneOf<"format", GcdsDateInput["format"], GcdsDateInputAttributes["format"]>;
         "gcds-date-modified": Omit<GcdsDateModified, keyof GcdsDateModifiedAttributes> & { [K in keyof GcdsDateModified & keyof GcdsDateModifiedAttributes]?: GcdsDateModified[K] } & { [K in keyof GcdsDateModified & keyof GcdsDateModifiedAttributes as `attr:${K}`]?: GcdsDateModifiedAttributes[K] } & { [K in keyof GcdsDateModified & keyof GcdsDateModifiedAttributes as `prop:${K}`]?: GcdsDateModified[K] };
         "gcds-details": Omit<GcdsDetails, keyof GcdsDetailsAttributes> & { [K in keyof GcdsDetails & keyof GcdsDetailsAttributes]?: GcdsDetails[K] } & { [K in keyof GcdsDetails & keyof GcdsDetailsAttributes as `attr:${K}`]?: GcdsDetailsAttributes[K] } & { [K in keyof GcdsDetails & keyof GcdsDetailsAttributes as `prop:${K}`]?: GcdsDetails[K] } & OneOf<"detailsTitle", GcdsDetails["detailsTitle"], GcdsDetailsAttributes["detailsTitle"]>;
+        "gcds-dialog": Omit<GcdsDialog, keyof GcdsDialogAttributes> & { [K in keyof GcdsDialog & keyof GcdsDialogAttributes]?: GcdsDialog[K] } & { [K in keyof GcdsDialog & keyof GcdsDialogAttributes as `attr:${K}`]?: GcdsDialogAttributes[K] } & { [K in keyof GcdsDialog & keyof GcdsDialogAttributes as `prop:${K}`]?: GcdsDialog[K] } & OneOf<"dialogTitle", GcdsDialog["dialogTitle"], GcdsDialogAttributes["dialogTitle"]>;
         "gcds-error-message": Omit<GcdsErrorMessage, keyof GcdsErrorMessageAttributes> & { [K in keyof GcdsErrorMessage & keyof GcdsErrorMessageAttributes]?: GcdsErrorMessage[K] } & { [K in keyof GcdsErrorMessage & keyof GcdsErrorMessageAttributes as `attr:${K}`]?: GcdsErrorMessageAttributes[K] } & { [K in keyof GcdsErrorMessage & keyof GcdsErrorMessageAttributes as `prop:${K}`]?: GcdsErrorMessage[K] } & OneOf<"messageId", GcdsErrorMessage["messageId"], GcdsErrorMessageAttributes["messageId"]>;
         "gcds-error-summary": Omit<GcdsErrorSummary, keyof GcdsErrorSummaryAttributes> & { [K in keyof GcdsErrorSummary & keyof GcdsErrorSummaryAttributes]?: GcdsErrorSummary[K] } & { [K in keyof GcdsErrorSummary & keyof GcdsErrorSummaryAttributes as `attr:${K}`]?: GcdsErrorSummaryAttributes[K] } & { [K in keyof GcdsErrorSummary & keyof GcdsErrorSummaryAttributes as `prop:${K}`]?: GcdsErrorSummary[K] };
         "gcds-fieldset": Omit<GcdsFieldset, keyof GcdsFieldsetAttributes> & { [K in keyof GcdsFieldset & keyof GcdsFieldsetAttributes]?: GcdsFieldset[K] } & { [K in keyof GcdsFieldset & keyof GcdsFieldsetAttributes as `attr:${K}`]?: GcdsFieldsetAttributes[K] } & { [K in keyof GcdsFieldset & keyof GcdsFieldsetAttributes as `prop:${K}`]?: GcdsFieldset[K] } & OneOf<"legend", GcdsFieldset["legend"], GcdsFieldsetAttributes["legend"]> & OneOf<"legendSize", GcdsFieldset["legendSize"], GcdsFieldsetAttributes["legendSize"]>;
@@ -4680,6 +4777,10 @@ declare module "@stencil/core" {
              * Details is an interactive switch for a person to expand or collapse content.
              */
             "gcds-details": LocalJSX.IntrinsicElements["gcds-details"] & JSXBase.HTMLAttributes<HTMLGcdsDetailsElement>;
+            /**
+             * The modal dialog is a window that appears over page content and limits interaction to the dialog until it's closed.
+             */
+            "gcds-dialog": LocalJSX.IntrinsicElements["gcds-dialog"] & JSXBase.HTMLAttributes<HTMLGcdsDialogElement>;
             /**
              * An error message is a description of a problem blocking a user goal.
              */

@@ -1,0 +1,373 @@
+import {
+  Component,
+  Element,
+  Event,
+  EventEmitter,
+  Host,
+  Listen,
+  Method,
+  Prop,
+  State,
+  Watch,
+  h,
+} from '@stencil/core';
+import { assignLanguage, observerConfig, logError } from '../../utils/utils';
+import i18n from './i18n/i18n';
+
+let dialogCount = 0;
+
+/**
+ * The modal dialog is a window that appears over page content and limits interaction to the dialog until it's closed.
+ *
+ * @slot body - Slot for the main message or task of the dialog.
+ * @slot footer - Slot for the dialog actions, such as confirm or cancel buttons. Place the primary action last. Add `data-gcds-close` to a button to close the dialog when it's clicked.
+ */
+@Component({
+  tag: 'gcds-dialog',
+  styleUrl: 'gcds-dialog.css',
+  shadow: true,
+})
+export class GcdsDialog {
+  @Element() el: HTMLElement;
+
+  private dialogEl?: HTMLDialogElement;
+  private bodyEl?: HTMLElement;
+  private resizeObserver?: ResizeObserver;
+  private previousFocus?: HTMLElement | null;
+  private headingId = `gcds-dialog-title-${++dialogCount}`;
+
+  /**
+   * Props
+   */
+
+  /**
+   * Controls the visibility of the dialog. Adding the attribute opens the dialog, removing it closes it.
+   */
+  @Prop({ mutable: true, reflect: true }) open: boolean = false;
+  @Watch('open')
+  openChanged(newValue: boolean) {
+    if (newValue) {
+      this.showDialog();
+    } else {
+      this.hideDialog();
+    }
+  }
+
+  /**
+   * The dialog title, it's also the accessible name of the dialog.
+   */
+  @Prop() dialogTitle!: string;
+  @Watch('dialogTitle')
+  validateDialogTitle() {
+    if (!this.dialogTitle || this.dialogTitle.trim() === '') {
+      if (!this.errors.includes('dialogTitle')) this.errors.push('dialogTitle');
+    } else if (this.errors.includes('dialogTitle')) {
+      this.errors.splice(this.errors.indexOf('dialogTitle'), 1);
+    }
+  }
+
+  /**
+   * Sets the maximum width of the dialog on larger screens, and of the centered and sheet layouts on phones in landscape.
+   */
+  @Prop({ mutable: true }) size: 'sm' | 'md' | 'lg' = 'md';
+  @Watch('size')
+  validateSize(newValue: string) {
+    if (!['sm', 'md', 'lg'].includes(newValue)) {
+      this.size = 'md';
+    }
+  }
+
+  /**
+   * Sets the layout on small screens and phones in landscape. Has no effect on larger screens.
+   * - centered: a box in the middle of the screen
+   * - sheet: attached to the bottom of the screen
+   * - full: covers the whole screen
+   */
+  @Prop({ mutable: true }) layout: 'centered' | 'sheet' | 'full' = 'centered';
+  @Watch('layout')
+  validateLayout(newValue: string) {
+    if (!['centered', 'sheet', 'full'].includes(newValue)) {
+      this.layout = 'centered';
+    }
+  }
+
+  /**
+   * States
+   */
+
+  /**
+   * State to track validation on properties
+   */
+  @State() errors: Array<string> = [];
+
+  /**
+   * Whether the body content overflows and needs to be keyboard scrollable.
+   */
+  @State() isScrollable: boolean = false;
+
+  /**
+   * Whether content has been passed to the footer slot.
+   */
+  @State() hasFooter: boolean = false;
+
+  /**
+   * Language of rendered component
+   */
+  @State() lang: string;
+
+  /**
+   * Events
+   */
+
+  /**
+   * Emitted when the dialog opens.
+   */
+  @Event() gcdsOpen!: EventEmitter<void>;
+
+  /**
+   * Emitted before the dialog closes (close button, Escape or `data-gcds-close`).
+   * Use `preventDefault()` to keep it open.
+   * `detail` is the `data-gcds-close` value.
+   */
+  @Event({ cancelable: true }) gcdsClose!: EventEmitter<string | null>;
+
+  /**
+   * Methods
+   */
+
+  /**
+   * Open the dialog.
+   */
+  @Method()
+  async openDialog() {
+    this.open = true;
+  }
+
+  /**
+   * Close the dialog. Focus returns to the element that opened it.
+   */
+  @Method()
+  async closeDialog() {
+    this.open = false;
+  }
+
+  /*
+   * Observe lang attribute change
+   */
+  updateLang() {
+    const observer = new MutationObserver(mutations => {
+      if (mutations[0].oldValue != this.el.lang) {
+        this.lang = this.el.lang;
+      }
+    });
+    observer.observe(this.el, observerConfig);
+  }
+
+  private showDialog() {
+    const dialog = this.dialogEl;
+
+    if (!dialog || dialog.open) return;
+
+    this.previousFocus = this.getDeepActiveElement();
+
+    dialog.showModal();
+
+    this.lockScroll(true);
+    this.checkScrollable();
+    this.gcdsOpen.emit();
+  }
+
+  private hideDialog() {
+    const dialog = this.dialogEl;
+
+    if (!dialog) return;
+
+    if (dialog.open) {
+      dialog.close();
+    }
+
+    this.lockScroll(false);
+    this.restoreFocus();
+  }
+
+  /**
+   * Run when user asks to close (close button, Escape or data-gcds-close).
+   * Emits a cancelable gcdsClose event.
+   */
+  private requestClose(value: string | null = null) {
+    const event = this.gcdsClose.emit(value);
+
+    if (!event.defaultPrevented) {
+      this.open = false;
+    }
+  }
+
+  /**
+   * Close the dialog when element with data-gcds-close is clicked
+   */
+  @Listen('click')
+  handleCloseAction(e: MouseEvent) {
+    const trigger = e
+      .composedPath()
+      .find(
+        (node): node is HTMLElement =>
+          node instanceof HTMLElement && node.hasAttribute('data-gcds-close'),
+      );
+
+    if (!trigger || trigger.closest('gcds-dialog') !== this.el) return;
+
+    this.requestClose(trigger.getAttribute('data-gcds-close'));
+  }
+
+  private restoreFocus() {
+    const target = this.previousFocus;
+    this.previousFocus = null;
+
+    if (target && target.isConnected && typeof target.focus === 'function') {
+      target.focus();
+    }
+  }
+
+  private getDeepActiveElement(): HTMLElement | null {
+    let active = document.activeElement as HTMLElement | null;
+
+    while (active && active.shadowRoot && active.shadowRoot.activeElement) {
+      active = active.shadowRoot.activeElement as HTMLElement;
+    }
+
+    return active;
+  }
+
+  private lockScroll(lock: boolean) {
+    const root = document.documentElement;
+
+    if (lock) {
+      root.style.setProperty('overflow', 'hidden');
+    } else if (
+      !Array.from(
+        document.querySelectorAll<HTMLGcdsDialogElement>('gcds-dialog'),
+      ).some(dialog => dialog !== this.el && dialog.open)
+    ) {
+      root.style.removeProperty('overflow');
+    }
+  }
+
+  // Make body reachable by keyboard when its content overflows
+  private checkScrollable = () => {
+    if (!this.bodyEl) return;
+    this.isScrollable = this.bodyEl.scrollHeight > this.bodyEl.clientHeight;
+  };
+
+  private hasSlot(name: string) {
+    return Array.from(this.el.children).some(
+      child => child.getAttribute('slot') === name,
+    );
+  }
+
+  private checkFooter = () => {
+    this.hasFooter = this.hasSlot('footer');
+  };
+
+  private handleCancel = (e: Event) => {
+    e.preventDefault();
+    this.requestClose();
+  };
+
+  private handleNativeClose = () => {
+    if (this.open) {
+      this.open = false;
+    }
+  };
+
+  async componentWillLoad() {
+    // Define lang attribute
+    this.lang = assignLanguage(this.el);
+
+    this.updateLang();
+
+    this.validateDialogTitle();
+    this.validateSize(this.size);
+    this.validateLayout(this.layout);
+    this.checkFooter();
+
+    if (this.errors.length > 0) {
+      logError('gcds-dialog', this.errors);
+    }
+  }
+
+  componentDidLoad() {
+    if (typeof ResizeObserver !== 'undefined' && this.bodyEl) {
+      this.resizeObserver = new ResizeObserver(this.checkScrollable);
+      this.resizeObserver.observe(this.bodyEl);
+    }
+
+    if (this.open) {
+      this.showDialog();
+    }
+  }
+
+  disconnectedCallback() {
+    this.resizeObserver?.disconnect();
+    if (this.open) {
+      this.lockScroll(false);
+    }
+  }
+
+  render() {
+    const { dialogTitle, headingId, isScrollable, lang, layout, size } = this;
+
+    return (
+      <Host>
+        <dialog
+          class={`gcds-dialog dialog--${size} dialog--layout-${layout}`}
+          aria-labelledby={headingId}
+          ref={el => (this.dialogEl = el as HTMLDialogElement)}
+          onCancel={this.handleCancel}
+          onClose={this.handleNativeClose}
+        >
+          <div class="dialog__header">
+            <gcds-heading
+              id={headingId}
+              class="dialog__heading"
+              tag="h2"
+              marginTop="0"
+              marginBottom="0"
+              characterLimit={false}
+            >
+              {dialogTitle}
+            </gcds-heading>
+            <button
+              type="button"
+              class="dialog__close"
+              aria-label={i18n[lang].closeBtn}
+              onClick={() => this.requestClose()}
+            >
+              <gcds-icon name="close" size="h5" />
+            </button>
+          </div>
+
+          <div
+            class="dialog__body"
+            ref={el => (this.bodyEl = el as HTMLElement)}
+            {...(isScrollable
+              ? {
+                  'tabindex': '0',
+                  'role': 'region',
+                  'aria-labelledby': headingId,
+                }
+              : {})}
+          >
+            <slot name="body" onSlotchange={this.checkScrollable}></slot>
+          </div>
+
+          <div
+            class={`dialog__footer${isScrollable ? ' dialog__footer--shadow' : ''}`}
+            hidden={!this.hasFooter}
+          >
+            <slot name="footer" onSlotchange={this.checkFooter}></slot>
+          </div>
+        </dialog>
+      </Host>
+    );
+  }
+}

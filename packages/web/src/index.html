@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0"
+      content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, viewport-fit=cover"
     />
     <title>GC Design System Components Test</title>
 
@@ -342,6 +342,189 @@
           <li>List item</li>
         </ul>
       </gcds-details>
+
+      <hr class="my-550" />
+
+      <!-- ------------- Dialog ------------- -->
+
+      <gcds-heading tag="h2">Dialog</gcds-heading>
+
+      <div class="d-flex flex-wrap gap-300 mb-400">
+        <gcds-button
+          button-role="secondary"
+          aria-haspopup="dialog"
+          onclick="document.getElementById('dialog-sm').open = true"
+        >
+          Small: confirm delete
+        </gcds-button>
+        <gcds-button
+          button-role="secondary"
+          aria-haspopup="dialog"
+          onclick="document.getElementById('dialog-md').open = true"
+        >
+          Medium: awareness
+        </gcds-button>
+        <gcds-button
+          button-role="secondary"
+          aria-haspopup="dialog"
+          onclick="document.getElementById('dialog-lg').open = true"
+        >
+          Large: filter and sort
+        </gcds-button>
+        <gcds-button
+          button-role="secondary"
+          aria-haspopup="dialog"
+          onclick="document.getElementById('dialog-long').open = true"
+        >
+          Long content
+        </gcds-button>
+        <gcds-button
+          button-role="secondary"
+          aria-haspopup="dialog"
+          onclick="document.getElementById('dialog-no-footer').open = true"
+        >
+          No footer
+        </gcds-button>
+        <gcds-button
+          button-role="secondary"
+          aria-haspopup="dialog"
+          onclick="document.getElementById('dialog-fr').open = true"
+        >
+          Français
+        </gcds-button>
+      </div>
+
+      <gcds-dialog
+        id="dialog-sm"
+        size="sm"
+        dialog-title="Delete this component?"
+      >
+        <gcds-text slot="body">
+          This action cannot be undone and will break 3 dependencies.
+        </gcds-text>
+        <gcds-button slot="footer" button-role="secondary" data-gcds-close>
+          Cancel
+        </gcds-button>
+        <gcds-button slot="footer" button-role="danger" data-gcds-close>
+          Permanently delete
+        </gcds-button>
+      </gcds-dialog>
+
+      <gcds-dialog id="dialog-md" dialog-title="System maintenance scheduled">
+        <gcds-text slot="body">
+          The platform will perform an emergency security update in 15 minutes.
+          Active sessions will be terminated.
+        </gcds-text>
+        <div
+          slot="footer"
+          class="d-flex flex-col flex-1 align-self-stretch gap-175 md:flex-row md:justify-content-between md:align-items-center"
+        >
+          <gcds-checkboxes
+            name="dialog-md-dismiss"
+            options='[{ "label": "Don&#39;t show again", "id": "dialog-md-dismiss", "value": "dismiss" }]'
+          ></gcds-checkboxes>
+          <gcds-button data-gcds-close> Got it </gcds-button>
+        </div>
+      </gcds-dialog>
+
+      <gcds-dialog
+        id="dialog-lg"
+        size="lg"
+        layout="full"
+        dialog-title="Filter and sort"
+      >
+        <gcds-input
+          slot="body"
+          input-id="dialog-filter"
+          label="Filter by keyword"
+        ></gcds-input>
+        <gcds-radios
+          slot="body"
+          name="dialog-sort"
+          legend="Sort"
+          options='[{ "label": "Pokedex number (asc)", "id": "sort1", "value": "num-asc"}, { "label": "Pokedex number (desc)", "id": "sort2", "value": "num-desc"}, { "label": "Type (asc)", "id": "sort3", "value": "type-asc"}, { "label": "Type (desc)", "id": "sort4", "value": "type-desc"}, { "label": "Power (asc)", "id": "sort5", "value": "power-asc"}, { "label": "Power (desc)", "id": "sort6", "value": "power-desc"}]'
+        ></gcds-radios>
+        <gcds-button slot="footer" button-role="secondary" data-gcds-close>
+          Reset all
+        </gcds-button>
+        <gcds-button slot="footer" data-gcds-close> Apply </gcds-button>
+      </gcds-dialog>
+
+      <gcds-dialog
+        id="dialog-long"
+        size="md"
+        layout="sheet"
+        dialog-title="Updated terms of use"
+      >
+        <gcds-text slot="body">
+          Please review the updated terms before continuing. Scroll to read
+          everything; the body can also be scrolled with the arrow keys.
+        </gcds-text>
+        <gcds-text slot="body">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
+          minim veniam, quis nostrud exercitation ullamco laboris.
+        </gcds-text>
+        <gcds-text slot="body">
+          Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
+          dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
+          proident, sunt in culpa qui officia deserunt mollit anim.
+        </gcds-text>
+        <gcds-text slot="body">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
+          minim veniam, quis nostrud exercitation ullamco laboris.
+        </gcds-text>
+        <gcds-text slot="body">
+          Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
+          dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
+          proident, sunt in culpa qui officia deserunt mollit anim.
+        </gcds-text>
+        <gcds-text slot="body">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
+          minim veniam, quis nostrud exercitation ullamco laboris.
+        </gcds-text>
+        <gcds-text slot="body">
+          Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
+          dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
+          proident, sunt in culpa qui officia deserunt mollit anim.
+        </gcds-text>
+        <gcds-text slot="body">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
+          minim veniam, quis nostrud exercitation ullamco laboris.
+        </gcds-text>
+        <gcds-button slot="footer" button-role="secondary" data-gcds-close>
+          Decline
+        </gcds-button>
+        <gcds-button slot="footer" data-gcds-close> Accept </gcds-button>
+      </gcds-dialog>
+
+      <gcds-dialog
+        id="dialog-no-footer"
+        size="sm"
+        dialog-title="Keyboard shortcuts"
+      >
+        <gcds-text slot="body">
+          Press Escape or use the close button to dismiss this dialog.
+        </gcds-text>
+      </gcds-dialog>
+
+      <gcds-dialog
+        id="dialog-fr"
+        size="sm"
+        lang="fr"
+        dialog-title="Supprimer ce composant?"
+      >
+        <gcds-text slot="body"> Cette action est irréversible. </gcds-text>
+        <gcds-button slot="footer" button-role="secondary" data-gcds-close>
+          Annuler
+        </gcds-button>
+        <gcds-button slot="footer" button-role="danger" data-gcds-close>
+          Supprimer définitivement
+        </gcds-button>
+      </gcds-dialog>
 
       <hr class="my-550" />
 

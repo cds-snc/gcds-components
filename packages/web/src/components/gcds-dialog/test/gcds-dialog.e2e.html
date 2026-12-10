@@ -1,0 +1,150 @@
+<!doctype html>
+<html dir="ltr" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0"
+    />
+    <title>Stencil Component Starter</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Local components -->
+    <link rel="stylesheet" href="/build/gcds.css" />
+    <script type="module" src="/build/gcds.esm.js"></script>
+    <script nomodule src="/build/gcds.js"></script>
+  </head>
+
+  <body>
+    <gcds-button
+      id="trigger"
+      onclick="document.querySelector('#dialog').open = true"
+    >
+      Open dialog
+    </gcds-button>
+    <gcds-button
+      id="trigger-long"
+      onclick="document.querySelector('#dialog-long').open = true"
+    >
+      Open long dialog
+    </gcds-button>
+    <gcds-button
+      id="trigger-parent"
+      onclick="document.querySelector('#dialog-parent').open = true"
+    >
+      Open parent dialog
+    </gcds-button>
+
+    <gcds-dialog id="dialog" size="sm" dialog-title="Delete this component?">
+      <gcds-text slot="body">This action cannot be undone.</gcds-text>
+      <gcds-button
+        slot="footer"
+        id="cancel"
+        button-role="secondary"
+        data-gcds-close
+      >
+        Cancel
+      </gcds-button>
+      <gcds-button
+        slot="footer"
+        id="confirm"
+        button-role="danger"
+        data-gcds-close="confirm"
+      >
+        Permanently delete
+      </gcds-button>
+    </gcds-dialog>
+
+    <gcds-dialog id="dialog-long" dialog-title="Updated terms of use">
+      <gcds-text slot="body">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+        tempor incididunt ut labore et dolore magna aliqua.
+      </gcds-text>
+      <gcds-text slot="body">
+        Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi
+        ut aliquip ex ea commodo consequat.
+      </gcds-text>
+      <gcds-text slot="body">
+        Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
+        dolore eu fugiat nulla pariatur.
+      </gcds-text>
+      <gcds-text slot="body">
+        Excepteur sint occaecat cupidatat non proident, sunt in culpa qui
+        officia deserunt mollit anim id est laborum.
+      </gcds-text>
+      <gcds-text slot="body">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+        tempor incididunt ut labore et dolore magna aliqua.
+      </gcds-text>
+      <gcds-text slot="body">
+        Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi
+        ut aliquip ex ea commodo consequat.
+      </gcds-text>
+      <gcds-text slot="body">
+        Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
+        dolore eu fugiat nulla pariatur.
+      </gcds-text>
+      <gcds-text slot="body">
+        Excepteur sint occaecat cupidatat non proident, sunt in culpa qui
+        officia deserunt mollit anim id est laborum.
+      </gcds-text>
+      <gcds-button slot="footer" button-role="secondary" data-gcds-close>
+        Decline
+      </gcds-button>
+      <gcds-button slot="footer" data-gcds-close>Accept</gcds-button>
+    </gcds-dialog>
+
+    <gcds-dialog id="dialog-parent" size="md" dialog-title="Edit settings">
+      <gcds-text slot="body">Some settings need another step.</gcds-text>
+      <gcds-button
+        slot="footer"
+        id="open-child"
+        onclick="document.querySelector('#dialog-child').open = true"
+      >
+        Open second dialog
+      </gcds-button>
+    </gcds-dialog>
+
+    <gcds-dialog id="dialog-child" size="sm" dialog-title="Second step">
+      <gcds-text slot="body">
+        This dialog was opened from another dialog.
+      </gcds-text>
+    </gcds-dialog>
+
+    <!-- Dialog inside another dialog -->
+    <gcds-dialog id="dialog-outer" size="md" dialog-title="Outer dialog">
+      <gcds-text slot="body">This dialog contains another dialog.</gcds-text>
+      <gcds-dialog
+        slot="body"
+        id="dialog-inner"
+        size="sm"
+        dialog-title="Inner dialog"
+      >
+        <gcds-text slot="body">
+          Closing this one keeps the outer open.
+        </gcds-text>
+        <gcds-button slot="footer" id="inner-close" data-gcds-close>
+          Done
+        </gcds-button>
+      </gcds-dialog>
+      <gcds-button
+        slot="footer"
+        id="open-inner"
+        onclick="document.querySelector('#dialog-inner').open = true"
+      >
+        Open inner dialog
+      </gcds-button>
+    </gcds-dialog>
+  </body>
+</html>
