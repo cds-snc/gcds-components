@@ -470,6 +470,33 @@ export class GcdsInput {
     }
   }
 
+  @Listen('pageshow', { target: 'window' })
+  handlePageShow(event: PageTransitionEvent) {
+    if (!event.persisted) {
+      this.syncInputAfterHistoryNavigation();
+    }
+  }
+
+  private syncInputAfterHistoryNavigation() {
+    const navigation = performance.getEntriesByType('navigation')[0] as
+      PerformanceNavigationTiming | undefined;
+
+    if (navigation?.type !== 'back_forward') {
+      return;
+    }
+
+    // History traversal can restore the native field after pageshow.
+    setTimeout(() => {
+      const restoredValue = this.shadowElement?.value;
+
+      if (restoredValue != null && restoredValue !== (this.value ?? '')) {
+        this.internals.setFormValue(restoredValue || null);
+        this.value = restoredValue;
+        this.updateValidity();
+      }
+    }, 0);
+  }
+
   formStateRestoreCallback(state: string) {
     this.internals.setFormValue(state);
     this.value = state;
@@ -569,6 +596,11 @@ export class GcdsInput {
     }
 
     this.updateValidity(lengthValidity);
+
+    // Lazy hydration can finish after the browser has fired pageshow.
+    if (document.readyState === 'complete') {
+      this.syncInputAfterHistoryNavigation();
+    }
 
     // Logic to enable autofocus
     if (this.autofocus) {
