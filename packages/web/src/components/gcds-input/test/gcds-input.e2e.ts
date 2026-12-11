@@ -48,6 +48,92 @@ test.describe('gcds-input', () => {
     expect(errorMessage).toEqual('');
   });
 
+  test('submits a required input after browser state restoration', async ({
+    page,
+  }) => {
+    const element = page.locator('gcds-input');
+    await expect(element).toHaveClass('hydrated');
+
+    await element.evaluate(el => {
+      const input = el as HTMLGcdsInputElement & {
+        formStateRestoreCallback(state: string, mode: 'restore'): void;
+      };
+      input.formStateRestoreCallback('Ottawa', 'restore');
+    });
+
+    await expect(element.locator('input')).toHaveValue('Ottawa');
+
+    const submittedValue = await page.locator('form').evaluate(el => {
+      const form = el as HTMLFormElement;
+      let value: FormDataEntryValue | null = null;
+
+      form.addEventListener(
+        'submit',
+        event => {
+          event.preventDefault();
+          value = new FormData(form).get('example-default');
+        },
+        { once: true },
+      );
+      form.requestSubmit();
+      return value;
+    });
+
+    expect(submittedValue).toBe('Ottawa');
+  });
+
+  test('submits again after Back restores a required input', async ({
+    browserName,
+    page,
+  }) => {
+    test.skip(
+      browserName !== 'chromium',
+      'Covers Chromium history restoration',
+    );
+
+    await page.route('**/gcds-input-history-result', async route => {
+      const form = new URLSearchParams(route.request().postData() ?? '');
+      await route.fulfill({
+        contentType: 'text/plain',
+        body: form.get('term') ?? '',
+      });
+    });
+
+    await page.route('**/gcds-input-history', async route => {
+      await route.fulfill({
+        contentType: 'text/html',
+        headers: { 'permissions-policy': 'unload=(self)' },
+        body: `<!doctype html>
+          <html lang="en">
+            <script type="module" src="/build/gcds.esm.js"></script>
+            <script>window.addEventListener('unload', () => {});</script>
+            <form action="/gcds-input-history-result" method="post">
+              <gcds-input input-id="term" name="term" label="Search" required></gcds-input>
+              <button type="submit">Submit</button>
+            </form>
+          </html>`,
+      });
+    });
+
+    await page.goto('/gcds-input-history');
+    const element = page.locator('gcds-input');
+    const submit = page.getByRole('button', { name: 'Submit' });
+
+    await expect(element).toHaveClass('hydrated');
+    await element.locator('input').fill('Ottawa');
+    await expect(element).toHaveJSProperty('value', 'Ottawa');
+    await submit.press('Enter');
+    await expect(page.locator('body')).toHaveText('Ottawa');
+
+    await page.goBack();
+    await expect(element).toHaveClass('hydrated');
+    await expect(element.locator('input')).toHaveValue('Ottawa');
+    await expect(element).toHaveJSProperty('value', 'Ottawa');
+
+    await submit.press('Enter');
+    await expect(page.locator('body')).toHaveText('Ottawa');
+  });
+
   test('Validation - custom validation', async ({ page }) => {
     const element = page.locator('gcds-input');
 
