@@ -235,7 +235,7 @@
   @media (hover: hover) {
     :host .gcds-dialog .dialog__close:hover {
       background-color: var(--gcds-dialog-close-hover-background);
-      border-color: var(--gcds-dialog-close-hover-border-color);
+      border-color: currentColor;
       color: var(--gcds-dialog-close-hover-text);
     }
   }
