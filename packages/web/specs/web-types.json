@@ -1606,6 +1606,124 @@
           }
         },
         {
+          "name": "gcds-dialog",
+          "description": "The modal dialog is a window that appears over page content and limits interaction to the dialog until it's closed.",
+          "attributes": [
+            {
+              "name": "dialog-title",
+              "description": "(required) The dialog title, it's also the accessible name of the dialog.",
+              "required": true,
+              "priority": "highest",
+              "value": {
+                "type": "string",
+                "required": true
+              }
+            },
+            {
+              "name": "layout",
+              "description": "Sets the layout on small screens and phones in landscape. Has no effect on larger screens.\n- centered: a box in the middle of the screen\n- sheet: attached to the bottom of the screen\n- full: covers the whole screen",
+              "default": "'centered'",
+              "value": {
+                "type": "\"centered\" | \"full\" | \"sheet\"",
+                "required": true
+              },
+              "values": [
+                {
+                  "name": "centered"
+                },
+                {
+                  "name": "full"
+                },
+                {
+                  "name": "sheet"
+                }
+              ]
+            },
+            {
+              "name": "open",
+              "description": "Controls the visibility of the dialog. Adding the attribute opens the dialog, removing it closes it.",
+              "default": "false",
+              "value": {
+                "type": "boolean",
+                "required": false
+              }
+            },
+            {
+              "name": "size",
+              "description": "Sets the maximum width of the dialog on larger screens, and of the centered and sheet layouts on phones in landscape.",
+              "default": "'md'",
+              "value": {
+                "type": "\"lg\" | \"md\" | \"sm\"",
+                "required": true
+              },
+              "values": [
+                {
+                  "name": "lg"
+                },
+                {
+                  "name": "md"
+                },
+                {
+                  "name": "sm"
+                }
+              ]
+            }
+          ],
+          "slots": [
+            {
+              "name": "body",
+              "description": "Slot for the main message or task of the dialog."
+            },
+            {
+              "name": "footer",
+              "description": "Slot for the dialog actions, such as confirm or cancel buttons. Place the primary action last. Add `data-gcds-close` to a button to close the dialog when it's clicked."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "dialogTitle",
+                "description": "(required) The dialog title, it's also the accessible name of the dialog.",
+                "type": "string"
+              },
+              {
+                "name": "layout",
+                "description": "Sets the layout on small screens and phones in landscape. Has no effect on larger screens.\n- centered: a box in the middle of the screen\n- sheet: attached to the bottom of the screen\n- full: covers the whole screen",
+                "type": "\"centered\" | \"full\" | \"sheet\"",
+                "default": "'centered'"
+              },
+              {
+                "name": "open",
+                "description": "Controls the visibility of the dialog. Adding the attribute opens the dialog, removing it closes it.",
+                "type": "boolean",
+                "default": "false"
+              },
+              {
+                "name": "size",
+                "description": "Sets the maximum width of the dialog on larger screens, and of the centered and sheet layouts on phones in landscape.",
+                "type": "\"lg\" | \"md\" | \"sm\"",
+                "default": "'md'"
+              }
+            ],
+            "events": [
+              {
+                "name": "gcdsClose",
+                "description": "Emitted before the dialog closes (close button, Escape or `data-gcds-close`).\nUse `preventDefault()` to keep it open.\n`detail` is the `data-gcds-close` value.",
+                "type": "CustomEvent<string>"
+              },
+              {
+                "name": "gcdsOpen",
+                "description": "Emitted when the dialog opens.",
+                "type": "CustomEvent<void>"
+              }
+            ]
+          },
+          "css": {
+            "parts": [],
+            "properties": []
+          }
+        },
+        {
           "name": "gcds-error-message",
           "description": "An error message is a description of a problem blocking a user goal.",
           "attributes": [

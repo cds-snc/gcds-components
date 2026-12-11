@@ -3220,6 +3220,261 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/gcds-dialog/gcds-dialog.tsx",
+      "encapsulation": "shadow",
+      "tag": "gcds-dialog",
+      "readme": "# gcds-dialog\n\n\n",
+      "docs": "The modal dialog is a window that appears over page content and limits interaction to the dialog until it's closed.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "body - Slot for the main message or task of the dialog."
+        },
+        {
+          "name": "slot",
+          "text": "footer - Slot for the dialog actions, such as confirm or cancel buttons. Place the primary action last. Add `data-gcds-close` to a button to close the dialog when it's clicked."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "dialogTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "dialog-title",
+          "reflectToAttr": false,
+          "docs": "The dialog title, it's also the accessible name of the dialog.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": true,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "layout",
+          "type": "\"centered\" | \"full\" | \"sheet\"",
+          "complexType": {
+            "original": "'centered' | 'sheet' | 'full'",
+            "resolved": "\"centered\" | \"full\" | \"sheet\"",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "layout",
+          "reflectToAttr": false,
+          "docs": "Sets the layout on small screens and phones in landscape. Has no effect on larger screens.\n- centered: a box in the middle of the screen\n- sheet: attached to the bottom of the screen\n- full: covers the whole screen",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "'centered'"
+            }
+          ],
+          "default": "'centered'",
+          "values": [
+            {
+              "value": "centered",
+              "type": "string"
+            },
+            {
+              "value": "full",
+              "type": "string"
+            },
+            {
+              "value": "sheet",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "open",
+          "reflectToAttr": true,
+          "docs": "Controls the visibility of the dialog. Adding the attribute opens the dialog, removing it closes it.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "size",
+          "type": "\"lg\" | \"md\" | \"sm\"",
+          "complexType": {
+            "original": "'sm' | 'md' | 'lg'",
+            "resolved": "\"lg\" | \"md\" | \"sm\"",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "size",
+          "reflectToAttr": false,
+          "docs": "Sets the maximum width of the dialog on larger screens, and of the centered and sheet layouts on phones in landscape.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "'md'"
+            }
+          ],
+          "default": "'md'",
+          "values": [
+            {
+              "value": "lg",
+              "type": "string"
+            },
+            {
+              "value": "md",
+              "type": "string"
+            },
+            {
+              "value": "sm",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "closeDialog",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "closeDialog() => Promise<void>",
+          "parameters": [],
+          "docs": "Close the dialog. Focus returns to the element that opened it.",
+          "docsTags": []
+        },
+        {
+          "name": "openDialog",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "openDialog() => Promise<void>",
+          "parameters": [],
+          "docs": "Open the dialog.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "gcdsClose",
+          "detail": "string",
+          "bubbles": true,
+          "complexType": {
+            "original": "string | null",
+            "resolved": "string",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted before the dialog closes (close button, Escape or `data-gcds-close`).\nUse `preventDefault()` to keep it open.\n`detail` is the `data-gcds-close` value.",
+          "docsTags": []
+        },
+        {
+          "event": "gcdsOpen",
+          "detail": "void",
+          "bubbles": true,
+          "complexType": {
+            "original": "void",
+            "resolved": "void",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when the dialog opens.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [
+        {
+          "event": "click",
+          "capture": false,
+          "passive": false
+        }
+      ],
+      "styles": [],
+      "slots": [
+        {
+          "name": "body",
+          "docs": "Slot for the main message or task of the dialog."
+        },
+        {
+          "name": "footer",
+          "docs": "Slot for the dialog actions, such as confirm or cancel buttons. Place the primary action last. Add `data-gcds-close` to a button to close the dialog when it's clicked."
+        }
+      ],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "gcds-heading",
+        "gcds-icon"
+      ],
+      "dependencyGraph": {
+        "gcds-dialog": [
+          "gcds-heading",
+          "gcds-icon"
+        ]
+      }
+    },
+    {
       "filePath": "src/components/gcds-error-message/gcds-error-message.tsx",
       "encapsulation": "shadow",
       "tag": "gcds-error-message",
@@ -6201,6 +6456,7 @@
       "parts": [],
       "states": [],
       "dependents": [
+        "gcds-dialog",
         "gcds-error-summary",
         "gcds-notice",
         "gcds-stepper",
@@ -6208,6 +6464,9 @@
       ],
       "dependencies": [],
       "dependencyGraph": {
+        "gcds-dialog": [
+          "gcds-heading"
+        ],
         "gcds-error-summary": [
           "gcds-heading"
         ],
@@ -6833,6 +7092,7 @@
       "dependents": [
         "gcds-alert",
         "gcds-button",
+        "gcds-dialog",
         "gcds-error-message",
         "gcds-file-uploader",
         "gcds-link",
@@ -6849,6 +7109,9 @@
           "gcds-icon"
         ],
         "gcds-button": [
+          "gcds-icon"
+        ],
+        "gcds-dialog": [
           "gcds-icon"
         ],
         "gcds-error-message": [
@@ -10896,11 +11159,11 @@
         {
           "name": "getNavSize",
           "returns": {
-            "type": "Promise<\"desktop\" | \"mobile\">",
+            "type": "Promise<\"mobile\" | \"desktop\">",
             "docs": ""
           },
           "complexType": {
-            "signature": "() => Promise<\"desktop\" | \"mobile\">",
+            "signature": "() => Promise<\"mobile\" | \"desktop\">",
             "parameters": [],
             "references": {
               "Promise": {
@@ -10908,9 +11171,9 @@
                 "id": "global::Promise"
               }
             },
-            "return": "Promise<\"desktop\" | \"mobile\">"
+            "return": "Promise<\"mobile\" | \"desktop\">"
           },
-          "signature": "getNavSize() => Promise<\"desktop\" | \"mobile\">",
+          "signature": "getNavSize() => Promise<\"mobile\" | \"desktop\">",
           "parameters": [],
           "docs": "",
           "docsTags": []
@@ -13398,11 +13661,11 @@
         {
           "name": "getNavSize",
           "returns": {
-            "type": "Promise<\"desktop\" | \"mobile\">",
+            "type": "Promise<\"mobile\" | \"desktop\">",
             "docs": ""
           },
           "complexType": {
-            "signature": "() => Promise<\"desktop\" | \"mobile\">",
+            "signature": "() => Promise<\"mobile\" | \"desktop\">",
             "parameters": [],
             "references": {
               "Promise": {
@@ -13410,9 +13673,9 @@
                 "id": "global::Promise"
               }
             },
-            "return": "Promise<\"desktop\" | \"mobile\">"
+            "return": "Promise<\"mobile\" | \"desktop\">"
           },
-          "signature": "getNavSize() => Promise<\"desktop\" | \"mobile\">",
+          "signature": "getNavSize() => Promise<\"mobile\" | \"desktop\">",
           "parameters": [],
           "docs": "",
           "docsTags": []
@@ -13614,11 +13877,11 @@
         {
           "name": "getNavSize",
           "returns": {
-            "type": "Promise<\"desktop\" | \"mobile\">",
+            "type": "Promise<\"mobile\" | \"desktop\">",
             "docs": ""
           },
           "complexType": {
-            "signature": "() => Promise<\"desktop\" | \"mobile\">",
+            "signature": "() => Promise<\"mobile\" | \"desktop\">",
             "parameters": [],
             "references": {
               "Promise": {
@@ -13626,9 +13889,9 @@
                 "id": "global::Promise"
               }
             },
-            "return": "Promise<\"desktop\" | \"mobile\">"
+            "return": "Promise<\"mobile\" | \"desktop\">"
           },
-          "signature": "getNavSize() => Promise<\"desktop\" | \"mobile\">",
+          "signature": "getNavSize() => Promise<\"mobile\" | \"desktop\">",
           "parameters": [],
           "docs": "",
           "docsTags": []

@@ -1,0 +1,272 @@
+@layer reset, default, size, layout, hover, focus, active;
+
+@layer reset {
+  :host {
+    display: contents;
+
+    .gcds-dialog {
+      box-sizing: border-box;
+      text-align: left;
+      border: 0;
+      margin: auto;
+      padding: 0;
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      slot {
+        display: initial;
+      }
+    }
+
+    .dialog__close {
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+      font: inherit;
+      margin: 0;
+    }
+  }
+}
+
+@layer default {
+  :host .gcds-dialog {
+    flex-direction: column;
+    align-items: stretch;
+    max-height: var(--gcds-dialog-max-height);
+    max-width: calc(100vw - (var(--gcds-dialog-viewport-margin) * 2));
+    background: var(--gcds-dialog-background-color);
+    border-radius: var(--gcds-dialog-border-radius);
+    color: var(--gcds-dialog-text);
+    overflow: hidden;
+
+    &[open] {
+      display: flex;
+    }
+
+    &::backdrop {
+      background-color: var(--gcds-dialog-backdrop);
+    }
+
+    .dialog__header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--gcds-dialog-header-gap-desktop);
+      padding: var(--gcds-dialog-header-padding-desktop);
+      flex-shrink: 0;
+
+      @media only screen and (width < 48em),
+        only screen and (orientation: landscape) and (height < 30em) {
+        gap: var(--gcds-dialog-header-gap-mobile);
+        padding: var(--gcds-dialog-header-padding-mobile);
+      }
+    }
+
+    .dialog__heading {
+      flex: 1 1 auto;
+      overflow-wrap: anywhere;
+    }
+
+    .dialog__close {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      width: var(--gcds-dialog-close-size);
+      height: var(--gcds-dialog-close-size);
+      padding: 0;
+      border: var(--gcds-dialog-close-border);
+      border-radius: var(--gcds-dialog-close-border-radius);
+      color: var(--gcds-dialog-close-text);
+      line-height: 0;
+    }
+
+    .dialog__body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: var(--gcds-dialog-body-padding-desktop);
+      font: var(--gcds-dialog-body-font-desktop);
+
+      @media only screen and (width < 48em),
+        only screen and (orientation: landscape) and (height < 30em) {
+        padding: var(--gcds-dialog-body-padding-mobile);
+        font: var(--gcds-dialog-body-font-mobile);
+      }
+
+      /* Adding margin instead of padding so it collapses with any margin from gcds elements, avoiding double space (block layout only) */
+      &::after {
+        content: '';
+        display: block;
+        margin-block-start: var(--gcds-dialog-body-end-spacing-desktop);
+
+        @media only screen and (width < 48em),
+          only screen and (orientation: landscape) and (height < 30em) {
+          margin-block-start: var(--gcds-dialog-body-end-spacing-mobile);
+        }
+      }
+    }
+
+    .dialog__footer {
+      display: flex;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: flex-end;
+      gap: var(--gcds-dialog-footer-gap-desktop);
+      padding: var(--gcds-dialog-footer-padding-desktop);
+
+      @media only screen and (width < 48em),
+        only screen and (orientation: landscape) and (height < 30em) {
+        padding: var(--gcds-dialog-footer-padding-mobile);
+      }
+
+      /* Not on phones in landscape */
+      @media only screen and (width < 48em) and (height >= 30em) {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: flex-end;
+        gap: var(--gcds-dialog-footer-gap-mobile);
+      }
+
+      /* Match gcds-button's full-width breakpoint */
+      @media only screen and (width <= 30rem) {
+        align-items: stretch;
+      }
+    }
+
+    .dialog__footer--shadow {
+      position: relative;
+      box-shadow: var(--gcds-dialog-footer-box-shadow);
+    }
+
+    .dialog__footer slot {
+      display: contents;
+    }
+
+    .dialog__footer ::slotted(*) {
+      margin: 0;
+      --gcds-button-mobile-margin: 0;
+      --gcds-checkbox-margin: 0;
+    }
+  }
+}
+
+@layer size {
+  :host .gcds-dialog {
+    &.dialog--sm {
+      width: var(--gcds-dialog-width-sm);
+    }
+
+    &.dialog--md {
+      width: var(--gcds-dialog-width-md);
+    }
+
+    &.dialog--lg {
+      width: var(--gcds-dialog-width-lg);
+    }
+  }
+}
+
+/* Mobile layouts */
+@layer layout {
+  @media only screen and (width < 48em),
+    only screen and (orientation: landscape) and (height < 30em) {
+    :host .gcds-dialog {
+      &.dialog--layout-sheet {
+        width: 100%;
+        max-width: none;
+        margin: auto 0 0;
+        border-radius: var(--gcds-dialog-border-radius)
+          var(--gcds-dialog-border-radius) 0 0;
+        padding: 0 env(safe-area-inset-right, 0) env(safe-area-inset-bottom, 0)
+          env(safe-area-inset-left, 0);
+      }
+
+      &.dialog--layout-full {
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        border-radius: 0;
+        padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0)
+          env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0);
+      }
+    }
+  }
+
+  @media only screen and (orientation: landscape) and (height < 30em) {
+    :host .gcds-dialog {
+      &.dialog--layout-sheet {
+        width: revert-layer;
+        max-width: calc(100vw - var(--gcds-dialog-viewport-margin));
+        height: 100%;
+        max-height: none;
+        margin: 0;
+        margin-inline-start: auto;
+        border-radius: 0;
+        border-start-start-radius: var(--gcds-dialog-border-radius);
+        border-end-start-radius: var(--gcds-dialog-border-radius);
+        padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0)
+          env(safe-area-inset-bottom, 0) 0;
+      }
+
+      &.dialog--layout-sheet,
+      &.dialog--layout-full {
+        .dialog__footer ::slotted(*) {
+          flex: 1 1 0;
+          --gcds-button-width: 100%;
+        }
+      }
+    }
+  }
+}
+
+@layer hover {
+  @media (hover: hover) {
+    :host .gcds-dialog .dialog__close:hover {
+      background-color: var(--gcds-dialog-close-hover-background);
+      border-color: currentColor;
+      color: var(--gcds-dialog-close-hover-text);
+    }
+  }
+}
+
+@layer focus {
+  :host .gcds-dialog {
+    .dialog__close:focus-visible {
+      background-color: var(--gcds-dialog-close-focus-background);
+      border-color: var(--gcds-dialog-close-focus-background);
+      color: var(--gcds-dialog-close-focus-text);
+      outline: var(--gcds-dialog-close-focus-outline);
+      outline-offset: var(--gcds-dialog-close-focus-outline-offset);
+      box-shadow: var(--gcds-dialog-close-focus-box-shadow);
+    }
+
+    .dialog__body:focus-visible {
+      outline: var(--gcds-dialog-body-focus-outline);
+      outline-offset: var(--gcds-dialog-body-focus-outline-offset);
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+}
+
+@layer active {
+  :host .gcds-dialog .dialog__close:active {
+    background-color: var(--gcds-dialog-close-active-background);
+    border-color: var(--gcds-dialog-close-active-background);
+    color: var(--gcds-dialog-close-active-text);
+  }
+}

@@ -1,0 +1,229 @@
+<!doctype html>
+<html dir="ltr" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0"
+    />
+    <title>Component preview: gcds-dialog</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- GCDS build -->
+    <link rel="stylesheet" href="/build/gcds.css" />
+    <script type="module" src="/build/gcds.esm.js"></script>
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        box-sizing: border-box;
+      }
+
+      html {
+        font-size: 16px;
+      }
+
+      body {
+        background-color: var(--gcds-bg-white);
+        color: var(--gcds-text-primary);
+        font-family: var(--gcds-font-families-body), sans-serif;
+        font-size: var(--gcds-font-sizes-text);
+        line-height: var(--gcds-line-heights-text);
+        margin: 0;
+        padding: 0;
+      }
+
+      .preview-variant {
+        margin-bottom: var(--gcds-spacing-600);
+      }
+
+      .preview-component {
+        padding: var(--gcds-spacing-300);
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <gcds-heading tag="h1">gcds-dialog</gcds-heading>
+
+      <section data-variant="sm" class="preview-variant">
+        <gcds-heading tag="h2">Small</gcds-heading>
+        <div class="preview-component">
+          <gcds-dialog
+            id="sm"
+            size="sm"
+            dialog-title="You will be logged out soon"
+          >
+            <gcds-text slot="body">
+              You'll be automatically logged out in 2 minutes to keep your
+              account secure.
+            </gcds-text>
+            <gcds-button slot="footer" button-role="secondary">
+              Cancel
+            </gcds-button>
+            <gcds-button slot="footer">Confirm</gcds-button>
+          </gcds-dialog>
+        </div>
+      </section>
+
+      <section data-variant="md" class="preview-variant">
+        <gcds-heading tag="h2">Medium</gcds-heading>
+        <div class="preview-component">
+          <gcds-dialog
+            id="md"
+            size="md"
+            dialog-title="You will be logged out soon"
+          >
+            <gcds-text slot="body">
+              You'll be automatically logged out in 2 minutes to keep your
+              account secure.
+            </gcds-text>
+            <gcds-button slot="footer" button-role="secondary">
+              Cancel
+            </gcds-button>
+            <gcds-button slot="footer">Confirm</gcds-button>
+          </gcds-dialog>
+        </div>
+      </section>
+
+      <section data-variant="lg" class="preview-variant">
+        <gcds-heading tag="h2">Large</gcds-heading>
+        <div class="preview-component">
+          <gcds-dialog
+            id="lg"
+            size="lg"
+            dialog-title="You will be logged out soon"
+          >
+            <gcds-text slot="body">
+              You'll be automatically logged out in 2 minutes to keep your
+              account secure.
+            </gcds-text>
+            <gcds-button slot="footer" button-role="secondary">
+              Cancel
+            </gcds-button>
+            <gcds-button slot="footer">Confirm</gcds-button>
+          </gcds-dialog>
+        </div>
+      </section>
+
+      <section data-variant="no-footer" class="preview-variant">
+        <gcds-heading tag="h2">No footer</gcds-heading>
+        <div class="preview-component">
+          <gcds-dialog
+            id="no-footer"
+            size="sm"
+            dialog-title="Keyboard shortcuts"
+          >
+            <gcds-text slot="body">
+              You'll be automatically logged out in 2 minutes to keep your
+              account secure.
+            </gcds-text>
+          </gcds-dialog>
+        </div>
+      </section>
+
+      <section data-variant="long-title" class="preview-variant">
+        <gcds-heading tag="h2">Long title</gcds-heading>
+        <div class="preview-component">
+          <gcds-dialog
+            id="long-title"
+            size="sm"
+            dialog-title="Your session is about to expire because you have been inactive for a while"
+          >
+            <gcds-text slot="body">
+              You'll be automatically logged out in 2 minutes to keep your
+              account secure.
+            </gcds-text>
+            <gcds-button slot="footer" button-role="secondary">
+              Cancel
+            </gcds-button>
+            <gcds-button slot="footer">Confirm</gcds-button>
+          </gcds-dialog>
+        </div>
+      </section>
+
+      <section data-variant="scrollable" class="preview-variant">
+        <gcds-heading tag="h2">Scrollable body</gcds-heading>
+        <div class="preview-component">
+          <gcds-dialog
+            id="scrollable"
+            size="md"
+            dialog-title="Updated terms of use"
+          >
+            <gcds-text slot="body">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            </gcds-text>
+            <gcds-text slot="body">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            </gcds-text>
+            <gcds-text slot="body">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            </gcds-text>
+            <gcds-text slot="body">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            </gcds-text>
+            <gcds-text slot="body">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            </gcds-text>
+            <gcds-text slot="body">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            </gcds-text>
+            <gcds-text slot="body">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            </gcds-text>
+            <gcds-text slot="body">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            </gcds-text>
+            <gcds-button slot="footer" button-role="secondary">
+              Cancel
+            </gcds-button>
+            <gcds-button slot="footer">Confirm</gcds-button>
+          </gcds-dialog>
+        </div>
+      </section>
+
+      <section data-variant="french" class="preview-variant">
+        <gcds-heading tag="h2">French</gcds-heading>
+        <div class="preview-component">
+          <gcds-dialog
+            id="french"
+            size="sm"
+            lang="fr"
+            dialog-title="Vous serez bientôt déconnecté"
+          >
+            <gcds-text slot="body">
+              You'll be automatically logged out in 2 minutes to keep your
+              account secure.
+            </gcds-text>
+            <gcds-button slot="footer" button-role="secondary">
+              Cancel
+            </gcds-button>
+            <gcds-button slot="footer">Confirm</gcds-button>
+          </gcds-dialog>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

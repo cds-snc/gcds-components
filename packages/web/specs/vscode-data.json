@@ -931,6 +931,66 @@
       ]
     },
     {
+      "name": "gcds-dialog",
+      "description": {
+        "kind": "markdown",
+        "value": "The modal dialog is a window that appears over page content and limits interaction to the dialog until it's closed.\n\n**Slots**\n- `body`: Slot for the main message or task of the dialog.\n- `footer`: Slot for the dialog actions, such as confirm or cancel buttons. Place the primary action last. Add `data-gcds-close` to a button to close the dialog when it's clicked.\n\n**Events**\n- `gcdsClose`\n- `gcdsOpen`"
+      },
+      "attributes": [
+        {
+          "name": "dialog-title",
+          "description": {
+            "kind": "markdown",
+            "value": "(required) The dialog title, it's also the accessible name of the dialog.\n\nType: `string`"
+          }
+        },
+        {
+          "name": "layout",
+          "description": {
+            "kind": "markdown",
+            "value": "Sets the layout on small screens and phones in landscape. Has no effect on larger screens.\n- centered: a box in the middle of the screen\n- sheet: attached to the bottom of the screen\n- full: covers the whole screen\n\nType: `\"centered\" | \"full\" | \"sheet\"`"
+          },
+          "values": [
+            {
+              "name": "centered"
+            },
+            {
+              "name": "full"
+            },
+            {
+              "name": "sheet"
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "description": {
+            "kind": "markdown",
+            "value": "Controls the visibility of the dialog. Adding the attribute opens the dialog, removing it closes it.\n\nType: `boolean`"
+          },
+          "valueSet": "v"
+        },
+        {
+          "name": "size",
+          "description": {
+            "kind": "markdown",
+            "value": "Sets the maximum width of the dialog on larger screens, and of the centered and sheet layouts on phones in landscape.\n\nType: `\"lg\" | \"md\" | \"sm\"`"
+          },
+          "values": [
+            {
+              "name": "lg"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "sm"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "gcds-error-message",
       "description": {
         "kind": "markdown",
