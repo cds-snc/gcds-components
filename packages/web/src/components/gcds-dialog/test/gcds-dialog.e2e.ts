@@ -202,30 +202,23 @@ test.describe('gcds-dialog', () => {
     expect(await rootOverflow(page)).toBe('');
   });
 
-  test('short body is not focusable', async ({ page }) => {
-    await openWithTrigger(page, 'trigger', 'dialog');
-    const body = page.locator('#dialog .dialog__body');
-    await expect(body).not.toHaveAttribute('tabindex');
-    await expect(body).not.toHaveAttribute('role');
-  });
-
-  test('long body is keyboard focusable and scrollable', async ({ page }) => {
+  test('long content scrolls the dialog and keeps header and footer in view', async ({
+    page,
+  }) => {
     await openWithTrigger(page, 'trigger-long', 'dialog-long');
+    const dialog = nativeDialog(page, 'dialog-long');
+    const close = page.locator('#dialog-long .dialog__close');
+    await expect(close).toBeFocused();
 
-    const body = page.locator('#dialog-long .dialog__body');
-    await expect(body).toHaveAttribute('tabindex', '0');
-    await expect(body).toHaveAttribute('role', 'region');
-
-    const labelledBy = await body.getAttribute('aria-labelledby');
-    await expect(
-      page.locator(`#dialog-long gcds-heading#${labelledBy}`),
-    ).toHaveText('Updated terms of use');
-
-    await body.focus();
     await page.keyboard.press('PageDown');
     await expect
-      .poll(() => body.evaluate(el => el.scrollTop))
+      .poll(() => dialog.evaluate(el => el.scrollTop))
       .toBeGreaterThan(0);
+
+    await expect(close).toBeInViewport();
+    await expect(
+      page.locator('#dialog-long [slot="footer"]').first(),
+    ).toBeInViewport();
   });
 
   test.describe('space below the last body element', () => {
@@ -234,7 +227,8 @@ test.describe('gcds-dialog', () => {
         const host = document.getElementById(dialogId);
         const body =
           host.shadowRoot.querySelector<HTMLElement>('.dialog__body');
-        body.scrollTop = body.scrollHeight;
+        const dialog = host.shadowRoot.querySelector('dialog');
+        dialog.scrollTop = dialog.scrollHeight;
         const texts = host.querySelectorAll('gcds-text[slot="body"]');
         const last = texts[texts.length - 1].shadowRoot.querySelector('p');
         return Math.round(
@@ -265,9 +259,8 @@ test.describe('gcds-dialog', () => {
 
     test('keeps the space when the body scrolls', async ({ page }) => {
       await openWithTrigger(page, 'trigger-long', 'dialog-long');
-      await expect(page.locator('#dialog-long .dialog__body')).toHaveAttribute(
-        'tabindex',
-        '0',
+      await expect(page.locator('#dialog-long .dialog__footer')).toHaveClass(
+        /dialog__footer--shadow/,
       );
       expect(await spaceBelowLast(page, 'dialog-long')).toBe(24);
     });
@@ -436,9 +429,8 @@ test.describe('gcds-dialog a11y tests', () => {
 
   test('axe - open dialog with scrollable body', async ({ page }) => {
     await openWithTrigger(page, 'trigger-long', 'dialog-long');
-    await expect(page.locator('#dialog-long .dialog__body')).toHaveAttribute(
-      'role',
-      'region',
+    await expect(page.locator('#dialog-long .dialog__footer')).toHaveClass(
+      /dialog__footer--shadow/,
     );
 
     const results = await new AxeBuilder({ page })

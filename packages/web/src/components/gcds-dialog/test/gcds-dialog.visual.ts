@@ -57,17 +57,6 @@ test.describe('gcds-dialog', () => {
     await expect(nativeDialog(page, 'sm')).toHaveScreenshot('close-focus.png');
   });
 
-  test('scrollable body focus', async ({ page }) => {
-    await page.keyboard.press('Shift');
-    await showDialog(page, 'scrollable');
-    await expect(page.locator('#scrollable .dialog__close')).toBeFocused();
-    await page.keyboard.press('Tab');
-    await expect(page.locator('#scrollable .dialog__body')).toBeFocused();
-    await expect(nativeDialog(page, 'scrollable')).toHaveScreenshot(
-      'scrollable-body-focus.png',
-    );
-  });
-
   test.describe('mobile', () => {
     test.beforeEach(async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 });

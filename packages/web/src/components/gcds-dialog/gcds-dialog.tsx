@@ -32,7 +32,9 @@ export class GcdsDialog {
   @Element() el: HTMLElement;
 
   private dialogEl?: HTMLDialogElement;
+  private headerEl?: HTMLElement;
   private bodyEl?: HTMLElement;
+  private footerEl?: HTMLElement;
   private resizeObserver?: ResizeObserver;
   private previousFocus?: HTMLElement | null;
   private opener?: HTMLElement | null;
@@ -103,7 +105,7 @@ export class GcdsDialog {
   @State() errors: Array<string> = [];
 
   /**
-   * Whether the body content overflows and needs to be keyboard scrollable.
+   * Whether the dialog content overflows and scrolls.
    */
   @State() isScrollable: boolean = false;
 
@@ -278,10 +280,18 @@ export class GcdsDialog {
     }
   }
 
-  // Make body reachable by keyboard when its content overflows
   private checkScrollable = () => {
-    if (!this.bodyEl) return;
-    this.isScrollable = this.bodyEl.scrollHeight > this.bodyEl.clientHeight;
+    const dialog = this.dialogEl;
+
+    if (!dialog) return;
+
+    this.isScrollable = dialog.scrollHeight > dialog.clientHeight;
+
+    // Keep focused elements from scrolling under sticky header + footer
+    const height = (el?: HTMLElement) =>
+      el && getComputedStyle(el).position === 'sticky' ? el.offsetHeight : 0;
+    dialog.style.scrollPaddingTop = `${height(this.headerEl)}px`;
+    dialog.style.scrollPaddingBottom = `${height(this.footerEl)}px`;
   };
 
   private hasSlot(name: string) {
@@ -324,7 +334,9 @@ export class GcdsDialog {
   componentDidLoad() {
     if (typeof ResizeObserver !== 'undefined' && this.bodyEl) {
       this.resizeObserver = new ResizeObserver(this.checkScrollable);
-      this.resizeObserver.observe(this.bodyEl);
+      [this.dialogEl, this.headerEl, this.bodyEl, this.footerEl].forEach(el =>
+        this.resizeObserver.observe(el),
+      );
     }
 
     if (this.open) {
@@ -351,7 +363,10 @@ export class GcdsDialog {
           onCancel={this.handleCancel}
           onClose={this.handleNativeClose}
         >
-          <div class="dialog__header">
+          <div
+            class="dialog__header"
+            ref={el => (this.headerEl = el as HTMLElement)}
+          >
             <gcds-heading
               id={headingId}
               class="dialog__heading"
@@ -375,13 +390,6 @@ export class GcdsDialog {
           <div
             class="dialog__body"
             ref={el => (this.bodyEl = el as HTMLElement)}
-            {...(isScrollable
-              ? {
-                  'tabindex': '0',
-                  'role': 'region',
-                  'aria-labelledby': headingId,
-                }
-              : {})}
           >
             <slot name="body" onSlotchange={this.checkScrollable}></slot>
           </div>
@@ -389,6 +397,7 @@ export class GcdsDialog {
           <div
             class={`dialog__footer${isScrollable ? ' dialog__footer--shadow' : ''}`}
             hidden={!this.hasFooter}
+            ref={el => (this.footerEl = el as HTMLElement)}
           >
             <slot name="footer" onSlotchange={this.checkFooter}></slot>
           </div>
