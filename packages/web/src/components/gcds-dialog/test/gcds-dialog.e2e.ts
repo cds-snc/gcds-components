@@ -293,6 +293,51 @@ test.describe('gcds-dialog', () => {
   });
 });
 
+test.describe('gcds-dialog data-gcds-open', () => {
+  test('opens the dialog and returns focus to the trigger', async ({
+    page,
+  }) => {
+    await page.locator('#trigger-attr').click();
+    await expect(nativeDialog(page)).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(nativeDialog(page)).toBeHidden();
+    expect(await activeId(page)).toBe('trigger-attr');
+  });
+
+  test('does nothing on a disabled button', async ({ page }) => {
+    await page.locator('#trigger-disabled').click({ force: true });
+    await expect(nativeDialog(page)).toBeHidden();
+  });
+
+  test('can be prevented by the trigger click handler', async ({ page }) => {
+    await page.evaluate(() => {
+      document
+        .querySelector('#trigger-attr')
+        .addEventListener('click', e => e.preventDefault());
+    });
+    await page.locator('#trigger-attr').click();
+    await expect(nativeDialog(page)).toBeHidden();
+  });
+
+  test('switches dialogs and returns focus to the first trigger', async ({
+    page,
+  }) => {
+    await page.evaluate(() => {
+      document
+        .querySelector('#cancel')
+        .setAttribute('data-gcds-open', 'dialog-child');
+    });
+    await page.locator('#trigger').click();
+    await page.locator('#cancel').click();
+    await expect(nativeDialog(page)).toBeHidden();
+    await expect(nativeDialog(page, 'dialog-child')).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    expect(await activeId(page)).toBe('trigger');
+  });
+});
+
 test.describe('gcds-dialog mobile layouts', () => {
   const PORTRAIT = { width: 390, height: 844 };
   const LANDSCAPE = { width: 844, height: 390 };

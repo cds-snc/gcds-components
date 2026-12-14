@@ -18,9 +18,10 @@ let dialogCount = 0;
 
 /**
  * The modal dialog is a window that appears over page content and limits interaction to the dialog until it's closed.
+ * Add `data-gcds-open` with the dialog's `id` to any element to open it, and `data-gcds-close` to any element inside to close it.
  *
  * @slot body - Slot for the main message or task of the dialog.
- * @slot footer - Slot for the dialog actions, such as confirm or cancel buttons. Place the primary action last. Add `data-gcds-close` to a button to close the dialog when it's clicked.
+ * @slot footer - Slot for the dialog actions, such as confirm or cancel buttons. Place the primary action last.
  */
 @Component({
   tag: 'gcds-dialog',
@@ -34,6 +35,7 @@ export class GcdsDialog {
   private bodyEl?: HTMLElement;
   private resizeObserver?: ResizeObserver;
   private previousFocus?: HTMLElement | null;
+  private opener?: HTMLElement | null;
   private headingId = `gcds-dialog-title-${++dialogCount}`;
 
   /**
@@ -168,7 +170,8 @@ export class GcdsDialog {
 
     if (!dialog || dialog.open) return;
 
-    this.previousFocus = this.getDeepActiveElement();
+    this.previousFocus = this.opener || this.getDeepActiveElement();
+    this.opener = null;
 
     dialog.showModal();
 
@@ -217,6 +220,29 @@ export class GcdsDialog {
     if (!trigger || trigger.closest('gcds-dialog') !== this.el) return;
 
     this.requestClose(trigger.getAttribute('data-gcds-close'));
+  }
+
+  /**
+   * Open the dialog when element with data-gcds-open="dialog-id" is clicked
+   */
+  @Listen('click', { target: 'document' })
+  handleOpenAction(e: MouseEvent) {
+    if (e.defaultPrevented || this.open || !this.el.id) return;
+
+    const path = e
+      .composedPath()
+      .filter((node): node is HTMLElement => node instanceof HTMLElement);
+    const trigger = path.find(
+      node => node.getAttribute('data-gcds-open') === this.el.id,
+    );
+
+    if (!trigger) return;
+
+    const target =
+      path.find(node => node.matches('button, a[href], input, [tabindex]')) ||
+      trigger;
+    this.opener = target.getClientRects().length ? target : null;
+    this.open = true;
   }
 
   private restoreFocus() {

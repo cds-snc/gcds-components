@@ -3224,7 +3224,7 @@
       "encapsulation": "shadow",
       "tag": "gcds-dialog",
       "readme": "# gcds-dialog\n\n\n",
-      "docs": "The modal dialog is a window that appears over page content and limits interaction to the dialog until it's closed.",
+      "docs": "The modal dialog is a window that appears over page content and limits interaction to the dialog until it's closed.\nAdd `data-gcds-open` with the dialog's `id` to any element to open it, and `data-gcds-close` to any element inside to close it.",
       "docsTags": [
         {
           "name": "slot",
@@ -3232,7 +3232,7 @@
         },
         {
           "name": "slot",
-          "text": "footer - Slot for the dialog actions, such as confirm or cancel buttons. Place the primary action last. Add `data-gcds-close` to a button to close the dialog when it's clicked."
+          "text": "footer - Slot for the dialog actions, such as confirm or cancel buttons. Place the primary action last."
         }
       ],
       "usage": {},
@@ -3447,6 +3447,12 @@
           "event": "click",
           "capture": false,
           "passive": false
+        },
+        {
+          "event": "click",
+          "target": "document",
+          "capture": false,
+          "passive": false
         }
       ],
       "styles": [],
@@ -3457,7 +3463,7 @@
         },
         {
           "name": "footer",
-          "docs": "Slot for the dialog actions, such as confirm or cancel buttons. Place the primary action last. Add `data-gcds-close` to a button to close the dialog when it's clicked."
+          "docs": "Slot for the dialog actions, such as confirm or cancel buttons. Place the primary action last."
         }
       ],
       "parts": [],

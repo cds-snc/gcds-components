@@ -408,6 +408,7 @@ export namespace Components {
     }
     /**
      * The modal dialog is a window that appears over page content and limits interaction to the dialog until it's closed.
+     * Add `data-gcds-open` with the dialog's `id` to any element to open it, and `data-gcds-close` to any element inside to close it.
      */
     interface GcdsDialog {
         /**
@@ -1910,6 +1911,7 @@ declare global {
     }
     /**
      * The modal dialog is a window that appears over page content and limits interaction to the dialog until it's closed.
+     * Add `data-gcds-open` with the dialog's `id` to any element to open it, and `data-gcds-close` to any element inside to close it.
      */
     interface HTMLGcdsDialogElement extends Components.GcdsDialog, HTMLStencilElement {
         addEventListener<K extends keyof HTMLGcdsDialogElementEventMap>(type: K, listener: (this: HTMLGcdsDialogElement, ev: GcdsDialogCustomEvent<HTMLGcdsDialogElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -2926,6 +2928,7 @@ declare namespace LocalJSX {
     }
     /**
      * The modal dialog is a window that appears over page content and limits interaction to the dialog until it's closed.
+     * Add `data-gcds-open` with the dialog's `id` to any element to open it, and `data-gcds-close` to any element inside to close it.
      */
     interface GcdsDialog {
         /**
@@ -4779,6 +4782,7 @@ declare module "@stencil/core" {
             "gcds-details": LocalJSX.IntrinsicElements["gcds-details"] & JSXBase.HTMLAttributes<HTMLGcdsDetailsElement>;
             /**
              * The modal dialog is a window that appears over page content and limits interaction to the dialog until it's closed.
+             * Add `data-gcds-open` with the dialog's `id` to any element to open it, and `data-gcds-close` to any element inside to close it.
              */
             "gcds-dialog": LocalJSX.IntrinsicElements["gcds-dialog"] & JSXBase.HTMLAttributes<HTMLGcdsDialogElement>;
             /**

@@ -8,6 +8,7 @@
 ## Overview
 
 The modal dialog is a window that appears over page content and limits interaction to the dialog until it's closed.
+Add `data-gcds-open` with the dialog's `id` to any element to open it, and `data-gcds-close` to any element inside to close it.
 
 ## Properties
 
@@ -52,10 +53,10 @@ Type: `Promise<void>`
 
 ## Slots
 
-| Slot       | Description                                                                                                                                                             |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `"body"`   | Slot for the main message or task of the dialog.                                                                                                                        |
-| `"footer"` | Slot for the dialog actions, such as confirm or cancel buttons. Place the primary action last. Add `data-gcds-close` to a button to close the dialog when it's clicked. |
+| Slot       | Description                                                                                    |
+| ---------- | ---------------------------------------------------------------------------------------------- |
+| `"body"`   | Slot for the main message or task of the dialog.                                               |
+| `"footer"` | Slot for the dialog actions, such as confirm or cancel buttons. Place the primary action last. |
 
 
 ## Dependencies
