@@ -79,6 +79,8 @@
     .dialog__heading {
       flex: 1 1 auto;
       overflow-wrap: anywhere;
+      --gcds-heading-h2-desktop: var(--gcds-dialog-heading-font-desktop);
+      --gcds-heading-h2-mobile: var(--gcds-dialog-heading-font-mobile);
     }
 
     .dialog__close {
