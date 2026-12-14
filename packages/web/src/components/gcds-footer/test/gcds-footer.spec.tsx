@@ -8,7 +8,7 @@ describe('gcds-footer', () => {
       html: `<gcds-footer display="compact" lang="en"></gcds-footer>`,
     });
     expect(page.root).toEqualHtml(`
-      <gcds-footer role="contentinfo" display="compact" lang="en" aria-label="Footer">
+      <gcds-footer role="contentinfo" display="compact" lang="en">
         <mock:shadow-root>
           <gcds-sr-only tag="h2">About this site</gcds-sr-only>
           <div class="gcds-footer__sub">
@@ -61,7 +61,7 @@ describe('gcds-footer', () => {
       html: `<gcds-footer display="full" lang="en"></gcds-footer>`,
     });
     expect(page.root).toEqualHtml(`
-      <gcds-footer role="contentinfo" display="full" lang="en" aria-label="Footer">
+      <gcds-footer role="contentinfo" display="full" lang="en">
         <mock:shadow-root>
           <gcds-sr-only tag="h2">About this site</gcds-sr-only>
           <div class="gcds-footer__main">
@@ -242,7 +242,7 @@ describe('gcds-footer', () => {
       html: `<gcds-footer display="compact" lang="fr"></gcds-footer>`,
     });
     expect(page.root).toEqualHtml(`
-      <gcds-footer role="contentinfo" display="compact" lang="fr" aria-label="Footer">
+      <gcds-footer role="contentinfo" display="compact" lang="fr">
         <mock:shadow-root>
           <gcds-sr-only tag="h2">À propos de ce site</gcds-sr-only>
           <div class="gcds-footer__sub">
@@ -295,7 +295,7 @@ describe('gcds-footer', () => {
       html: `<gcds-footer display="full" lang="fr"></gcds-footer>`,
     });
     expect(page.root).toEqualHtml(`
-      <gcds-footer role="contentinfo" display="full" lang="fr" aria-label="Footer">
+      <gcds-footer role="contentinfo" display="full" lang="fr">
         <mock:shadow-root>
           <gcds-sr-only tag="h2">À propos de ce site</gcds-sr-only>
           <div class="gcds-footer__main">
@@ -481,7 +481,7 @@ describe('gcds-footer', () => {
       ></gcds-footer>`,
     });
     expect(page.root).toEqualHtml(`
-      <gcds-footer contextual-heading="Heading" contextual-links="{ &quot;Link 1&quot;: &quot;#red&quot;, &quot;Link 2&quot;: &quot;#green&quot;, &quot;Link 3&quot;: &quot;#blue&quot; }" display="full" lang="en" role="contentinfo" aria-label="Footer">
+      <gcds-footer contextual-heading="Heading" contextual-links="{ &quot;Link 1&quot;: &quot;#red&quot;, &quot;Link 2&quot;: &quot;#green&quot;, &quot;Link 3&quot;: &quot;#blue&quot; }" display="full" lang="en" role="contentinfo">
         <mock:shadow-root>
           <gcds-sr-only tag="h2">About this site</gcds-sr-only>
           <div class="gcds-footer__contextual">
@@ -692,7 +692,7 @@ describe('gcds-footer', () => {
         ></gcds-footer>`,
     });
     expect(page.root).toEqualHtml(`
-      <gcds-footer role="contentinfo" display="compact" lang="en" sub-links="{ &quot;Link 1&quot;: &quot;#red&quot;, &quot;Link 2&quot;: &quot;#green&quot;, &quot;Link 3&quot;: &quot;#blue&quot; }" aria-label="Footer">
+      <gcds-footer role="contentinfo" display="compact" lang="en" sub-links="{ &quot;Link 1&quot;: &quot;#red&quot;, &quot;Link 2&quot;: &quot;#green&quot;, &quot;Link 3&quot;: &quot;#blue&quot; }">
         <mock:shadow-root>
           <gcds-sr-only tag="h2">About this site</gcds-sr-only>
           <div class="gcds-footer__sub">
@@ -727,5 +727,15 @@ describe('gcds-footer', () => {
         </mock:shadow-root>
       </gcds-footer>
     `);
+  });
+
+  it('does not set an English label on the footer landmark of a French page', async () => {
+    const page = await newSpecPage({
+      components: [GcdsFooter],
+      html: `<div lang="fr"><gcds-footer></gcds-footer></div>`,
+    });
+    const footer = page.body.querySelector('gcds-footer');
+    expect(footer.getAttribute('role')).toBe('contentinfo');
+    expect(footer.hasAttribute('aria-label')).toBe(false);
   });
 });

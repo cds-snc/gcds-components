@@ -1,6 +1,6 @@
 {
   "name": "@gcds-core/components",
-  "version": "1.7.1",
+  "version": "1.8.0",
   "author": "Government of Canada / Gouvernement du Canada",
   "description": "Web components for the GCDS",
   "homepage": "https://design-system.canada.ca/",
@@ -50,7 +50,7 @@
   },
   "dependencies": {
     "@tanstack/table-core": "^8.21.3",
-    "dompurify": "^3.4.17"
+    "dompurify": "^3.5.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",
@@ -60,7 +60,7 @@
     "@babel/preset-typescript": "^7.21.0",
     "@bgotink/playwright-coverage": "^0.3.2",
     "@gcds-core/fonts": "^1.1.1",
-    "@gcds-core/tokens": "^1.6.0",
+    "@gcds-core/tokens": "^1.7.0",
     "@playwright/test": "^1.56.0",
     "@stencil/angular-outputtarget": "file:../../utils/angular-output-target",
     "@stencil/core": "^4.43.4",
@@ -99,9 +99,9 @@
     "postcss-nested": "^6.0.0",
     "prettier": "^3.5.3",
     "puppeteer": "^24.9.0",
-    "react-syntax-highlighter": "^15.5.0",
+    "react-syntax-highlighter": "^16.1.2",
     "sass": "^1.43.5",
-    "serve": "^14.2.4",
+    "serve": "^14.2.8",
     "stencil-inline-svg": "^1.1.0",
     "storybook": "^8.6.19",
     "workbox-build": "^7.0.0"

@@ -7275,6 +7275,102 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/gcds-tag/gcds-tag.tsx",
+      "declarations": [
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "gcds-tag",
+          "name": "GcdsTag",
+          "description": "A tag is a static label used to categorize, identify, or describe content.",
+          "attributes": [
+            {
+              "name": "color",
+              "description": "Sets the colour of the tag.\nTag colours are decorative and don't carry meaning.",
+              "type": {
+                "text": "\"blue\" | \"gray\" | \"green\" | \"purple\" | \"red\" | \"yellow\""
+              },
+              "default": "'gray'",
+              "fieldName": "color"
+            },
+            {
+              "name": "size",
+              "description": "Sets the size of the tag.",
+              "type": {
+                "text": "\"regular\" | \"small\""
+              },
+              "default": "'regular'",
+              "fieldName": "size"
+            },
+            {
+              "name": "tooltip-position",
+              "description": "Sets the preferred side for the tooltip shown when the tag text is truncated.\nThe tooltip moves to another side if there is not enough room.",
+              "type": {
+                "text": "\"bottom\" | \"left\" | \"right\" | \"top\""
+              },
+              "default": "'top'",
+              "fieldName": "tooltipPosition"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "color",
+              "description": "Sets the colour of the tag.\nTag colours are decorative and don't carry meaning.",
+              "type": {
+                "text": "\"blue\" | \"gray\" | \"green\" | \"purple\" | \"red\" | \"yellow\""
+              },
+              "default": "'gray'",
+              "attribute": "color"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "description": "Sets the size of the tag.",
+              "type": {
+                "text": "\"regular\" | \"small\""
+              },
+              "default": "'regular'",
+              "attribute": "size"
+            },
+            {
+              "kind": "field",
+              "name": "tooltipPosition",
+              "description": "Sets the preferred side for the tooltip shown when the tag text is truncated.\nThe tooltip moves to another side if there is not enough room.",
+              "type": {
+                "text": "\"bottom\" | \"left\" | \"right\" | \"top\""
+              },
+              "default": "'top'",
+              "attribute": "tooltip-position"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "Slot for the tag text. Text longer than 20 characters is truncated\nwith an ellipsis and the full text is shown in a tooltip."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GcdsTag",
+          "declaration": {
+            "name": "GcdsTag"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "gcds-tag",
+          "declaration": {
+            "name": "GcdsTag"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/gcds-text/gcds-text.tsx",
       "declarations": [
         {

@@ -4485,7 +4485,8 @@
           "gcds-link"
         ],
         "gcds-signature": [
-          "gcds-sr-only"
+          "gcds-sr-only",
+          "gcds-link"
         ],
         "gcds-link": [
           "gcds-icon"
@@ -5748,7 +5749,8 @@
           "gcds-link"
         ],
         "gcds-signature": [
-          "gcds-sr-only"
+          "gcds-sr-only",
+          "gcds-link"
         ]
       }
     },
@@ -8438,7 +8440,8 @@
         "gcds-error-summary",
         "gcds-footer",
         "gcds-header",
-        "gcds-lang-toggle"
+        "gcds-lang-toggle",
+        "gcds-signature"
       ],
       "dependencies": [
         "gcds-icon"
@@ -8463,6 +8466,9 @@
           "gcds-link"
         ],
         "gcds-lang-toggle": [
+          "gcds-link"
+        ],
+        "gcds-signature": [
           "gcds-link"
         ]
       }
@@ -11160,11 +11166,16 @@
         "gcds-header"
       ],
       "dependencies": [
-        "gcds-sr-only"
+        "gcds-sr-only",
+        "gcds-link"
       ],
       "dependencyGraph": {
         "gcds-signature": [
-          "gcds-sr-only"
+          "gcds-sr-only",
+          "gcds-link"
+        ],
+        "gcds-link": [
+          "gcds-icon"
         ],
         "gcds-footer": [
           "gcds-signature"
@@ -11855,6 +11866,208 @@
           "gcds-error-message"
         ]
       }
+    },
+    {
+      "filePath": "src/components/gcds-tag/gcds-tag.tsx",
+      "encapsulation": "shadow",
+      "tag": "gcds-tag",
+      "readme": "# gcds-tag\n",
+      "docs": "A tag is a static label used to categorize, identify, or describe content.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "default - Slot for the tag text. Text longer than 20 characters is truncated\nwith an ellipsis and the full text is shown in a tooltip."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "color",
+          "type": "\"blue\" | \"gray\" | \"green\" | \"purple\" | \"red\" | \"yellow\"",
+          "complexType": {
+            "original": "| 'blue'\n    | 'gray'\n    | 'green'\n    | 'purple'\n    | 'red'\n    | 'yellow'",
+            "resolved": "\"blue\" | \"gray\" | \"green\" | \"purple\" | \"red\" | \"yellow\"",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "color",
+          "reflectToAttr": false,
+          "docs": "Sets the colour of the tag.\nTag colours are decorative and don't carry meaning.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "'gray'"
+            }
+          ],
+          "default": "'gray'",
+          "values": [
+            {
+              "value": "blue",
+              "type": "string"
+            },
+            {
+              "value": "gray",
+              "type": "string"
+            },
+            {
+              "value": "green",
+              "type": "string"
+            },
+            {
+              "value": "purple",
+              "type": "string"
+            },
+            {
+              "value": "red",
+              "type": "string"
+            },
+            {
+              "value": "yellow",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "size",
+          "type": "\"regular\" | \"small\"",
+          "complexType": {
+            "original": "'regular' | 'small'",
+            "resolved": "\"regular\" | \"small\"",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "size",
+          "reflectToAttr": false,
+          "docs": "Sets the size of the tag.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "'regular'"
+            }
+          ],
+          "default": "'regular'",
+          "values": [
+            {
+              "value": "regular",
+              "type": "string"
+            },
+            {
+              "value": "small",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "tooltipPosition",
+          "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+          "complexType": {
+            "original": "| 'top'\n    | 'right'\n    | 'bottom'\n    | 'left'",
+            "resolved": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "tooltip-position",
+          "reflectToAttr": false,
+          "docs": "Sets the preferred side for the tooltip shown when the tag text is truncated.\nThe tooltip moves to another side if there is not enough room.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "'top'"
+            }
+          ],
+          "default": "'top'",
+          "values": [
+            {
+              "value": "bottom",
+              "type": "string"
+            },
+            {
+              "value": "left",
+              "type": "string"
+            },
+            {
+              "value": "right",
+              "type": "string"
+            },
+            {
+              "value": "top",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [
+        {
+          "event": "pointerenter",
+          "capture": false,
+          "passive": true
+        },
+        {
+          "event": "pointerleave",
+          "capture": false,
+          "passive": true
+        },
+        {
+          "event": "pointerdown",
+          "capture": false,
+          "passive": true
+        },
+        {
+          "event": "pointerup",
+          "capture": false,
+          "passive": true
+        },
+        {
+          "event": "pointerdown",
+          "target": "document",
+          "capture": false,
+          "passive": true
+        },
+        {
+          "event": "keydown",
+          "target": "document",
+          "capture": false,
+          "passive": false
+        },
+        {
+          "event": "scroll",
+          "target": "document",
+          "capture": true,
+          "passive": true
+        },
+        {
+          "event": "resize",
+          "target": "window",
+          "capture": false,
+          "passive": true
+        }
+      ],
+      "styles": [],
+      "slots": [
+        {
+          "name": "default",
+          "docs": "Slot for the tag text. Text longer than 20 characters is truncated\nwith an ellipsis and the full text is shown in a tooltip."
+        }
+      ],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
     },
     {
       "filePath": "src/components/gcds-text/gcds-text.tsx",

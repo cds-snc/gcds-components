@@ -8,17 +8,35 @@ import { test } from '../../../../tests/base.visual';
  * To update baselines after an intentional visual change, trigger the
  * "Update visual snapshots" workflow in GitHub Actions on your branch.
  */
-test.describe('gcds-pagination', () => {
-  test('default', async ({ page }) => {
-    // Screenshot just the component, not the surrounding preview chrome
-    await expect(
-      page.locator('[data-variant="default"] .preview-component'),
-    ).toHaveScreenshot('default.png');
-  });
 
-  test('simple', async ({ page }) => {
-    await expect(
-      page.locator('[data-variant="simple"] .preview-component'),
-    ).toHaveScreenshot('simple.png');
+const tests = [
+  'default',
+  'simple',
+  'default-french',
+  'simple-french'
+];
+
+/*
+ * Since the pagination has unique styling depending on screen size
+ * test the pagination on desktop and mobile sizing.
+ */
+test.describe('gcds-pagination - desktop', () => {
+  test.use({ viewport: { width: 1280, height: 1080 } });
+  tests.map(name => {
+    test(`${name}`, async ({ page }) => {
+      await expect(
+        page.locator(`[data-variant="${name}"] .preview-component`),
+      ).toHaveScreenshot(`desktop-${name}.png`);
+    });
+  });
+});
+test.describe('gcds-pagination - mobile', () => {
+  test.use({ viewport: { width: 480, height: 640 } });
+  tests.map(name => {
+    test(`${name}`, async ({ page }) => {
+      await expect(
+        page.locator(`[data-variant="${name}"] .preview-component`),
+      ).toHaveScreenshot(`mobile-${name}.png`);
+    });
   });
 });
