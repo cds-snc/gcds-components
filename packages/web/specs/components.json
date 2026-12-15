@@ -2602,7 +2602,7 @@
           },
           "mutable": false,
           "attr": "name",
-          "reflectToAttr": false,
+          "reflectToAttr": true,
           "docs": "Name attribute for the date input.",
           "docsTags": [],
           "values": [
@@ -3873,7 +3873,7 @@
           },
           "mutable": false,
           "attr": "name",
-          "reflectToAttr": false,
+          "reflectToAttr": true,
           "docs": "Name attribute for file input element.",
           "docsTags": [],
           "values": [
@@ -7272,7 +7272,7 @@
           },
           "mutable": false,
           "attr": "name",
-          "reflectToAttr": false,
+          "reflectToAttr": true,
           "docs": "Name attribute for an input element.",
           "docsTags": [],
           "values": [
@@ -12677,7 +12677,7 @@
           },
           "mutable": false,
           "attr": "name",
-          "reflectToAttr": false,
+          "reflectToAttr": true,
           "docs": "Name attribute for a textarea element.",
           "docsTags": [],
           "values": [

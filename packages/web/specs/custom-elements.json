@@ -1687,7 +1687,8 @@
                 "text": "string"
               },
               "readonly": true,
-              "attribute": "name"
+              "attribute": "name",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -2549,7 +2550,8 @@
                 "text": "string"
               },
               "readonly": true,
-              "attribute": "name"
+              "attribute": "name",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -4284,7 +4286,8 @@
                 "text": "string"
               },
               "readonly": true,
-              "attribute": "name"
+              "attribute": "name",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -7734,7 +7737,8 @@
                 "text": "string"
               },
               "readonly": true,
-              "attribute": "name"
+              "attribute": "name",
+              "reflects": true
             },
             {
               "kind": "field",
