@@ -40,6 +40,8 @@ export class GcdsDialog {
   private observedEl?: HTMLElement;
   private previousFocus?: HTMLElement | null;
   private opener?: HTMLElement | null;
+  private isShown = false;
+  private closeValue: string | null = null;
   private headingId = `gcds-dialog-title-${++dialogCount}`;
 
   /**
@@ -131,11 +133,16 @@ export class GcdsDialog {
   @Event() gcdsOpen!: EventEmitter<void>;
 
   /**
-   * Emitted before the dialog closes (close button, Escape or `data-gcds-close`).
+   * Emitted before the dialog closes from the close button or Escape.
    * Use `preventDefault()` to keep it open.
-   * `detail` is the `data-gcds-close` value.
    */
-  @Event({ cancelable: true }) gcdsClose!: EventEmitter<string | null>;
+  @Event({ cancelable: true }) gcdsCancel!: EventEmitter<void>;
+
+  /**
+   * Emitted after the dialog closes.
+   * `detail` is the `data-gcds-close` value, or `null`.
+   */
+  @Event() gcdsClose!: EventEmitter<string | null>;
 
   /**
    * Methods
@@ -178,6 +185,8 @@ export class GcdsDialog {
     this.opener = null;
 
     dialog.showModal();
+    this.isShown = true;
+    this.closeValue = null;
 
     this.lockScroll(true);
     this.checkScrollable();
@@ -195,14 +204,21 @@ export class GcdsDialog {
 
     this.lockScroll(false);
     this.restoreFocus();
+
+    if (this.isShown) {
+      this.isShown = false;
+      const value = this.closeValue;
+      this.closeValue = null;
+      this.gcdsClose.emit(value);
+    }
   }
 
   /**
-   * Run when user asks to close (close button, Escape or data-gcds-close).
-   * Emits a cancelable gcdsClose event.
+   * Run when user dismisses the dialog (close button or Escape).
+   * Emits a cancelable gcdsCancel event.
    */
-  private requestClose(value: string | null = null) {
-    const event = this.gcdsClose.emit(value);
+  private requestCancel() {
+    const event = this.gcdsCancel.emit();
 
     if (!event.defaultPrevented) {
       this.open = false;
@@ -223,7 +239,8 @@ export class GcdsDialog {
 
     if (!trigger || trigger.closest('gcds-dialog') !== this.el) return;
 
-    this.requestClose(trigger.getAttribute('data-gcds-close'));
+    this.closeValue = trigger.getAttribute('data-gcds-close');
+    this.open = false;
   }
 
   /**
@@ -321,7 +338,7 @@ export class GcdsDialog {
 
   private handleCancel = (e: Event) => {
     e.preventDefault();
-    this.requestClose();
+    this.requestCancel();
   };
 
   private handleKeyDown = (e: KeyboardEvent) => {
@@ -336,7 +353,7 @@ export class GcdsDialog {
     if (closest !== this.el) return;
 
     e.preventDefault();
-    this.requestClose();
+    this.requestCancel();
   };
 
   private handleNativeClose = () => {
@@ -420,7 +437,7 @@ export class GcdsDialog {
                 type="button"
                 class="dialog__close"
                 aria-label={i18n[lang].closeBtn}
-                onClick={() => this.requestClose()}
+                onClick={() => this.requestCancel()}
               >
                 <gcds-icon name="close" size="h5" />
               </button>

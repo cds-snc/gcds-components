@@ -3414,6 +3414,20 @@
       ],
       "events": [
         {
+          "event": "gcdsCancel",
+          "detail": "void",
+          "bubbles": true,
+          "complexType": {
+            "original": "void",
+            "resolved": "void",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted before the dialog closes from the close button or Escape.\nUse `preventDefault()` to keep it open.",
+          "docsTags": []
+        },
+        {
           "event": "gcdsClose",
           "detail": "string",
           "bubbles": true,
@@ -3424,7 +3438,7 @@
           },
           "cancelable": true,
           "composed": true,
-          "docs": "Emitted before the dialog closes (close button, Escape or `data-gcds-close`).\nUse `preventDefault()` to keep it open.\n`detail` is the `data-gcds-close` value.",
+          "docs": "Emitted after the dialog closes.\n`detail` is the `data-gcds-close` value, or `null`.",
           "docsTags": []
         },
         {

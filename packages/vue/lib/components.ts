@@ -226,9 +226,11 @@ export const GcdsDialog: StencilVueComponent<JSX.GcdsDialog> = /*@__PURE__*/ def
   'size',
   'layout',
   'gcdsOpen',
+  'gcdsCancel',
   'gcdsClose'
 ], [
   'gcdsOpen',
+  'gcdsCancel',
   'gcdsClose'
 ]);
 

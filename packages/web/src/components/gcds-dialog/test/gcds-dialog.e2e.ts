@@ -54,11 +54,11 @@ test.describe('gcds-dialog', () => {
     expect(await activeId(page)).toBe('trigger');
   });
 
-  test('gcdsClose can be prevented', async ({ page }) => {
+  test('gcdsCancel can be prevented', async ({ page }) => {
     await page.evaluate(() => {
       document
         .querySelector('#dialog')
-        .addEventListener('gcdsClose', e => e.preventDefault());
+        .addEventListener('gcdsCancel', e => e.preventDefault());
     });
     await openWithTrigger(page, 'trigger', 'dialog');
     await page.keyboard.press('Escape');
@@ -90,12 +90,15 @@ test.describe('gcds-dialog', () => {
     expect(await activeId(page)).toBe('trigger');
   });
 
-  test('gcdsClose detail says what closed the dialog', async ({ page }) => {
+  test('gcdsClose fires after closing with the data-gcds-close value', async ({
+    page,
+  }) => {
     await page.evaluate(() => {
       const host = document.querySelector<HTMLGcdsDialogElement>('#dialog');
       host.dataset.closeDetails = '';
       host.addEventListener('gcdsClose', (e: CustomEvent<string | null>) => {
-        host.dataset.closeDetails += `${JSON.stringify(e.detail)};`;
+        const closed = !host.shadowRoot.querySelector('dialog').open;
+        host.dataset.closeDetails += `${JSON.stringify(e.detail)}${closed ? '' : '!'};`;
       });
     });
     const details = () =>
@@ -117,18 +120,43 @@ test.describe('gcds-dialog', () => {
     await page.locator('#dialog .dialog__close').click();
     await expect(nativeDialog(page)).toBeHidden();
 
-    expect(await details()).toBe('"confirm";"";null;');
+    await openWithTrigger(page, 'trigger', 'dialog');
+    await page.keyboard.press('Escape');
+    await expect(nativeDialog(page)).toBeHidden();
+
+    await openWithTrigger(page, 'trigger', 'dialog');
+    await page.evaluate(() =>
+      document.querySelector<HTMLGcdsDialogElement>('#dialog').closeDialog(),
+    );
+    await expect(nativeDialog(page)).toBeHidden();
+
+    expect(await details()).toBe('"confirm";"";null;null;null;');
   });
 
-  test('gcdsClose can prevent data-gcds-close', async ({ page }) => {
+  test('gcdsCancel fires for the close button and Escape only', async ({
+    page,
+  }) => {
     await page.evaluate(() => {
-      document
-        .querySelector('#dialog')
-        .addEventListener('gcdsClose', e => e.preventDefault());
+      const host = document.querySelector<HTMLGcdsDialogElement>('#dialog');
+      host.addEventListener('gcdsCancel', () => {
+        host.dataset.cancelCount = String(
+          Number(host.dataset.cancelCount ?? 0) + 1,
+        );
+      });
     });
+
+    await openWithTrigger(page, 'trigger', 'dialog');
+    await page.locator('#dialog .dialog__close').click();
+    await openWithTrigger(page, 'trigger', 'dialog');
+    await page.keyboard.press('Escape');
     await openWithTrigger(page, 'trigger', 'dialog');
     await page.locator('#cancel button').click();
-    await expect(nativeDialog(page)).toBeVisible();
+    await expect(nativeDialog(page)).toBeHidden();
+
+    await expect(page.locator('#dialog')).toHaveAttribute(
+      'data-cancel-count',
+      '2',
+    );
   });
 
   test('data-gcds-close in a nested dialog only closes that dialog', async ({

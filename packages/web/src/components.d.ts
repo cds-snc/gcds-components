@@ -1907,6 +1907,7 @@ declare global {
     };
     interface HTMLGcdsDialogElementEventMap {
         "gcdsOpen": void;
+        "gcdsCancel": void;
         "gcdsClose": string | null;
     }
     /**
@@ -2941,7 +2942,11 @@ declare namespace LocalJSX {
          */
         "layout"?: 'centered' | 'sheet' | 'full';
         /**
-          * Emitted before the dialog closes (close button, Escape or `data-gcds-close`). Use `preventDefault()` to keep it open. `detail` is the `data-gcds-close` value.
+          * Emitted before the dialog closes from the close button or Escape. Use `preventDefault()` to keep it open.
+         */
+        "onGcdsCancel"?: (event: GcdsDialogCustomEvent<void>) => void;
+        /**
+          * Emitted after the dialog closes. `detail` is the `data-gcds-close` value, or `null`.
          */
         "onGcdsClose"?: (event: GcdsDialogCustomEvent<string | null>) => void;
         /**

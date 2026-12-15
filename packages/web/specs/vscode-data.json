@@ -934,7 +934,7 @@
       "name": "gcds-dialog",
       "description": {
         "kind": "markdown",
-        "value": "The modal dialog is a window that appears over page content and limits interaction to the dialog until it's closed.\nAdd `data-gcds-open` with the dialog's `id` to any element to open it, and `data-gcds-close` to any element inside to close it.\n\n**Slots**\n- `body`: Slot for the main message or task of the dialog.\n- `footer`: Slot for the dialog actions, such as confirm or cancel buttons. Place the primary action last.\n\n**Events**\n- `gcdsClose`\n- `gcdsOpen`"
+        "value": "The modal dialog is a window that appears over page content and limits interaction to the dialog until it's closed.\nAdd `data-gcds-open` with the dialog's `id` to any element to open it, and `data-gcds-close` to any element inside to close it.\n\n**Slots**\n- `body`: Slot for the main message or task of the dialog.\n- `footer`: Slot for the dialog actions, such as confirm or cancel buttons. Place the primary action last.\n\n**Events**\n- `gcdsCancel`\n- `gcdsClose`\n- `gcdsOpen`"
       },
       "attributes": [
         {

@@ -664,7 +664,7 @@ export declare interface GcdsDetails extends Components.GcdsDetails {
 @ProxyCmp({
   inputs: ['dialogTitle', 'layout', 'open', 'size'],
   methods: ['openDialog', 'closeDialog'],
-  outputs: ['gcdsOpen', 'gcdsClose']
+  outputs: ['gcdsOpen', 'gcdsCancel', 'gcdsClose']
 })
 @Component({
   selector: 'gcds-dialog',
@@ -672,7 +672,7 @@ export declare interface GcdsDetails extends Components.GcdsDetails {
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['dialogTitle', 'layout', 'open', 'size'],
-  outputs: ['gcdsOpen', 'gcdsClose'],
+  outputs: ['gcdsOpen', 'gcdsCancel', 'gcdsClose'],
   standalone: false,
 })
 export class GcdsDialog {
@@ -699,7 +699,7 @@ export class GcdsDialog {
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
-    proxyOutputs(this, ['gcdsOpen', 'gcdsClose']);
+    proxyOutputs(this, ['gcdsOpen', 'gcdsCancel', 'gcdsClose']);
   }
 }
 
@@ -710,9 +710,13 @@ export declare interface GcdsDialog extends Components.GcdsDialog {
    */
   gcdsOpen: EventEmitter<CustomEvent<void>>;
   /**
-   * Emitted before the dialog closes (close button, Escape or `data-gcds-close`).
+   * Emitted before the dialog closes from the close button or Escape.
 Use `preventDefault()` to keep it open.
-`detail` is the `data-gcds-close` value.
+   */
+  gcdsCancel: EventEmitter<CustomEvent<void>>;
+  /**
+   * Emitted after the dialog closes.
+`detail` is the `data-gcds-close` value, or `null`.
    */
   gcdsClose: EventEmitter<CustomEvent<string | null>>;
 }

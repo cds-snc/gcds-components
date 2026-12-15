@@ -2170,8 +2170,15 @@
           ],
           "events": [
             {
+              "name": "gcdsCancel",
+              "description": "Emitted before the dialog closes from the close button or Escape.\nUse `preventDefault()` to keep it open.",
+              "type": {
+                "text": "CustomEvent<void>"
+              }
+            },
+            {
               "name": "gcdsClose",
-              "description": "Emitted before the dialog closes (close button, Escape or `data-gcds-close`).\nUse `preventDefault()` to keep it open.\n`detail` is the `data-gcds-close` value.",
+              "description": "Emitted after the dialog closes.\n`detail` is the `data-gcds-close` value, or `null`.",
               "type": {
                 "text": "CustomEvent<string>"
               }

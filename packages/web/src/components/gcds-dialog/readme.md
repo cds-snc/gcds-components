@@ -22,10 +22,11 @@ Add `data-gcds-open` with the dialog's `id` to any element to open it, and `data
 
 ## Events
 
-| Event       | Description                                                                                                                                                    | Type                  |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| `gcdsClose` | Emitted before the dialog closes (close button, Escape or `data-gcds-close`). Use `preventDefault()` to keep it open. `detail` is the `data-gcds-close` value. | `CustomEvent<string>` |
-| `gcdsOpen`  | Emitted when the dialog opens.                                                                                                                                 | `CustomEvent<void>`   |
+| Event        | Description                                                                                               | Type                  |
+| ------------ | --------------------------------------------------------------------------------------------------------- | --------------------- |
+| `gcdsCancel` | Emitted before the dialog closes from the close button or Escape. Use `preventDefault()` to keep it open. | `CustomEvent<void>`   |
+| `gcdsClose`  | Emitted after the dialog closes. `detail` is the `data-gcds-close` value, or `null`.                      | `CustomEvent<string>` |
+| `gcdsOpen`   | Emitted when the dialog opens.                                                                            | `CustomEvent<void>`   |
 
 
 ## Methods
