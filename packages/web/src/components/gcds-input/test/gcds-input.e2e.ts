@@ -40,6 +40,23 @@ test.describe('gcds-input', () => {
     expect(states).toEqual([false, true, false, false, true, true]);
   });
 
+  test('submits a value with a programmatically assigned name', async ({ page }) => {
+    const entries = await page.evaluate(async () => {
+      const form = document.createElement('form');
+      const field = document.createElement('gcds-input');
+      field.inputId = 'contact-id';
+      field.label = 'Contact';
+      field.name = 'contact';
+      field.value = 'prefilled';
+      form.append(field);
+      document.body.append(form);
+      await field.componentOnReady();
+      return Array.from(new FormData(form).entries());
+    });
+
+    expect(entries).toEqual([['contact', 'prefilled']]);
+  });
+
   test('renders', async ({ page }) => {
     const element = page.locator('gcds-input');
 

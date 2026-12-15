@@ -106,7 +106,7 @@ export class GcdsInput {
   /**
    * Name attribute for an input element.
    */
-  @Prop() name!: string;
+  @Prop({ reflect: true }) name!: string;
 
   /**
    * Form field label
