@@ -58,13 +58,14 @@ describe('gcds-dialog', () => {
     ).toBe(true);
   });
 
-  it('logs an error when the dialog title is missing', async () => {
+  it('logs an error and does not render when the dialog title is missing', async () => {
     const spy = jest.spyOn(console, 'error').mockImplementation(() => {});
-    await newSpecPage({
+    const page = await newSpecPage({
       components: [GcdsDialog],
       html: `<gcds-dialog><p slot="body">Content</p></gcds-dialog>`,
     });
     expect(spy).toHaveBeenCalled();
+    expect(page.root.shadowRoot.querySelector('dialog')).toBeNull();
     spy.mockRestore();
   });
 

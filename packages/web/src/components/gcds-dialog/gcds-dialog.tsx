@@ -15,6 +15,7 @@ import { assignLanguage, observerConfig, logError } from '../../utils/utils';
 import i18n from './i18n/i18n';
 
 let dialogCount = 0;
+let pageOverflow: string | null = null;
 
 /**
  * The modal dialog is a window that appears over page content and limits interaction to the dialog until it's closed.
@@ -36,6 +37,7 @@ export class GcdsDialog {
   private bodyEl?: HTMLElement;
   private footerEl?: HTMLElement;
   private resizeObserver?: ResizeObserver;
+  private observedEl?: HTMLElement;
   private previousFocus?: HTMLElement | null;
   private opener?: HTMLElement | null;
   private headingId = `gcds-dialog-title-${++dialogCount}`;
@@ -270,13 +272,20 @@ export class GcdsDialog {
     const root = document.documentElement;
 
     if (lock) {
+      if (pageOverflow === null) pageOverflow = root.style.overflow;
       root.style.setProperty('overflow', 'hidden');
     } else if (
+      pageOverflow !== null &&
       !Array.from(
         document.querySelectorAll<HTMLGcdsDialogElement>('gcds-dialog'),
       ).some(dialog => dialog !== this.el && dialog.open)
     ) {
-      root.style.removeProperty('overflow');
+      if (pageOverflow) {
+        root.style.setProperty('overflow', pageOverflow);
+      } else {
+        root.style.removeProperty('overflow');
+      }
+      pageOverflow = null;
     }
   }
 
@@ -304,7 +313,28 @@ export class GcdsDialog {
     this.hasFooter = this.hasSlot('footer');
   };
 
+  private validateRequiredProps() {
+    this.validateDialogTitle();
+
+    return !this.errors.includes('dialogTitle');
+  }
+
   private handleCancel = (e: Event) => {
+    e.preventDefault();
+    this.requestClose();
+  };
+
+  private handleKeyDown = (e: KeyboardEvent) => {
+    if (e.key !== 'Escape' || e.isComposing || e.defaultPrevented) return;
+
+    const closest = e
+      .composedPath()
+      .find(
+        node => node instanceof HTMLElement && node.tagName === 'GCDS-DIALOG',
+      );
+
+    if (closest !== this.el) return;
+
     e.preventDefault();
     this.requestClose();
   };
@@ -321,20 +351,27 @@ export class GcdsDialog {
 
     this.updateLang();
 
-    this.validateDialogTitle();
+    const valid = this.validateRequiredProps();
     this.validateSize(this.size);
     this.validateLayout(this.layout);
     this.checkFooter();
 
-    if (this.errors.length > 0) {
+    if (!valid) {
       logError('gcds-dialog', this.errors);
     }
   }
 
-  componentDidLoad() {
-    if (typeof ResizeObserver !== 'undefined' && this.bodyEl) {
+  componentDidRender() {
+    const dialog = this.dialogEl;
+
+    if (!dialog || dialog === this.observedEl) return;
+
+    this.resizeObserver?.disconnect();
+    this.observedEl = dialog;
+
+    if (typeof ResizeObserver !== 'undefined') {
       this.resizeObserver = new ResizeObserver(this.checkScrollable);
-      [this.dialogEl, this.headerEl, this.bodyEl, this.footerEl].forEach(el =>
+      [dialog, this.headerEl, this.bodyEl, this.footerEl].forEach(el =>
         this.resizeObserver.observe(el),
       );
     }
@@ -356,52 +393,55 @@ export class GcdsDialog {
 
     return (
       <Host>
-        <dialog
-          class={`gcds-dialog dialog--${size} dialog--layout-${layout}`}
-          aria-labelledby={headingId}
-          ref={el => (this.dialogEl = el as HTMLDialogElement)}
-          onCancel={this.handleCancel}
-          onClose={this.handleNativeClose}
-        >
-          <div
-            class="dialog__header"
-            ref={el => (this.headerEl = el as HTMLElement)}
+        {this.validateRequiredProps() && (
+          <dialog
+            class={`gcds-dialog dialog--${size} dialog--layout-${layout}`}
+            aria-labelledby={headingId}
+            ref={el => (this.dialogEl = el as HTMLDialogElement)}
+            onCancel={this.handleCancel}
+            onClose={this.handleNativeClose}
+            onKeyDown={this.handleKeyDown}
           >
-            <gcds-heading
-              id={headingId}
-              class="dialog__heading"
-              tag="h2"
-              marginTop="0"
-              marginBottom="0"
-              characterLimit={false}
+            <div
+              class="dialog__header"
+              ref={el => (this.headerEl = el as HTMLElement)}
             >
-              {dialogTitle}
-            </gcds-heading>
-            <button
-              type="button"
-              class="dialog__close"
-              aria-label={i18n[lang].closeBtn}
-              onClick={() => this.requestClose()}
+              <gcds-heading
+                id={headingId}
+                class="dialog__heading"
+                tag="h2"
+                marginTop="0"
+                marginBottom="0"
+                characterLimit={false}
+              >
+                {dialogTitle}
+              </gcds-heading>
+              <button
+                type="button"
+                class="dialog__close"
+                aria-label={i18n[lang].closeBtn}
+                onClick={() => this.requestClose()}
+              >
+                <gcds-icon name="close" size="h5" />
+              </button>
+            </div>
+
+            <div
+              class="dialog__body"
+              ref={el => (this.bodyEl = el as HTMLElement)}
             >
-              <gcds-icon name="close" size="h5" />
-            </button>
-          </div>
+              <slot name="body" onSlotchange={this.checkScrollable}></slot>
+            </div>
 
-          <div
-            class="dialog__body"
-            ref={el => (this.bodyEl = el as HTMLElement)}
-          >
-            <slot name="body" onSlotchange={this.checkScrollable}></slot>
-          </div>
-
-          <div
-            class={`dialog__footer${isScrollable ? ' dialog__footer--shadow' : ''}`}
-            hidden={!this.hasFooter}
-            ref={el => (this.footerEl = el as HTMLElement)}
-          >
-            <slot name="footer" onSlotchange={this.checkFooter}></slot>
-          </div>
-        </dialog>
+            <div
+              class={`dialog__footer${isScrollable ? ' dialog__footer--shadow' : ''}`}
+              hidden={!this.hasFooter}
+              ref={el => (this.footerEl = el as HTMLElement)}
+            >
+              <slot name="footer" onSlotchange={this.checkFooter}></slot>
+            </div>
+          </dialog>
+        )}
       </Host>
     );
   }

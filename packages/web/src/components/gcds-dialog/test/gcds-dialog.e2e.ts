@@ -63,8 +63,21 @@ test.describe('gcds-dialog', () => {
     await openWithTrigger(page, 'trigger', 'dialog');
     await page.keyboard.press('Escape');
     await expect(nativeDialog(page)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await page.keyboard.press('Escape');
+    await expect(nativeDialog(page)).toBeVisible();
     await page.locator('#dialog .dialog__close').click();
     await expect(nativeDialog(page)).toBeVisible();
+  });
+
+  test('restores the page overflow after closing', async ({ page }) => {
+    await page.evaluate(() => {
+      document.documentElement.style.overflow = 'hidden';
+    });
+    await openWithTrigger(page, 'trigger', 'dialog');
+    await page.keyboard.press('Escape');
+    await expect(nativeDialog(page)).toBeHidden();
+    expect(await rootOverflow(page)).toBe('hidden');
   });
 
   test('data-gcds-close closes and restores focus to trigger', async ({
