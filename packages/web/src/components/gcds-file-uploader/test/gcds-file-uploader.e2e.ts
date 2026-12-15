@@ -5,6 +5,34 @@ import { test } from '../../../../tests/base';
 import path from 'path';
 
 test.describe('gcds-file-uploader', () => {
+  test('submits a file with a programmatically assigned name', async ({ page }) => {
+    await page.evaluate(async () => {
+      const form = document.createElement('form');
+      form.id = 'upload-form';
+      const field = document.createElement('gcds-file-uploader');
+      field.uploaderId = 'attachment-id';
+      field.label = 'Attachment';
+      field.name = 'attachment';
+      form.append(field);
+      document.body.append(form);
+      await field.componentOnReady();
+    });
+
+    const form = page.locator('#upload-form');
+    await expect(form.locator('gcds-file-uploader')).toHaveAttribute('name', 'attachment');
+    await form.locator('input[type=file]').setInputFiles({
+      name: 'example.txt',
+      mimeType: 'text/plain',
+      buffer: Buffer.from('example'),
+    });
+
+    const fileName = await form.evaluate((el: HTMLFormElement) => {
+      const file = new FormData(el).get('attachment');
+      return file instanceof File ? file.name : null;
+    });
+    expect(fileName).toBe('example.txt');
+  });
+
   test('renders', async ({ page }) => {
     const element = page.locator('gcds-file-uploader');
 
