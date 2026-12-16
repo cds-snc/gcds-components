@@ -889,7 +889,12 @@ test.describe('gcds-date-input a11y tests', () => {
 
     await page.waitForChanges();
 
-    expect(element.locator('legend')).toBeHidden();
+    await expect(element.locator('legend')).toHaveClass('legend--hidden');
+    await expect(element.locator('legend')).toHaveCSS('position', 'absolute');
+    await expect(element.locator('legend')).toHaveCSS('width', '1px');
+    await expect(element.locator('legend')).toHaveCSS('height', '1px');
+    await expect(element.locator('legend')).toHaveCSS('overflow', 'hidden');
+    await expect(element.locator('legend')).toHaveCSS('clip-path', 'inset(100%)');
 
     const results = await new AxeBuilder({ page })
       .include('gcds-date-input')
