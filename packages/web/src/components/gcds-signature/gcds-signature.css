@@ -13,6 +13,10 @@
       display: flex;
     }
 
+    gcds-link::part(link):focus {
+      background-color: transparent;
+    }
+
     svg {
       display: block;
       max-width: 100%;

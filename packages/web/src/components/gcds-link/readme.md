@@ -50,6 +50,7 @@ A link is a navigational element that brings a person to a new page, website, fi
  - [gcds-footer](../gcds-footer)
  - [gcds-header](../gcds-header)
  - [gcds-lang-toggle](../gcds-lang-toggle)
+ - [gcds-signature](../gcds-signature)
 
 ### Depends on
 
@@ -65,6 +66,7 @@ graph TD;
   gcds-footer --> gcds-link
   gcds-header --> gcds-link
   gcds-lang-toggle --> gcds-link
+  gcds-signature --> gcds-link
   style gcds-link fill:#26374a,stroke:#333,stroke-width:4px
 ```
 

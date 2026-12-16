@@ -138,7 +138,7 @@ export class GcdsTextarea {
   /**
    * Name attribute for a textarea element.
    */
-  @Prop() name!: string;
+  @Prop({ reflect: true }) name!: string;
 
   /**
    * Specifies if a form field is required or not.

@@ -6,6 +6,23 @@ import { test } from '../../../../tests/base';
 import { validationErrors } from '../../../utils/i18n/validation-errors';
 
 test.describe('gcds-date-input', () => {
+  test('submits a value with a programmatically assigned name', async ({ page }) => {
+    const entries = await page.evaluate(async () => {
+      const form = document.createElement('form');
+      const field = document.createElement('gcds-date-input');
+      field.legend = 'Start date';
+      field.format = 'full';
+      field.name = 'start';
+      field.value = '2026-01-15';
+      form.append(field);
+      document.body.append(form);
+      await field.componentOnReady();
+      return Array.from(new FormData(form).entries());
+    });
+
+    expect(entries).toEqual([['start', '2026-01-15']]);
+  });
+
   test('renders', async ({ page }) => {
     const element = page.locator('gcds-date-input');
 

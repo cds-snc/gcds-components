@@ -28,11 +28,14 @@ The signature is the Government of Canada landmark identifier found in the heade
 ### Depends on
 
 - [gcds-sr-only](../gcds-sr-only)
+- [gcds-link](../gcds-link)
 
 ### Graph
 ```mermaid
 graph TD;
   gcds-signature --> gcds-sr-only
+  gcds-signature --> gcds-link
+  gcds-link --> gcds-icon
   gcds-footer --> gcds-signature
   gcds-header --> gcds-signature
   style gcds-signature fill:#26374a,stroke:#333,stroke-width:4px
