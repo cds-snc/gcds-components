@@ -4,6 +4,19 @@ import { expect } from '@playwright/test';
 import { test } from '../../../../tests/base';
 
 test.describe('gcds-card', () => {
+  test('renders after required properties arrive on separate updates', async ({ page }) => {
+    const card = await page.evaluateHandle(async () => {
+      const field = document.createElement('gcds-card');
+      document.body.append(field);
+      await field.componentOnReady();
+      return field;
+    });
+    await card.evaluate(el => { el.cardTitle = 'Service'; });
+    await page.waitForFunction(el => el.getAttribute('card-title') === 'Service', card);
+    await card.evaluate(el => { el.href = '/service'; });
+    await expect.poll(() => card.evaluate(el => !!el.shadowRoot.querySelector('a, gcds-link'))).toBe(true);
+  });
+
   test('renders', async ({ page }) => {
     const element = page.locator('gcds-card');
 
