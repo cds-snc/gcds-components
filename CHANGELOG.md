@@ -1,7 +1,9 @@
 ([Français](#journal-des-modifications))
 # Changelog
 
-## [1.9.0](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.8.0...@gcds-core/components-v1.9.0) (2026-12-16)
+## [1.9.0](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.8.0...@gcds-core/components-v1.9.0)
+
+Released on: 2026-12-16
 
 
 ### :rocket: New Features
