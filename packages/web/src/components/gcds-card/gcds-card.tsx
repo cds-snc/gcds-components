@@ -9,7 +9,7 @@ import {
   EventEmitter,
   Watch,
 } from '@stencil/core';
-import { assignLanguage, observerConfig, logError } from '../../utils/utils';
+import { assignLanguage, observerConfig, logError, handleErrors } from '../../utils/utils';
 import i18n from './i18n/i18n';
 
 /**
@@ -37,11 +37,7 @@ export class GcdsCard {
   @Prop({ reflect: true }) cardTitle!: string;
   @Watch('cardTitle')
   validateCardTitle() {
-    if ((!this.cardTitle || this.cardTitle.trim() == '') && !this.el.querySelector('[slot="title"]')) {
-      this.errors.push('cardTitle');
-    } else if (this.errors.includes('cardTitle')) {
-      this.errors.splice(this.errors.indexOf('cardTitle'), 1);
-    }
+    handleErrors(this.errors, 'cardTitle', this.cardTitle?.trim() || this.el.querySelector('[slot="title"]'));
   }
 
   /**
@@ -50,11 +46,7 @@ export class GcdsCard {
   @Prop({ reflect: true }) href!: string;
   @Watch('href')
   validateHref() {
-    if (!this.href || this.href.trim() == '') {
-      this.errors.push('href');
-    } else if (this.errors.includes('href')) {
-      this.errors.splice(this.errors.indexOf('href'), 1);
-    }
+    handleErrors(this.errors, 'href', this.href);
   }
 
   /**
@@ -158,6 +150,44 @@ export class GcdsCard {
 
     return true;
   }
+
+  /*
+   * The description sits above the card link's overlay so nested content,
+   * such as an abbr tooltip, stays reachable. Pass a click on its text to the
+   * card link so the whole card stays clickable, unless the click landed on
+   * something interactive, a modifier key is held or the user was selecting
+   * text. The original click stops here, so listeners get one click event.
+   */
+  private handleDescriptionClick = (e: MouseEvent) => {
+    for (const node of e.composedPath()) {
+      if (node === e.currentTarget) break;
+      if (
+        node instanceof HTMLElement &&
+        node.matches(
+          'a, button, input, select, textarea, label, summary, [role="button"], [tabindex]:not([tabindex="-1"]), [contenteditable]',
+        )
+      ) {
+        return;
+      }
+    }
+
+    if (
+      e.defaultPrevented ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.shiftKey ||
+      e.altKey ||
+      window.getSelection()?.toString()
+    ) {
+      return;
+    }
+
+    e.stopPropagation();
+    this.el.shadowRoot
+      .querySelector('gcds-link')
+      ?.shadowRoot?.querySelector('a')
+      ?.click();
+  };
 
   /**
    * Whether the consumer supplied their own title or description through a slot.
@@ -293,13 +323,21 @@ export class GcdsCard {
   private get renderDescription() {
     if (this.hasSlottedDescription) {
       return (
-        <div class="gcds-card__description">
+        // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
+        <div
+          class="gcds-card__description"
+          onClick={this.handleDescriptionClick}
+        >
           <slot></slot>
         </div>
       );
     } else if (this.description) {
       return (
-        <div class="gcds-card__description">
+        // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
+        <div
+          class="gcds-card__description"
+          onClick={this.handleDescriptionClick}
+        >
           <gcds-text margin-bottom="0">
             <slot>{this.description}</slot>
           </gcds-text>

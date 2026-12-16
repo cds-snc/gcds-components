@@ -1,4 +1,4 @@
-import { Component, Host, Element, Watch, State, Prop, h } from '@stencil/core';
+import { Component, Host, Element, Watch, State, Prop, h, Fragment } from '@stencil/core';
 import { assignLanguage, observerConfig } from '../../utils/utils';
 import i18n from './i18n/i18n';
 
@@ -100,30 +100,25 @@ export class GcdsSignature {
 
   render() {
     const { type, hasLink, lang, selectSVG } = this;
-
-    const sigAttrs = {
-      class: 'gcds-signature',
-    };
-    const Tag = hasLink ? 'a' : 'div';
-
-    if (Tag === 'a') {
-      sigAttrs['href'] = i18n[lang].link;
-    }
+    const signatureContent = (
+      <Fragment>
+        <div innerHTML={selectSVG}></div>
+        <gcds-sr-only tag="span" lang={lang === 'en' ? 'fr' : 'en'}>
+          {lang === 'en' ? `/ ${i18n.fr.gc}` : `/ ${i18n.en.gc}`}
+        </gcds-sr-only>
+      </Fragment>
+    );
 
     return (
       <Host>
         {type === 'signature' ? (
-          <Tag {...sigAttrs}>
-            <div innerHTML={selectSVG}></div>
-            <gcds-sr-only
-              tag="span"
-              lang={lang === 'en' ? 'fr' : 'en'}>
-              {lang === 'en'
-                ? `/ ${i18n.fr.gc}`
-                : `/ ${i18n.en.gc}`
-              }
-            </gcds-sr-only>
-          </Tag>
+          hasLink ? (
+            <gcds-link class="gcds-signature" href={i18n[lang].link}>
+              {signatureContent}
+            </gcds-link>
+          ) : (
+            <div class="gcds-signature">{signatureContent}</div>
+          )
         ) : (
           <div class="gcds-signature" innerHTML={selectSVG}></div>
         )}

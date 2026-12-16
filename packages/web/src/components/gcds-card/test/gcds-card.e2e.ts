@@ -4,6 +4,19 @@ import { expect } from '@playwright/test';
 import { test } from '../../../../tests/base';
 
 test.describe('gcds-card', () => {
+  test('renders after required properties arrive on separate updates', async ({ page }) => {
+    const card = await page.evaluateHandle(async () => {
+      const field = document.createElement('gcds-card');
+      document.body.append(field);
+      await field.componentOnReady();
+      return field;
+    });
+    await card.evaluate(el => { el.cardTitle = 'Service'; });
+    await page.waitForFunction(el => el.getAttribute('card-title') === 'Service', card);
+    await card.evaluate(el => { el.href = '/service'; });
+    await expect.poll(() => card.evaluate(el => !!el.shadowRoot.querySelector('a, gcds-link'))).toBe(true);
+  });
+
   test('renders', async ({ page }) => {
     const element = page.locator('gcds-card');
 
@@ -26,6 +39,25 @@ test.describe('gcds-card', () => {
 
     expect(gcdsClick.events).toHaveLength(1);
     expect(click.events).toHaveLength(1);
+  });
+
+  test('follows the card link when the description text is clicked', async ({
+    page,
+  }) => {
+    await page.goto('/components/gcds-card/test/gcds-card.e2e.html');
+
+    const gcdsClick = await page.spyOnEvent('gcdsClick');
+    const click = await page.spyOnEvent('click');
+
+    await page
+      .locator('gcds-card')
+      .getByText('This is a card with an img and possibly more')
+      .first()
+      .click();
+
+    expect(gcdsClick.events).toHaveLength(1);
+    expect(click.events).toHaveLength(1);
+    await expect(page).toHaveURL(/#red$/);
   });
 });
 

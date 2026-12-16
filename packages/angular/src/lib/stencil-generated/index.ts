@@ -40,6 +40,7 @@ export const DIRECTIVES = [
   d.GcdsSrOnly,
   d.GcdsStepper,
   d.GcdsTable,
+  d.GcdsTag,
   d.GcdsText,
   d.GcdsTextarea,
   d.GcdsTopNav,

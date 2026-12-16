@@ -1,6 +1,42 @@
 ([Français](#journal-des-modifications))
 # Changelog
 
+## [1.8.0](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.7.1...@gcds-core/components-v1.8.0) (2026-12-09)
+
+
+### :rocket: New Features
+
+* **gcds-tag:** Add new tag component ([#1472](https://github.com/cds-snc/gcds-components/issues/1472)) ([ce31341](https://github.com/cds-snc/gcds-components/commit/ce31341accbf4c5d902d32eb9c095e81297fb717))
+* **gcds-signature:** Add GCDS custom events to signature ([#1530](https://github.com/cds-snc/gcds-components/issues/1530)) ([bbabd59](https://github.com/cds-snc/gcds-components/commit/bbabd59ed551a18b5525ab06c3b4b731ec4fca38))
+
+
+### :bug: :wrench: Bug Fixes
+
+* **gcds-footer:** remove the footer landmark label ([#1506](https://github.com/cds-snc/gcds-components/issues/1506)) ([4e12834](https://github.com/cds-snc/gcds-components/commit/4e12834af8343e530cc0f49761f5d83b7b60bcd9))
+* **gcds-pagination:** start previous/next accessible names with the visible label ([#1525](https://github.com/cds-snc/gcds-components/issues/1525)) ([0b1d93e](https://github.com/cds-snc/gcds-components/commit/0b1d93e16d36e081cacd2e1c7f6b476ac7910353))
+* **gcds-radios:** submit preset and assigned value with the form ([#1497](https://github.com/cds-snc/gcds-components/issues/1497)) ([a1d70f1](https://github.com/cds-snc/gcds-components/commit/a1d70f18fae4672c5c7434efe933130b7d8aa818)), closes [#1493](https://github.com/cds-snc/gcds-components/issues/1493)
+* **gcds-search:** remove whitespace caused by icon ([#1492](https://github.com/cds-snc/gcds-components/issues/1492)) ([0ae17d6](https://github.com/cds-snc/gcds-components/commit/0ae17d6e1f5da926d21ec37edcfaf135ab14f739))
+
+
+### :pencil: Documentation
+
+* remove incorrect slot comment/doc from gcds-label ([#1500](https://github.com/cds-snc/gcds-components/issues/1500)) ([7a0ebb1](https://github.com/cds-snc/gcds-components/commit/7a0ebb16dd4820e509f8bc5209e9f397a7208f3c))
+
+## [1.7.1](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.7.0...@gcds-core/components-v1.7.1) (2026-11-16)
+
+### :bug: :wrench: Bug Fixes
+
+* **gcds-footer:** signature size for mobile footers ([#1473](https://github.com/cds-snc/gcds-components/issues/1473)) ([367c1c7](https://github.com/cds-snc/gcds-components/commit/367c1c744f1f43c36a237113df71b7514fc02112))
+* **gcds-card:** register clicks on the card description text ([#1471](https://github.com/cds-snc/gcds-components/issues/1471)) ([79a0d28](https://github.com/cds-snc/gcds-components/commit/79a0d28d02cc90b16a3c000c7da442acdcc80cec))
+* **gcds-top-nav + gcds-side-nav:** focus trap on specific window size ([#1479](https://github.com/cds-snc/gcds-components/issues/1479)) ([5bd57b5](https://github.com/cds-snc/gcds-components/commit/5bd57b543843858a6dc2b7bc8d66cce80a515178))
+
+### :lock: Security
+* **gcds-topic-menu:** Fixed a security issue in how `gcds-topic-menu` handles menu content loaded from a remote source. The content is now sanitized before it is added to the page. All users of `gcds-topic-menu` should upgrade to this version. A security advisory with more details will follow. ([965a615](https://github.com/cds-snc/gcds-components/commit/965a61539367259633eddcdf4f6d3a18e7cf0957))
+
+
+### 📄 Others
+* add version, date and license to JS and CSS dist files ([#1485](https://github.com/cds-snc/gcds-components/pull/1485)) ([11ff5a2](https://github.com/cds-snc/gcds-components/commit/11ff5a250323f94b34c24814efe9cd3052a76384))
+
 ## [1.7.0](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.6.0...@gcds-core/components-v1.7.0) (2026-10-21)
 
 
