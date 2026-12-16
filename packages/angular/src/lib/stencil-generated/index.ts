@@ -12,6 +12,7 @@ export const DIRECTIVES = [
   d.GcdsDateInput,
   d.GcdsDateModified,
   d.GcdsDetails,
+  d.GcdsDialog,
   d.GcdsErrorMessage,
   d.GcdsErrorSummary,
   d.GcdsFieldset,
