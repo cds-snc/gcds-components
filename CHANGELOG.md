@@ -19,7 +19,9 @@ Released on: 2026-12-16
 * **gcds-notice:** Render notices when required properties are set after load ([#1512](https://github.com/cds-snc/gcds-components/issues/1512)) ([03aa501](https://github.com/cds-snc/gcds-components/commit/03aa501d1d415911d29cec65b2d1fb1246436612))
 * Include programmatically named form components in form submissions ([#1511](https://github.com/cds-snc/gcds-components/issues/1511)) ([9ae3b9a](https://github.com/cds-snc/gcds-components/commit/9ae3b9aa71e97be4dbc7b8e265eb5c3955d664ec))
 
-## [1.8.0](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.7.1...@gcds-core/components-v1.8.0) (2026-12-09)
+## [1.8.0](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.7.1...@gcds-core/components-v1.8.0)
+
+Released on: 2026-12-09
 
 
 ### :rocket: New Features
