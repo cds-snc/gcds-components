@@ -1,6 +1,20 @@
 ([Français](#journal-des-modifications))
 # Changelog
 
+## [1.9.0](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-react-v1.8.0...@gcds-core/components-react-v1.9.0) (2026-12-16)
+
+
+### Patch
+
+* **@gcds-core/components-react:** Synchronize GCDS Components versions
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @gcds-core/components bumped from ^1.8.0 to ^1.9.0
+
 ## [1.8.0](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-react-v1.7.1...@gcds-core/components-react-v1.8.0) (2026-12-09)
 
 
