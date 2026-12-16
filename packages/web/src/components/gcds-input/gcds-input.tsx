@@ -148,6 +148,11 @@ export class GcdsInput {
   @Watch('value')
   watchValue(val) {
     this.internals.setFormValue(val ? val : null);
+
+    if (this.shadowElement && this.shadowElement.value !== (val ?? '')) {
+      this.shadowElement.value = val ?? '';
+      this.updateValidity(this.getLengthValidity());
+    }
   }
 
   /**
@@ -475,6 +480,17 @@ export class GcdsInput {
     this.value = state;
   }
 
+  private getLengthValidity(): ValidityStateFlags | undefined {
+    if (!this.value) return;
+
+    if (this.minlength != null && this.value.length < this.minlength) {
+      return { tooShort: true };
+    }
+    if (this.maxlength != null && this.value.length > this.maxlength) {
+      return { tooLong: true };
+    }
+  }
+
   /**
    * Update gcds-input's validity using internal input
    */
@@ -552,17 +568,7 @@ export class GcdsInput {
   }
 
   componentDidLoad() {
-    let lengthValidity;
-    // maxlength/minlength validation on load
-    if (this.value && (this.minlength || this.maxlength)) {
-      if (this.minlength && this.value.length < this.minlength) {
-        lengthValidity = { tooShort: true };
-      } else if (this.maxlength && this.value.length > this.maxlength) {
-        lengthValidity = { tooLong: true };
-      }
-    }
-
-    this.updateValidity(lengthValidity);
+    this.updateValidity(this.getLengthValidity());
 
     // Logic to enable autofocus
     if (this.autofocus) {
