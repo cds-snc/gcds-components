@@ -23,25 +23,11 @@ export class GcdsNotice {
    * The notice role property specifies the style of notice to be displayed.
    */
   @Prop() noticeRole!: 'danger' | 'info' | 'success' | 'warning';
-  validateNoticeRole() {
-    if (!this.noticeRole) {
-      this.errors.push('noticeRole');
-    } else if (this.errors.includes('noticeRole')) {
-      this.errors.splice(this.errors.indexOf('noticeRole'), 1);
-    }
-  }
 
   /**
    * Set the notice title.
    */
   @Prop() noticeTitle!: string;
-  validateNoticeTitle() {
-    if (!this.noticeTitle || this.noticeTitle === '') {
-      this.errors.push('noticeTitle');
-    } else if (this.errors.includes('noticeTitle')) {
-      this.errors.splice(this.errors.indexOf('noticeTitle'), 1);
-    }
-  }
 
   /**
    * The notice title tag property specifies the HTML heading element for the title.
@@ -49,26 +35,10 @@ export class GcdsNotice {
    * in order to maintain heading hierarchy and accessibility for assistive technologies.
    */
   @Prop() noticeTitleTag!: 'h2' | 'h3' | 'h4' | 'h5';
-  validateNoticeTitleTag() {
-    if (
-      !this.noticeTitleTag ||
-      !['h2', 'h3', 'h4', 'h5'].includes(this.noticeTitleTag)
-    ) {
-      this.errors.push('noticeTitleTag');
-    } else if (this.errors.includes('noticeTitleTag')) {
-      this.errors.splice(this.errors.indexOf('noticeTitleTag'), 1);
-    }
-  }
 
   /**
    * States
    */
-
-  /**
-   * State to track validation on properties
-   * Contains a list of properties that have an error associated with them
-   */
-  @State() errors: Array<string> = [];
 
   /**
    * Language of rendered component
@@ -87,29 +57,15 @@ export class GcdsNotice {
     observer.observe(this.el, observerConfig);
   }
 
-  private validateChildren() {
-    if (this.el.innerHTML.trim() == '') {
-      this.errors.push('children');
-    } else if (this.errors.includes('children')) {
-      this.errors.splice(this.errors.indexOf('children'), 1);
+  private getValidationErrors(): string[] {
+    const errors: string[] = [];
+    if (!this.noticeTitle) errors.push('noticeTitle');
+    if (!this.noticeRole) errors.push('noticeRole');
+    if (!['h2', 'h3', 'h4', 'h5'].includes(this.noticeTitleTag)) {
+      errors.push('noticeTitleTag');
     }
-  }
-
-  private validateRequiredProps() {
-    this.validateNoticeTitle();
-    this.validateNoticeRole();
-    this.validateNoticeTitleTag();
-    this.validateChildren();
-
-    if (
-      this.errors.includes('noticeRole') ||
-      this.errors.includes('noticeTitle') ||
-      this.errors.includes('noticeTitleTag') ||
-      this.errors.includes('children')
-    ) {
-      return false;
-    }
-    return true;
+    if (!this.el.innerHTML.trim()) errors.push('children');
+    return errors;
   }
 
   async componentWillLoad() {
@@ -118,10 +74,10 @@ export class GcdsNotice {
 
     this.updateLang();
 
-    const valid = this.validateRequiredProps();
+    const errors = this.getValidationErrors();
 
-    if (!valid) {
-      logError('gcds-notice', this.errors);
+    if (errors.length) {
+      logError('gcds-notice', errors);
     }
   }
 
@@ -143,7 +99,7 @@ export class GcdsNotice {
 
     return (
       <Host>
-        {this.validateRequiredProps() && (
+        {this.getValidationErrors().length === 0 && (
           <section class={`gcds-notice notice--role-${noticeRole}`}>
             <gcds-icon
               class="notice__icon"
