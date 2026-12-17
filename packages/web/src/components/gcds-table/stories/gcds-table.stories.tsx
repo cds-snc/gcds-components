@@ -90,6 +90,14 @@ export default {
         defaultValue: { summary: false },
       },
     },
+    striped: {
+      control: { type: 'select' },
+      options: [false, true],
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: false },
+      },
+    },
     ...langProp,
 
     // Slots
@@ -125,6 +133,7 @@ const Template = args =>
   ${args.paginationSize != 10 ? `pagination-size="${args.paginationSize}"` : null}
   ${args.paginationSizeOptions != '[10, 25, 50, 0,]' ? `pagination-size-options="${args.paginationSizeOptions}"` : null}
   ${args.sort ? `sort` : null}
+  ${args.striped ? `striped` : null}
 >
   ${args.caption}
 </gcds-table>
@@ -140,6 +149,7 @@ const Template = args =>
   ${args.paginationSize != 10 ? `pagination-size="${args.paginationSize}"` : null}
   ${args.paginationSizeOptions ? `pagination-size-options="${args.paginationSizeOptions}"` : null}
   ${args.sort ? `sort` : null}
+  ${args.striped ? `striped` : null}
 >
   ${args.caption}
 </gcds-table-ng>
@@ -155,6 +165,7 @@ const Template = args =>
   ${args.paginationSize != 10 ? `paginationSize="${args.paginationSize}"` : null}
   ${args.paginationSizeOptions != '[10, 25, 50, 0,]' ? `paginationSizeOptions="${args.paginationSizeOptions}"` : null}
   ${args.sort ? `sort` : null}
+  ${args.striped ? `striped` : null}
 >
   ${args.caption != '' ? args.caption : null}
 </GcdsTable>
@@ -171,6 +182,7 @@ const TemplatePlayground = args => `
   ${args.paginationSize != 10 ? `pagination-size="${args.paginationSize}"` : null}
   ${args.paginationSizeOptions ? `pagination-size-options="${args.paginationSizeOptions}"` : null}
   ${args.sort ? `sort` : null}
+  ${args.striped ? `striped` : null}
 >
   ${args.caption}
 </gcds-table>
@@ -279,6 +291,14 @@ export const Sort = Template.bind({});
 Sort.args = {
   ...defaultTableProperties,
   sort: true,
+};
+
+// ------ Table striped ------
+
+export const Striped = Template.bind({});
+Striped.args = {
+  ...defaultTableProperties,
+  striped: true,
 };
 
 // ------ Table columns sortDirection ------

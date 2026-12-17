@@ -5857,6 +5857,15 @@
                 "type": "boolean",
                 "required": false
               }
+            },
+            {
+              "name": "striped",
+              "description": "Alternate the background colour of body rows to help follow a row across.",
+              "default": "false",
+              "value": {
+                "type": "boolean",
+                "required": false
+              }
             }
           ],
           "slots": [
@@ -5922,6 +5931,12 @@
               {
                 "name": "sort",
                 "description": "Enable global column sorting (can be overridden per column)",
+                "type": "boolean",
+                "default": "false"
+              },
+              {
+                "name": "striped",
+                "description": "Alternate the background colour of body rows to help follow a row across.",
                 "type": "boolean",
                 "default": "false"
               }

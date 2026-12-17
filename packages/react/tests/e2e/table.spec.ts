@@ -80,3 +80,19 @@ test('Table has rendered', async ({ page }) => {
     weight: 69,
   });
 });
+
+test('Table is striped', async ({ page }) => {
+  await page.goto('http://localhost:5173/table');
+
+  await expect
+    .poll(
+      async () =>
+        page.locator('gcds-table').evaluate(el => (el as any).data?.length),
+      { message: 'API has failed to load', timeout: 10000 },
+    )
+    .toBeGreaterThan(1);
+
+  const rows = page.locator('gcds-table tbody tr');
+  await expect(rows.nth(0)).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expect(rows.nth(1)).toHaveCSS('background-color', 'rgb(242, 242, 242)');
+});

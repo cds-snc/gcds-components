@@ -28,6 +28,7 @@ const COMPONENT_INPUTS = new Set([
   'paginationsize',
   'paginationsizeoptions',
   'sort',
+  'striped',
 ]);
 
 @Component({
@@ -45,6 +46,7 @@ const COMPONENT_INPUTS = new Set([
       [paginationSize]="paginationSize"
       [paginationSizeOptions]="paginationSizeOptions"
       [sort]="sort"
+      [striped]="striped"
     >
       <ng-content select="[slot='caption']"></ng-content>
 
@@ -84,6 +86,7 @@ export class GcdsTableWithSlotsComponent
   @Input() paginationSize = 10;
   @Input() paginationSizeOptions: number[] = [10, 25, 50, 0];
   @Input() sort = false;
+  @Input() striped = false;
 
   @ContentChildren(GcdsCellDirective)
   cellTemplates!: QueryList<GcdsCellDirective>;

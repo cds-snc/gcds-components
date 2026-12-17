@@ -14,6 +14,7 @@ type TableSetupOptions = {
   pagination?: boolean;
   paginationSize?: number;
   paginationSizeOptions?: number[];
+  striped?: boolean;
 };
 
 test.describe('gcds-table', () => {
@@ -110,6 +111,7 @@ test.describe('gcds-table', () => {
         pagination = false,
         paginationSize,
         paginationSizeOptions,
+        striped = false,
       } = options;
 
       await this.element.waitFor({ state: 'attached' });
@@ -121,6 +123,7 @@ test.describe('gcds-table', () => {
           table.filter = payload.filter;
           table.sort = payload.sort;
           table.pagination = payload.pagination;
+          table.striped = payload.striped;
           if (payload.paginationSize !== undefined) {
             table.paginationSize = payload.paginationSize;
           }
@@ -138,6 +141,7 @@ test.describe('gcds-table', () => {
           pagination,
           paginationSize,
           paginationSizeOptions,
+          striped,
         },
       );
 
@@ -852,6 +856,106 @@ test.describe('gcds-table', () => {
   });
 
   /**
+   * Striped rows
+   */
+  const STRIPE = 'rgb(242, 242, 242)';
+  const NONE = 'rgba(0, 0, 0, 0)';
+
+  const getRowBackgrounds = (element: Locator) =>
+    element
+      .locator('tbody tr')
+      .evaluateAll(rows =>
+        rows.map(row => getComputedStyle(row).backgroundColor),
+      );
+
+  test('striped: even body rows get the stripe background', async ({
+    page,
+  }) => {
+    const element = page.locator('gcds-table');
+    const tablePage = new GcdsTablePage(element, page);
+
+    await tablePage.setup({ striped: true, rows: pokemonRows });
+
+    await expect
+      .poll(() => getRowBackgrounds(element))
+      .toEqual([NONE, STRIPE, NONE]);
+  });
+
+  test('striped: off by default', async ({ page }) => {
+    const element = page.locator('gcds-table');
+    const tablePage = new GcdsTablePage(element, page);
+
+    await tablePage.setup({ rows: pokemonRows });
+
+    await expect
+      .poll(() => getRowBackgrounds(element))
+      .toEqual([NONE, NONE, NONE]);
+  });
+
+  test('striped: alternation follows sort and pagination', async ({ page }) => {
+    const element = page.locator('gcds-table');
+    const tablePage = new GcdsTablePage(element, page);
+
+    await tablePage.setup({
+      striped: true,
+      sort: true,
+      filter: false,
+      pagination: true,
+      paginationSize: 5,
+      columns: sortableTableColumns as HTMLGcdsTableElement['columns'],
+      rows: makeRows(8),
+    });
+
+    // Sort Pokédex descending (asc, then desc)
+    const pokedexSortButton = element
+      .locator('thead th')
+      .first()
+      .locator('button');
+    await tablePage.clickAndWait(pokedexSortButton);
+    await tablePage.clickAndWait(pokedexSortButton);
+    await expect
+      .poll(() => getVisiblePokedexValues(element))
+      .toEqual([8, 7, 6, 5, 4]);
+    await expect
+      .poll(() => getRowBackgrounds(element))
+      .toEqual([NONE, STRIPE, NONE, STRIPE, NONE]);
+
+    // Page 2 restarts the alternation with its first row
+    await tablePage.clickAndWait(
+      element.locator('gcds-pagination .list-btn-next a').first(),
+    );
+    await expect
+      .poll(() => getVisiblePokedexValues(element))
+      .toEqual([3, 2, 1]);
+    await expect
+      .poll(() => getRowBackgrounds(element))
+      .toEqual([NONE, STRIPE, NONE]);
+  });
+
+  test('striped: empty state row is not striped', async ({ page }) => {
+    const element = page.locator('gcds-table');
+    const tablePage = new GcdsTablePage(element, page);
+
+    await tablePage.setup({ striped: true, filter: true, rows: pokemonRows });
+    await tablePage.applyFilter('zzz');
+
+    await expect(tablePage.emptyCell).toBeVisible();
+    await expect.poll(() => getRowBackgrounds(element)).toEqual([NONE]);
+  });
+
+  test('striped: stacked mobile rows alternate', async ({ page }) => {
+    await page.setViewportSize({ width: 400, height: 900 });
+    const element = page.locator('gcds-table');
+    const tablePage = new GcdsTablePage(element, page);
+
+    await tablePage.setup({ striped: true, rows: pokemonRows });
+
+    await expect
+      .poll(() => getRowBackgrounds(element))
+      .toEqual([NONE, STRIPE, NONE]);
+  });
+
+  /**
    * Accessibility tests
    * Axe-core rules: https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md#wcag-21-level-a--aa-rules
    */
@@ -1034,6 +1138,23 @@ test.describe('gcds-table', () => {
       expect(
         pillResults.violations,
         `Color contrast violations on active filter pill:\n${JSON.stringify(pillResults.violations, null, 2)}`,
+      ).toHaveLength(0);
+    });
+
+    test('color contrast: striped rows meet ratios', async ({ page }) => {
+      const element = page.locator('gcds-table');
+      const tablePage = new GcdsTablePage(element, page);
+
+      await tablePage.setup({ striped: true, rows: pokemonRows });
+
+      const results = await new AxeBuilder({ page })
+        .withRules(['color-contrast'])
+        .include('gcds-table')
+        .analyze();
+
+      expect(
+        results.violations,
+        `Color contrast violations on striped rows:\n${JSON.stringify(results.violations, null, 2)}`,
       ).toHaveLength(0);
     });
   });

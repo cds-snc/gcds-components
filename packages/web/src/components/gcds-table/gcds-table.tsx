@@ -95,6 +95,9 @@ export class GcdsTable {
   /** Current filter string */
   @Prop({ mutable: true }) filterValue: string = '';
 
+  /** Alternate the background colour of body rows to help follow a row across. */
+  @Prop() striped: boolean = false;
+
   // ─── Internal state ───────────────────────────────────────────────────────
 
   @State() private sorting: SortingState = [];
@@ -544,7 +547,9 @@ export class GcdsTable {
 
     return (
       <Host>
-        <section class="gcds-table">
+        <section
+          class={`gcds-table${this.striped ? ' gcds-table--striped' : ''}`}
+        >
           {this.el.querySelector('[slot="caption"]') && (
             <div id="gcds-table__caption">
               <slot name="caption"></slot>

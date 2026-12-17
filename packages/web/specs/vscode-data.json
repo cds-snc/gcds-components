@@ -3485,6 +3485,14 @@
             "value": "Enable global column sorting (can be overridden per column)\n\nType: `boolean`"
           },
           "valueSet": "v"
+        },
+        {
+          "name": "striped",
+          "description": {
+            "kind": "markdown",
+            "value": "Alternate the background colour of body rows to help follow a row across.\n\nType: `boolean`"
+          },
+          "valueSet": "v"
         }
       ]
     },

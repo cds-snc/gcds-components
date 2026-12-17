@@ -60,6 +60,7 @@ async function getFirst151Pokemon() {
         [pagination]="true"
         [filter]="true"
         [sort]="true"
+        [striped]="true"
       >
         <div slot="caption">
           <gcds-heading tag="h4">Pokémon</gcds-heading>

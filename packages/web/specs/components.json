@@ -12028,6 +12028,35 @@
           "required": false,
           "getter": false,
           "setter": false
+        },
+        {
+          "name": "striped",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "striped",
+          "reflectToAttr": false,
+          "docs": "Alternate the background colour of body rows to help follow a row across.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
         }
       ],
       "methods": [

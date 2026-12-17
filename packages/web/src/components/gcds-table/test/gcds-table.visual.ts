@@ -39,4 +39,10 @@ test.describe('gcds-table', () => {
       page.locator('[data-variant="filter-sort"] .preview-component'),
     ).toHaveScreenshot('filter-sort.png');
   });
+
+  test('striped', async ({ page }) => {
+    await expect(
+      page.locator('[data-variant="striped"] .preview-component'),
+    ).toHaveScreenshot('striped.png');
+  });
 });

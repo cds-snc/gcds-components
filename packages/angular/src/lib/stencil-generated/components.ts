@@ -2288,7 +2288,7 @@ export declare interface GcdsStepper extends Components.GcdsStepper {}
 
 
 @ProxyCmp({
-  inputs: ['columns', 'data', 'filter', 'filterValue', 'pagination', 'paginationCurrentPage', 'paginationSize', 'paginationSizeOptions', 'sort'],
+  inputs: ['columns', 'data', 'filter', 'filterValue', 'pagination', 'paginationCurrentPage', 'paginationSize', 'paginationSizeOptions', 'sort', 'striped'],
   methods: ['getVisibleRows'],
   outputs: ['gcdsTableStateChange']
 })
@@ -2297,7 +2297,7 @@ export declare interface GcdsStepper extends Components.GcdsStepper {}
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['columns', 'data', 'filter', 'filterValue', 'pagination', 'paginationCurrentPage', 'paginationSize', 'paginationSizeOptions', 'sort'],
+  inputs: ['columns', 'data', 'filter', 'filterValue', 'pagination', 'paginationCurrentPage', 'paginationSize', 'paginationSizeOptions', 'sort', 'striped'],
   outputs: ['gcdsTableStateChange'],
   standalone: false,
 })
@@ -2340,6 +2340,10 @@ Use 0 to represent "All rows". @default [10, 25, 50, 0]
    * Current filter string @default ''
    */
   set filterValue(_: Components.GcdsTable['filterValue']) {};
+    /**
+   * Alternate the background colour of body rows to help follow a row across. @default false
+   */
+  set striped(_: Components.GcdsTable['striped']) {};
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
