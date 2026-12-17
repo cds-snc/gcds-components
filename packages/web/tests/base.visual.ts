@@ -86,14 +86,12 @@ const waitForGcdsHydration = async (page: Page) => {
  * These are the core typography fonts:
  * - Lato 700: headings
  * - Noto Sans 400: body text
- * - Noto Sans Mono 400: monospace text
  * - gcds-icons: component icons
  */
 const waitForFonts = async (page: Page) => {
   const fontDefinitions = [
     '700 16px "Lato"',
     '400 16px "Noto Sans"',
-    '400 16px "Noto Sans Mono"',
     'normal 16px "gcds-icons"',
   ];
 
