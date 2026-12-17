@@ -49,7 +49,7 @@ test.describe('gcds-alert a11y tests', () => {
       });
 
       const results = await new AxeBuilder({ page })
-        .withRules(['color-contrast'])
+        .withRules(['color-contrast-enhanced'])
         .include('gcds-alert')
         .analyze();
 

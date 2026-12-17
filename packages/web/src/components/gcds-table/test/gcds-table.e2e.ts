@@ -951,6 +951,8 @@ test.describe('gcds-table', () => {
 
       // Contrast rules used:
       //   color-contrast          → AA  (4.5:1 for normal text, 3:1 for large/UI)
+
+      // WCAG 2 AAA: color-contrast-enhanced is currently failing.  (7:1 for small text or 4.5:1 for large text,)
       const contrastRules = ['color-contrast'];
 
       await tablePage.setup({
