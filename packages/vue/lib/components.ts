@@ -15,6 +15,7 @@ import { defineCustomElement as defineGcdsContainer } from '@gcds-core/component
 import { defineCustomElement as defineGcdsDateInput } from '@gcds-core/components/dist/components/gcds-date-input.js';
 import { defineCustomElement as defineGcdsDateModified } from '@gcds-core/components/dist/components/gcds-date-modified.js';
 import { defineCustomElement as defineGcdsDetails } from '@gcds-core/components/dist/components/gcds-details.js';
+import { defineCustomElement as defineGcdsDialog } from '@gcds-core/components/dist/components/gcds-dialog.js';
 import { defineCustomElement as defineGcdsErrorMessage } from '@gcds-core/components/dist/components/gcds-error-message.js';
 import { defineCustomElement as defineGcdsErrorSummary } from '@gcds-core/components/dist/components/gcds-error-summary.js';
 import { defineCustomElement as defineGcdsFieldset } from '@gcds-core/components/dist/components/gcds-fieldset.js';
@@ -42,6 +43,7 @@ import { defineCustomElement as defineGcdsSignature } from '@gcds-core/component
 import { defineCustomElement as defineGcdsSrOnly } from '@gcds-core/components/dist/components/gcds-sr-only.js';
 import { defineCustomElement as defineGcdsStepper } from '@gcds-core/components/dist/components/gcds-stepper.js';
 import { defineCustomElement as defineGcdsTable } from '@gcds-core/components/dist/components/gcds-table.js';
+import { defineCustomElement as defineGcdsTag } from '@gcds-core/components/dist/components/gcds-tag.js';
 import { defineCustomElement as defineGcdsText } from '@gcds-core/components/dist/components/gcds-text.js';
 import { defineCustomElement as defineGcdsTextarea } from '@gcds-core/components/dist/components/gcds-textarea.js';
 import { defineCustomElement as defineGcdsTopNav } from '@gcds-core/components/dist/components/gcds-top-nav.js';
@@ -216,6 +218,21 @@ export const GcdsDetails: StencilVueComponent<JSX.GcdsDetails> = /*@__PURE__*/ d
   'gcdsFocus',
   'gcdsBlur',
   'gcdsClick'
+]);
+
+
+export const GcdsDialog: StencilVueComponent<JSX.GcdsDialog> = /*@__PURE__*/ defineContainer<JSX.GcdsDialog>('gcds-dialog', defineGcdsDialog, [
+  'open',
+  'dialogTitle',
+  'size',
+  'layout',
+  'gcdsOpen',
+  'gcdsCancel',
+  'gcdsClose'
+], [
+  'gcdsOpen',
+  'gcdsCancel',
+  'gcdsClose'
 ]);
 
 
@@ -628,6 +645,13 @@ export const GcdsTable: StencilVueComponent<JSX.GcdsTable> = /*@__PURE__*/ defin
   'gcdsTableStateChange'
 ], [
   'gcdsTableStateChange'
+]);
+
+
+export const GcdsTag: StencilVueComponent<JSX.GcdsTag> = /*@__PURE__*/ defineContainer<JSX.GcdsTag>('gcds-tag', defineGcdsTag, [
+  'color',
+  'size',
+  'tooltipPosition'
 ]);
 
 

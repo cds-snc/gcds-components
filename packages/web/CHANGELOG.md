@@ -1,6 +1,43 @@
 ([Français](#journal-des-modifications))
 # Changelog
 
+## [1.9.0](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.8.0...@gcds-core/components-v1.9.0) (2026-12-16)
+
+
+### :rocket: New Features
+
+* **gcds-dialog:** Add new dialog component ([#1546](https://github.com/cds-snc/gcds-components/issues/1546)) ([57695e8](https://github.com/cds-snc/gcds-components/commit/57695e876881bfc8a8ae95a008f54cae666e1ebc))
+
+
+### :bug: :wrench: Bug Fixes
+
+* **gcds-card:** Render cards when required properties arrive after initial load ([#1510](https://github.com/cds-snc/gcds-components/issues/1510)) ([49933ac](https://github.com/cds-snc/gcds-components/commit/49933acb1f07a0abf508399ae94a04c023380598))
+* **gcds-input:** Refresh form validity when the value is set programmatically ([#1509](https://github.com/cds-snc/gcds-components/issues/1509)) ([15920a1](https://github.com/cds-snc/gcds-components/commit/15920a19fd11904816cfa6b9f84b2bf49490a476))
+* **gcds-input:** round the numbers in the stepMismatch message ([#1550](https://github.com/cds-snc/gcds-components/issues/1550)) ([217cb0b](https://github.com/cds-snc/gcds-components/commit/217cb0bfe4466219a3406f0ea4cd813f6acf3656)), closes [#1545](https://github.com/cds-snc/gcds-components/issues/1545)
+* **gcds-notice:** Render notices when required properties are set after load ([#1512](https://github.com/cds-snc/gcds-components/issues/1512)) ([03aa501](https://github.com/cds-snc/gcds-components/commit/03aa501d1d415911d29cec65b2d1fb1246436612))
+* Include programmatically named form components in form submissions ([#1511](https://github.com/cds-snc/gcds-components/issues/1511)) ([9ae3b9a](https://github.com/cds-snc/gcds-components/commit/9ae3b9aa71e97be4dbc7b8e265eb5c3955d664ec))
+
+## [1.8.0](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.7.1...@gcds-core/components-v1.8.0) (2026-12-09)
+
+
+### :rocket: New Features
+
+* **gcds-tag:** Add new tag component ([#1472](https://github.com/cds-snc/gcds-components/issues/1472)) ([ce31341](https://github.com/cds-snc/gcds-components/commit/ce31341accbf4c5d902d32eb9c095e81297fb717))
+* **gcds-signature:** Add GCDS custom events to signature ([#1530](https://github.com/cds-snc/gcds-components/issues/1530)) ([bbabd59](https://github.com/cds-snc/gcds-components/commit/bbabd59ed551a18b5525ab06c3b4b731ec4fca38))
+
+
+### :bug: :wrench: Bug Fixes
+
+* **gcds-footer:** remove the footer landmark label ([#1506](https://github.com/cds-snc/gcds-components/issues/1506)) ([4e12834](https://github.com/cds-snc/gcds-components/commit/4e12834af8343e530cc0f49761f5d83b7b60bcd9))
+* **gcds-pagination:** start previous/next accessible names with the visible label ([#1525](https://github.com/cds-snc/gcds-components/issues/1525)) ([0b1d93e](https://github.com/cds-snc/gcds-components/commit/0b1d93e16d36e081cacd2e1c7f6b476ac7910353))
+* **gcds-radios:** submit preset and assigned value with the form ([#1497](https://github.com/cds-snc/gcds-components/issues/1497)) ([a1d70f1](https://github.com/cds-snc/gcds-components/commit/a1d70f18fae4672c5c7434efe933130b7d8aa818)), closes [#1493](https://github.com/cds-snc/gcds-components/issues/1493)
+* **gcds-search:** remove whitespace caused by icon ([#1492](https://github.com/cds-snc/gcds-components/issues/1492)) ([0ae17d6](https://github.com/cds-snc/gcds-components/commit/0ae17d6e1f5da926d21ec37edcfaf135ab14f739))
+
+
+### :pencil: Documentation
+
+* remove incorrect slot comment/doc from gcds-label ([#1500](https://github.com/cds-snc/gcds-components/issues/1500)) ([7a0ebb1](https://github.com/cds-snc/gcds-components/commit/7a0ebb16dd4820e509f8bc5209e9f397a7208f3c))
+
 ## [1.7.1](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.7.0...@gcds-core/components-v1.7.1) (2026-11-16)
 
 ### :bug: :wrench: Bug Fixes

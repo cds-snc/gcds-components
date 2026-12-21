@@ -58,7 +58,7 @@ export class GcdsDateInput {
   /**
    * Name attribute for the date input.
    */
-  @Prop() name!: string;
+  @Prop({ reflect: true }) name!: string;
   @Watch('name')
   validateName() {
     if (!this.name) {

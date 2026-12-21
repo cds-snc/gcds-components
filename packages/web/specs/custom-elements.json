@@ -1665,7 +1665,9 @@
               "type": {
                 "text": "string"
               },
-              "attribute": "name"
+              "readonly": true,
+              "attribute": "name",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -2026,6 +2028,180 @@
           "name": "gcds-details",
           "declaration": {
             "name": "GcdsDetails"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/gcds-dialog/gcds-dialog.tsx",
+      "declarations": [
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "gcds-dialog",
+          "name": "GcdsDialog",
+          "description": "The modal dialog is a window that appears over page content and limits interaction to the dialog until it's closed.\nAdd `data-gcds-open` with the dialog's `id` to any element to open it, and `data-gcds-close` to any element inside to close it.",
+          "attributes": [
+            {
+              "name": "dialog-title",
+              "description": "(required) The dialog title, it's also the accessible name of the dialog.",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "dialogTitle"
+            },
+            {
+              "name": "layout",
+              "description": "Sets the layout on small screens and phones in landscape. Has no effect on larger screens.\n- centered: a box in the middle of the screen\n- sheet: attached to the bottom of the screen\n- full: covers the whole screen",
+              "type": {
+                "text": "\"centered\" | \"full\" | \"sheet\""
+              },
+              "default": "'centered'",
+              "fieldName": "layout"
+            },
+            {
+              "name": "open",
+              "description": "Controls the visibility of the dialog. Adding the attribute opens the dialog, removing it closes it.",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "open"
+            },
+            {
+              "name": "size",
+              "description": "Sets the maximum width of the dialog on larger screens, and of the centered and sheet layouts on phones in landscape.",
+              "type": {
+                "text": "\"lg\" | \"md\" | \"sm\""
+              },
+              "default": "'md'",
+              "fieldName": "size"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "dialogTitle",
+              "description": "(required) The dialog title, it's also the accessible name of the dialog.",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "attribute": "dialog-title"
+            },
+            {
+              "kind": "field",
+              "name": "layout",
+              "description": "Sets the layout on small screens and phones in landscape. Has no effect on larger screens.\n- centered: a box in the middle of the screen\n- sheet: attached to the bottom of the screen\n- full: covers the whole screen",
+              "type": {
+                "text": "\"centered\" | \"full\" | \"sheet\""
+              },
+              "default": "'centered'",
+              "attribute": "layout"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "description": "Controls the visibility of the dialog. Adding the attribute opens the dialog, removing it closes it.",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "description": "Sets the maximum width of the dialog on larger screens, and of the centered and sheet layouts on phones in landscape.",
+              "type": {
+                "text": "\"lg\" | \"md\" | \"sm\""
+              },
+              "default": "'md'",
+              "attribute": "size"
+            },
+            {
+              "kind": "method",
+              "name": "closeDialog",
+              "description": "Close the dialog. Focus returns to the element that opened it.",
+              "return": {
+                "type": {
+                  "text": "Promise<void>",
+                  "references": [
+                    {
+                      "name": "Promise",
+                      "package": "global:"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "openDialog",
+              "description": "Open the dialog.",
+              "return": {
+                "type": {
+                  "text": "Promise<void>",
+                  "references": [
+                    {
+                      "name": "Promise",
+                      "package": "global:"
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "gcdsCancel",
+              "description": "Emitted before the dialog closes from the close button or Escape.\nUse `preventDefault()` to keep it open.",
+              "type": {
+                "text": "CustomEvent<void>"
+              }
+            },
+            {
+              "name": "gcdsClose",
+              "description": "Emitted after the dialog closes.\n`detail` is the `data-gcds-close` value, or `null`.",
+              "type": {
+                "text": "CustomEvent<string>"
+              }
+            },
+            {
+              "name": "gcdsOpen",
+              "description": "Emitted when the dialog opens.",
+              "type": {
+                "text": "CustomEvent<void>"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "body",
+              "description": "Slot for the main message or task of the dialog."
+            },
+            {
+              "name": "footer",
+              "description": "Slot for the dialog actions, such as confirm or cancel buttons. Place the primary action last."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GcdsDialog",
+          "declaration": {
+            "name": "GcdsDialog"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "gcds-dialog",
+          "declaration": {
+            "name": "GcdsDialog"
           }
         }
       ]
@@ -2529,7 +2705,9 @@
               "type": {
                 "text": "string"
               },
-              "attribute": "name"
+              "readonly": true,
+              "attribute": "name",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -4247,7 +4425,9 @@
               "type": {
                 "text": "string"
               },
-              "attribute": "name"
+              "readonly": true,
+              "attribute": "name",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -4586,12 +4766,6 @@
                 "text": "boolean"
               },
               "attribute": "required"
-            }
-          ],
-          "slots": [
-            {
-              "name": "",
-              "description": "Slot for the label content."
             }
           ]
         }
@@ -6587,7 +6761,7 @@
               "name": "getNavSize",
               "return": {
                 "type": {
-                  "text": "Promise<\"desktop\" | \"mobile\">",
+                  "text": "Promise<\"mobile\" | \"desktop\">",
                   "references": [
                     {
                       "name": "Promise",
@@ -7212,6 +7386,102 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/gcds-tag/gcds-tag.tsx",
+      "declarations": [
+        {
+          "kind": "class",
+          "customElement": true,
+          "tagName": "gcds-tag",
+          "name": "GcdsTag",
+          "description": "A tag is a static label used to categorize, identify, or describe content.",
+          "attributes": [
+            {
+              "name": "color",
+              "description": "Sets the colour of the tag.\nTag colours are decorative and don't carry meaning.",
+              "type": {
+                "text": "\"blue\" | \"gray\" | \"green\" | \"purple\" | \"red\" | \"yellow\""
+              },
+              "default": "'gray'",
+              "fieldName": "color"
+            },
+            {
+              "name": "size",
+              "description": "Sets the size of the tag.",
+              "type": {
+                "text": "\"regular\" | \"small\""
+              },
+              "default": "'regular'",
+              "fieldName": "size"
+            },
+            {
+              "name": "tooltip-position",
+              "description": "Sets the preferred side for the tooltip shown when the tag text is truncated.\nThe tooltip moves to another side if there is not enough room.",
+              "type": {
+                "text": "\"bottom\" | \"left\" | \"right\" | \"top\""
+              },
+              "default": "'top'",
+              "fieldName": "tooltipPosition"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "color",
+              "description": "Sets the colour of the tag.\nTag colours are decorative and don't carry meaning.",
+              "type": {
+                "text": "\"blue\" | \"gray\" | \"green\" | \"purple\" | \"red\" | \"yellow\""
+              },
+              "default": "'gray'",
+              "attribute": "color"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "description": "Sets the size of the tag.",
+              "type": {
+                "text": "\"regular\" | \"small\""
+              },
+              "default": "'regular'",
+              "attribute": "size"
+            },
+            {
+              "kind": "field",
+              "name": "tooltipPosition",
+              "description": "Sets the preferred side for the tooltip shown when the tag text is truncated.\nThe tooltip moves to another side if there is not enough room.",
+              "type": {
+                "text": "\"bottom\" | \"left\" | \"right\" | \"top\""
+              },
+              "default": "'top'",
+              "attribute": "tooltip-position"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "Slot for the tag text. Text longer than 20 characters is truncated\nwith an ellipsis and the full text is shown in a tooltip."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GcdsTag",
+          "declaration": {
+            "name": "GcdsTag"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "gcds-tag",
+          "declaration": {
+            "name": "GcdsTag"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/gcds-text/gcds-text.tsx",
       "declarations": [
         {
@@ -7664,7 +7934,9 @@
               "type": {
                 "text": "string"
               },
-              "attribute": "name"
+              "readonly": true,
+              "attribute": "name",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -7921,7 +8193,7 @@
               "name": "getNavSize",
               "return": {
                 "type": {
-                  "text": "Promise<\"desktop\" | \"mobile\">",
+                  "text": "Promise<\"mobile\" | \"desktop\">",
                   "references": [
                     {
                       "name": "Promise",
@@ -8088,7 +8360,7 @@
               "name": "getNavSize",
               "return": {
                 "type": {
-                  "text": "Promise<\"desktop\" | \"mobile\">",
+                  "text": "Promise<\"mobile\" | \"desktop\">",
                   "references": [
                     {
                       "name": "Promise",

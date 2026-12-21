@@ -32,6 +32,7 @@ A heading is a title that establishes levels of hierarchy to organize page conte
 
 ### Used by
 
+ - [gcds-dialog](../gcds-dialog)
  - [gcds-error-summary](../gcds-error-summary)
  - [gcds-notice](../gcds-notice)
  - [gcds-stepper](../gcds-stepper)
@@ -40,6 +41,7 @@ A heading is a title that establishes levels of hierarchy to organize page conte
 ### Graph
 ```mermaid
 graph TD;
+  gcds-dialog --> gcds-heading
   gcds-error-summary --> gcds-heading
   gcds-notice --> gcds-heading
   gcds-stepper --> gcds-heading

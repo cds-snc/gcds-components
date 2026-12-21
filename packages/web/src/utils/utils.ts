@@ -308,8 +308,16 @@ export function formatHTMLErrorMessage(error, lang, el) {
       const base = el.min !== undefined && el.min !== null ? Number(el.min) : 0;
       const offset = (value - base) / step;
 
-      const lower = base + Math.floor(offset) * step;
-      const upper = base + Math.ceil(offset) * step;
+      // Round away float noise (0.01 steps gave 3.2800000000000002) to the
+      // decimals the step and min are written with.
+      const lower = roundTo(
+        base + Math.floor(offset) * step,
+        decimalPlaces(el.step, el.min),
+      );
+      const upper = roundTo(
+        base + Math.ceil(offset) * step,
+        decimalPlaces(el.step, el.min),
+      );
 
       return validationErrors[lang][error]
         .replace('{lower}', lower)
@@ -319,6 +327,32 @@ export function formatHTMLErrorMessage(error, lang, el) {
     default:
       return validationErrors[lang][error];
   }
+}
+
+/**
+ * Most decimal places any of the number attributes is written with, e.g. 2
+ * for "0.01" and 3 for "1e-3". Unset or non-numeric attributes count as 0.
+ */
+function decimalPlaces(...attrs: unknown[]): number {
+  return Math.max(
+    0,
+    ...attrs.map(attr => {
+      if (attr === undefined || attr === null || attr === '') {
+        return 0;
+      }
+      const [mantissa, exponent] = String(attr).toLowerCase().split('e');
+      const decimals =
+        (mantissa.split('.')[1] || '').length - Number(exponent || 0);
+      if (!Number.isFinite(decimals) || decimals < 0) {
+        return 0;
+      }
+      return Math.min(decimals, 100);
+    }),
+  );
+}
+
+function roundTo(n: number, decimals: number): number {
+  return Number(n.toFixed(decimals));
 }
 
 /**

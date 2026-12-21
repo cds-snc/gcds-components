@@ -407,6 +407,39 @@ export namespace Components {
         "toggle": () => Promise<void>;
     }
     /**
+     * The modal dialog is a window that appears over page content and limits interaction to the dialog until it's closed.
+     * Add `data-gcds-open` with the dialog's `id` to any element to open it, and `data-gcds-close` to any element inside to close it.
+     */
+    interface GcdsDialog {
+        /**
+          * Close the dialog. Focus returns to the element that opened it.
+         */
+        "closeDialog": () => Promise<void>;
+        /**
+          * The dialog title, it's also the accessible name of the dialog.
+         */
+        "dialogTitle": string;
+        /**
+          * Sets the layout on small screens and phones in landscape. Has no effect on larger screens. - centered: a box in the middle of the screen - sheet: attached to the bottom of the screen - full: covers the whole screen
+          * @default 'centered'
+         */
+        "layout": 'centered' | 'sheet' | 'full';
+        /**
+          * Controls the visibility of the dialog. Adding the attribute opens the dialog, removing it closes it.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * Open the dialog.
+         */
+        "openDialog": () => Promise<void>;
+        /**
+          * Sets the maximum width of the dialog on larger screens, and of the centered and sheet layouts on phones in landscape.
+          * @default 'md'
+         */
+        "size": 'sm' | 'md' | 'lg';
+    }
+    /**
      * An error message is a description of a problem blocking a user goal.
      */
     interface GcdsErrorMessage {
@@ -1295,7 +1328,7 @@ export namespace Components {
      * A side navigation is a vertical list of page links on the left side of the screen.
      */
     interface GcdsSideNav {
-        "getNavSize": () => Promise<"desktop" | "mobile">;
+        "getNavSize": () => Promise<"mobile" | "desktop">;
         /**
           * Label for navigation landmark
          */
@@ -1408,6 +1441,34 @@ export namespace Components {
           * @default false
          */
         "sort": boolean;
+    }
+    /**
+     * A tag is a static label used to categorize, identify, or describe content.
+     */
+    interface GcdsTag {
+        /**
+          * Sets the colour of the tag. Tag colours are decorative and don't carry meaning.
+          * @default 'gray'
+         */
+        "color"?: | 'blue'
+    | 'gray'
+    | 'green'
+    | 'purple'
+    | 'red'
+    | 'yellow';
+        /**
+          * Sets the size of the tag.
+          * @default 'regular'
+         */
+        "size"?: 'regular' | 'small';
+        /**
+          * Sets the preferred side for the tooltip shown when the tag text is truncated. The tooltip moves to another side if there is not enough room.
+          * @default 'top'
+         */
+        "tooltipPosition"?: | 'top'
+    | 'right'
+    | 'bottom'
+    | 'left';
     }
     /**
      * Text is a styled and formatted paragraph that displays written content in an accessible way and matches Canada.ca typography styles.
@@ -1560,7 +1621,7 @@ export namespace Components {
           * @default 'start'
          */
         "alignment": 'start' | 'end';
-        "getNavSize": () => Promise<"desktop" | "mobile">;
+        "getNavSize": () => Promise<"mobile" | "desktop">;
         /**
           * Label for navigation landmark
          */
@@ -1576,7 +1637,7 @@ export namespace Components {
           * Close all theme menus
          */
         "closeAllMenus": () => Promise<void>;
-        "getNavSize": () => Promise<"desktop" | "mobile">;
+        "getNavSize": () => Promise<"mobile" | "desktop">;
         /**
           * Sets the homepage styling
           * @default false
@@ -1620,6 +1681,10 @@ export interface GcdsDateInputCustomEvent<T> extends CustomEvent<T> {
 export interface GcdsDetailsCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLGcdsDetailsElement;
+}
+export interface GcdsDialogCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLGcdsDialogElement;
 }
 export interface GcdsErrorSummaryCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -1867,6 +1932,29 @@ declare global {
     var HTMLGcdsDetailsElement: {
         prototype: HTMLGcdsDetailsElement;
         new (): HTMLGcdsDetailsElement;
+    };
+    interface HTMLGcdsDialogElementEventMap {
+        "gcdsOpen": void;
+        "gcdsCancel": void;
+        "gcdsClose": string | null;
+    }
+    /**
+     * The modal dialog is a window that appears over page content and limits interaction to the dialog until it's closed.
+     * Add `data-gcds-open` with the dialog's `id` to any element to open it, and `data-gcds-close` to any element inside to close it.
+     */
+    interface HTMLGcdsDialogElement extends Components.GcdsDialog, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLGcdsDialogElementEventMap>(type: K, listener: (this: HTMLGcdsDialogElement, ev: GcdsDialogCustomEvent<HTMLGcdsDialogElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLGcdsDialogElementEventMap>(type: K, listener: (this: HTMLGcdsDialogElement, ev: GcdsDialogCustomEvent<HTMLGcdsDialogElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLGcdsDialogElement: {
+        prototype: HTMLGcdsDialogElement;
+        new (): HTMLGcdsDialogElement;
     };
     /**
      * An error message is a description of a problem blocking a user goal.
@@ -2308,6 +2396,15 @@ declare global {
         new (): HTMLGcdsTableElement;
     };
     /**
+     * A tag is a static label used to categorize, identify, or describe content.
+     */
+    interface HTMLGcdsTagElement extends Components.GcdsTag, HTMLStencilElement {
+    }
+    var HTMLGcdsTagElement: {
+        prototype: HTMLGcdsTagElement;
+        new (): HTMLGcdsTagElement;
+    };
+    /**
      * Text is a styled and formatted paragraph that displays written content in an accessible way and matches Canada.ca typography styles.
      */
     interface HTMLGcdsTextElement extends Components.GcdsText, HTMLStencilElement {
@@ -2370,6 +2467,7 @@ declare global {
         "gcds-date-input": HTMLGcdsDateInputElement;
         "gcds-date-modified": HTMLGcdsDateModifiedElement;
         "gcds-details": HTMLGcdsDetailsElement;
+        "gcds-dialog": HTMLGcdsDialogElement;
         "gcds-error-message": HTMLGcdsErrorMessageElement;
         "gcds-error-summary": HTMLGcdsErrorSummaryElement;
         "gcds-fieldset": HTMLGcdsFieldsetElement;
@@ -2397,6 +2495,7 @@ declare global {
         "gcds-sr-only": HTMLGcdsSrOnlyElement;
         "gcds-stepper": HTMLGcdsStepperElement;
         "gcds-table": HTMLGcdsTableElement;
+        "gcds-tag": HTMLGcdsTagElement;
         "gcds-text": HTMLGcdsTextElement;
         "gcds-textarea": HTMLGcdsTextareaElement;
         "gcds-top-nav": HTMLGcdsTopNavElement;
@@ -2865,6 +2964,43 @@ declare namespace LocalJSX {
           * @default false
          */
         "open"?: boolean;
+    }
+    /**
+     * The modal dialog is a window that appears over page content and limits interaction to the dialog until it's closed.
+     * Add `data-gcds-open` with the dialog's `id` to any element to open it, and `data-gcds-close` to any element inside to close it.
+     */
+    interface GcdsDialog {
+        /**
+          * The dialog title, it's also the accessible name of the dialog.
+         */
+        "dialogTitle": string;
+        /**
+          * Sets the layout on small screens and phones in landscape. Has no effect on larger screens. - centered: a box in the middle of the screen - sheet: attached to the bottom of the screen - full: covers the whole screen
+          * @default 'centered'
+         */
+        "layout"?: 'centered' | 'sheet' | 'full';
+        /**
+          * Emitted before the dialog closes from the close button or Escape. Use `preventDefault()` to keep it open.
+         */
+        "onGcdsCancel"?: (event: GcdsDialogCustomEvent<void>) => void;
+        /**
+          * Emitted after the dialog closes. `detail` is the `data-gcds-close` value, or `null`.
+         */
+        "onGcdsClose"?: (event: GcdsDialogCustomEvent<string | null>) => void;
+        /**
+          * Emitted when the dialog opens.
+         */
+        "onGcdsOpen"?: (event: GcdsDialogCustomEvent<void>) => void;
+        /**
+          * Controls the visibility of the dialog. Adding the attribute opens the dialog, removing it closes it.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * Sets the maximum width of the dialog on larger screens, and of the centered and sheet layouts on phones in landscape.
+          * @default 'md'
+         */
+        "size"?: 'sm' | 'md' | 'lg';
     }
     /**
      * An error message is a description of a problem blocking a user goal.
@@ -4027,6 +4163,34 @@ declare namespace LocalJSX {
         "sort"?: boolean;
     }
     /**
+     * A tag is a static label used to categorize, identify, or describe content.
+     */
+    interface GcdsTag {
+        /**
+          * Sets the colour of the tag. Tag colours are decorative and don't carry meaning.
+          * @default 'gray'
+         */
+        "color"?: | 'blue'
+    | 'gray'
+    | 'green'
+    | 'purple'
+    | 'red'
+    | 'yellow';
+        /**
+          * Sets the size of the tag.
+          * @default 'regular'
+         */
+        "size"?: 'regular' | 'small';
+        /**
+          * Sets the preferred side for the tooltip shown when the tag text is truncated. The tooltip moves to another side if there is not enough room.
+          * @default 'top'
+         */
+        "tooltipPosition"?: | 'top'
+    | 'right'
+    | 'bottom'
+    | 'left';
+    }
+    /**
      * Text is a styled and formatted paragraph that displays written content in an accessible way and matches Canada.ca typography styles.
      */
     interface GcdsText {
@@ -4293,6 +4457,12 @@ declare namespace LocalJSX {
         "detailsTitle": string;
         "open": boolean;
     }
+    interface GcdsDialogAttributes {
+        "open": boolean;
+        "dialogTitle": string;
+        "size": 'sm' | 'md' | 'lg';
+        "layout": 'centered' | 'sheet' | 'full';
+    }
     interface GcdsErrorMessageAttributes {
         "messageId": string;
     }
@@ -4552,6 +4722,19 @@ declare namespace LocalJSX {
         "filter": boolean;
         "filterValue": string;
     }
+    interface GcdsTagAttributes {
+        "color": | 'blue'
+    | 'gray'
+    | 'green'
+    | 'purple'
+    | 'red'
+    | 'yellow';
+        "size": 'regular' | 'small';
+        "tooltipPosition": | 'top'
+    | 'right'
+    | 'bottom'
+    | 'left';
+    }
     interface GcdsTextAttributes {
         "textRole": 'light' | 'primary' | 'secondary';
         "characterLimit": boolean;
@@ -4603,6 +4786,7 @@ declare namespace LocalJSX {
         "gcds-date-input": Omit<GcdsDateInput, keyof GcdsDateInputAttributes> & { [K in keyof GcdsDateInput & keyof GcdsDateInputAttributes]?: GcdsDateInput[K] } & { [K in keyof GcdsDateInput & keyof GcdsDateInputAttributes as `attr:${K}`]?: GcdsDateInputAttributes[K] } & { [K in keyof GcdsDateInput & keyof GcdsDateInputAttributes as `prop:${K}`]?: GcdsDateInput[K] } & OneOf<"name", GcdsDateInput["name"], GcdsDateInputAttributes["name"]> & OneOf<"legend", GcdsDateInput["legend"], GcdsDateInputAttributes["legend"]> & OneOf<"format", GcdsDateInput["format"], GcdsDateInputAttributes["format"]>;
         "gcds-date-modified": Omit<GcdsDateModified, keyof GcdsDateModifiedAttributes> & { [K in keyof GcdsDateModified & keyof GcdsDateModifiedAttributes]?: GcdsDateModified[K] } & { [K in keyof GcdsDateModified & keyof GcdsDateModifiedAttributes as `attr:${K}`]?: GcdsDateModifiedAttributes[K] } & { [K in keyof GcdsDateModified & keyof GcdsDateModifiedAttributes as `prop:${K}`]?: GcdsDateModified[K] };
         "gcds-details": Omit<GcdsDetails, keyof GcdsDetailsAttributes> & { [K in keyof GcdsDetails & keyof GcdsDetailsAttributes]?: GcdsDetails[K] } & { [K in keyof GcdsDetails & keyof GcdsDetailsAttributes as `attr:${K}`]?: GcdsDetailsAttributes[K] } & { [K in keyof GcdsDetails & keyof GcdsDetailsAttributes as `prop:${K}`]?: GcdsDetails[K] } & OneOf<"detailsTitle", GcdsDetails["detailsTitle"], GcdsDetailsAttributes["detailsTitle"]>;
+        "gcds-dialog": Omit<GcdsDialog, keyof GcdsDialogAttributes> & { [K in keyof GcdsDialog & keyof GcdsDialogAttributes]?: GcdsDialog[K] } & { [K in keyof GcdsDialog & keyof GcdsDialogAttributes as `attr:${K}`]?: GcdsDialogAttributes[K] } & { [K in keyof GcdsDialog & keyof GcdsDialogAttributes as `prop:${K}`]?: GcdsDialog[K] } & OneOf<"dialogTitle", GcdsDialog["dialogTitle"], GcdsDialogAttributes["dialogTitle"]>;
         "gcds-error-message": Omit<GcdsErrorMessage, keyof GcdsErrorMessageAttributes> & { [K in keyof GcdsErrorMessage & keyof GcdsErrorMessageAttributes]?: GcdsErrorMessage[K] } & { [K in keyof GcdsErrorMessage & keyof GcdsErrorMessageAttributes as `attr:${K}`]?: GcdsErrorMessageAttributes[K] } & { [K in keyof GcdsErrorMessage & keyof GcdsErrorMessageAttributes as `prop:${K}`]?: GcdsErrorMessage[K] } & OneOf<"messageId", GcdsErrorMessage["messageId"], GcdsErrorMessageAttributes["messageId"]>;
         "gcds-error-summary": Omit<GcdsErrorSummary, keyof GcdsErrorSummaryAttributes> & { [K in keyof GcdsErrorSummary & keyof GcdsErrorSummaryAttributes]?: GcdsErrorSummary[K] } & { [K in keyof GcdsErrorSummary & keyof GcdsErrorSummaryAttributes as `attr:${K}`]?: GcdsErrorSummaryAttributes[K] } & { [K in keyof GcdsErrorSummary & keyof GcdsErrorSummaryAttributes as `prop:${K}`]?: GcdsErrorSummary[K] };
         "gcds-fieldset": Omit<GcdsFieldset, keyof GcdsFieldsetAttributes> & { [K in keyof GcdsFieldset & keyof GcdsFieldsetAttributes]?: GcdsFieldset[K] } & { [K in keyof GcdsFieldset & keyof GcdsFieldsetAttributes as `attr:${K}`]?: GcdsFieldsetAttributes[K] } & { [K in keyof GcdsFieldset & keyof GcdsFieldsetAttributes as `prop:${K}`]?: GcdsFieldset[K] } & OneOf<"legend", GcdsFieldset["legend"], GcdsFieldsetAttributes["legend"]> & OneOf<"legendSize", GcdsFieldset["legendSize"], GcdsFieldsetAttributes["legendSize"]>;
@@ -4630,6 +4814,7 @@ declare namespace LocalJSX {
         "gcds-sr-only": Omit<GcdsSrOnly, keyof GcdsSrOnlyAttributes> & { [K in keyof GcdsSrOnly & keyof GcdsSrOnlyAttributes]?: GcdsSrOnly[K] } & { [K in keyof GcdsSrOnly & keyof GcdsSrOnlyAttributes as `attr:${K}`]?: GcdsSrOnlyAttributes[K] } & { [K in keyof GcdsSrOnly & keyof GcdsSrOnlyAttributes as `prop:${K}`]?: GcdsSrOnly[K] };
         "gcds-stepper": Omit<GcdsStepper, keyof GcdsStepperAttributes> & { [K in keyof GcdsStepper & keyof GcdsStepperAttributes]?: GcdsStepper[K] } & { [K in keyof GcdsStepper & keyof GcdsStepperAttributes as `attr:${K}`]?: GcdsStepperAttributes[K] } & { [K in keyof GcdsStepper & keyof GcdsStepperAttributes as `prop:${K}`]?: GcdsStepper[K] } & OneOf<"currentStep", GcdsStepper["currentStep"], GcdsStepperAttributes["currentStep"]> & OneOf<"totalSteps", GcdsStepper["totalSteps"], GcdsStepperAttributes["totalSteps"]>;
         "gcds-table": Omit<GcdsTable, keyof GcdsTableAttributes> & { [K in keyof GcdsTable & keyof GcdsTableAttributes]?: GcdsTable[K] } & { [K in keyof GcdsTable & keyof GcdsTableAttributes as `attr:${K}`]?: GcdsTableAttributes[K] } & { [K in keyof GcdsTable & keyof GcdsTableAttributes as `prop:${K}`]?: GcdsTable[K] };
+        "gcds-tag": Omit<GcdsTag, keyof GcdsTagAttributes> & { [K in keyof GcdsTag & keyof GcdsTagAttributes]?: GcdsTag[K] } & { [K in keyof GcdsTag & keyof GcdsTagAttributes as `attr:${K}`]?: GcdsTagAttributes[K] } & { [K in keyof GcdsTag & keyof GcdsTagAttributes as `prop:${K}`]?: GcdsTag[K] };
         "gcds-text": Omit<GcdsText, keyof GcdsTextAttributes> & { [K in keyof GcdsText & keyof GcdsTextAttributes]?: GcdsText[K] } & { [K in keyof GcdsText & keyof GcdsTextAttributes as `attr:${K}`]?: GcdsTextAttributes[K] } & { [K in keyof GcdsText & keyof GcdsTextAttributes as `prop:${K}`]?: GcdsText[K] };
         "gcds-textarea": Omit<GcdsTextarea, keyof GcdsTextareaAttributes> & { [K in keyof GcdsTextarea & keyof GcdsTextareaAttributes]?: GcdsTextarea[K] } & { [K in keyof GcdsTextarea & keyof GcdsTextareaAttributes as `attr:${K}`]?: GcdsTextareaAttributes[K] } & { [K in keyof GcdsTextarea & keyof GcdsTextareaAttributes as `prop:${K}`]?: GcdsTextarea[K] } & OneOf<"label", GcdsTextarea["label"], GcdsTextareaAttributes["label"]> & OneOf<"name", GcdsTextarea["name"], GcdsTextareaAttributes["name"]> & OneOf<"textareaId", GcdsTextarea["textareaId"], GcdsTextareaAttributes["textareaId"]>;
         "gcds-top-nav": Omit<GcdsTopNav, keyof GcdsTopNavAttributes> & { [K in keyof GcdsTopNav & keyof GcdsTopNavAttributes]?: GcdsTopNav[K] } & { [K in keyof GcdsTopNav & keyof GcdsTopNavAttributes as `attr:${K}`]?: GcdsTopNavAttributes[K] } & { [K in keyof GcdsTopNav & keyof GcdsTopNavAttributes as `prop:${K}`]?: GcdsTopNav[K] } & OneOf<"label", GcdsTopNav["label"], GcdsTopNavAttributes["label"]>;
@@ -4680,6 +4865,11 @@ declare module "@stencil/core" {
              * Details is an interactive switch for a person to expand or collapse content.
              */
             "gcds-details": LocalJSX.IntrinsicElements["gcds-details"] & JSXBase.HTMLAttributes<HTMLGcdsDetailsElement>;
+            /**
+             * The modal dialog is a window that appears over page content and limits interaction to the dialog until it's closed.
+             * Add `data-gcds-open` with the dialog's `id` to any element to open it, and `data-gcds-close` to any element inside to close it.
+             */
+            "gcds-dialog": LocalJSX.IntrinsicElements["gcds-dialog"] & JSXBase.HTMLAttributes<HTMLGcdsDialogElement>;
             /**
              * An error message is a description of a problem blocking a user goal.
              */
@@ -4788,6 +4978,10 @@ declare module "@stencil/core" {
              * A table is a structured layout of related data in rows and columns.
              */
             "gcds-table": LocalJSX.IntrinsicElements["gcds-table"] & JSXBase.HTMLAttributes<HTMLGcdsTableElement>;
+            /**
+             * A tag is a static label used to categorize, identify, or describe content.
+             */
+            "gcds-tag": LocalJSX.IntrinsicElements["gcds-tag"] & JSXBase.HTMLAttributes<HTMLGcdsTagElement>;
             /**
              * Text is a styled and formatted paragraph that displays written content in an accessible way and matches Canada.ca typography styles.
              */

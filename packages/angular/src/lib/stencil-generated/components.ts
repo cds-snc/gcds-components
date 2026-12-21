@@ -662,6 +662,67 @@ export declare interface GcdsDetails extends Components.GcdsDetails {
 
 
 @ProxyCmp({
+  inputs: ['dialogTitle', 'layout', 'open', 'size'],
+  methods: ['openDialog', 'closeDialog'],
+  outputs: ['gcdsOpen', 'gcdsCancel', 'gcdsClose']
+})
+@Component({
+  selector: 'gcds-dialog',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['dialogTitle', 'layout', 'open', 'size'],
+  outputs: ['gcdsOpen', 'gcdsCancel', 'gcdsClose'],
+  standalone: false,
+})
+export class GcdsDialog {
+  protected el: HTMLGcdsDialogElement;
+    /**
+   * Controls the visibility of the dialog. Adding the attribute opens the dialog, removing it closes it. @default false
+   */
+  set open(_: Components.GcdsDialog['open']) {};
+    /**
+   * The dialog title, it's also the accessible name of the dialog.
+   */
+  set dialogTitle(_: Components.GcdsDialog['dialogTitle']) {};
+    /**
+   * Sets the maximum width of the dialog on larger screens, and of the centered and sheet layouts on phones in landscape. @default 'md'
+   */
+  set size(_: Components.GcdsDialog['size']) {};
+    /**
+   * Sets the layout on small screens and phones in landscape. Has no effect on larger screens.
+- centered: a box in the middle of the screen
+- sheet: attached to the bottom of the screen
+- full: covers the whole screen @default 'centered'
+   */
+  set layout(_: Components.GcdsDialog['layout']) {};
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, ['gcdsOpen', 'gcdsCancel', 'gcdsClose']);
+  }
+}
+
+
+export declare interface GcdsDialog extends Components.GcdsDialog {
+  /**
+   * Emitted when the dialog opens.
+   */
+  gcdsOpen: EventEmitter<CustomEvent<void>>;
+  /**
+   * Emitted before the dialog closes from the close button or Escape.
+Use `preventDefault()` to keep it open.
+   */
+  gcdsCancel: EventEmitter<CustomEvent<void>>;
+  /**
+   * Emitted after the dialog closes.
+`detail` is the `data-gcds-close` value, or `null`.
+   */
+  gcdsClose: EventEmitter<CustomEvent<string | null>>;
+}
+
+
+@ProxyCmp({
   inputs: ['messageId']
 })
 @Component({
@@ -2293,6 +2354,43 @@ export declare interface GcdsTable extends Components.GcdsTable {
 
   gcdsTableStateChange: EventEmitter<CustomEvent<IGcdsTableGcdsTableStateChange>>;
 }
+
+
+@ProxyCmp({
+  inputs: ['color', 'size', 'tooltipPosition']
+})
+@Component({
+  selector: 'gcds-tag',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['color', 'size', 'tooltipPosition'],
+  standalone: false,
+})
+export class GcdsTag {
+  protected el: HTMLGcdsTagElement;
+    /**
+   * Sets the colour of the tag.
+Tag colours are decorative and don't carry meaning. @default 'gray'
+   */
+  set color(_: Components.GcdsTag['color']) {};
+    /**
+   * Sets the size of the tag. @default 'regular'
+   */
+  set size(_: Components.GcdsTag['size']) {};
+    /**
+   * Sets the preferred side for the tooltip shown when the tag text is truncated.
+The tooltip moves to another side if there is not enough room. @default 'top'
+   */
+  set tooltipPosition(_: Components.GcdsTag['tooltipPosition']) {};
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface GcdsTag extends Components.GcdsTag {}
 
 
 @ProxyCmp({

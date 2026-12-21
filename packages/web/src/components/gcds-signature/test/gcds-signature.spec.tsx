@@ -43,14 +43,14 @@ describe('gcds-signature', () => {
     expect(page.root).toEqualHtml(`
       <gcds-signature lang="en" type="signature" has-link="true" variant="colour">
         <mock:shadow-root>
-          <a class="gcds-signature" href="https://canada.ca/en.html">
+          <gcds-link class="gcds-signature" href="https://canada.ca/en.html">
             <div>
               Government of Canada
             </div>
             <gcds-sr-only lang="fr" tag="span">
               / Gouvernement du Canada
             </gcds-sr-only>
-          </a>
+          </gcds-link>
         </mock:shadow-root>
       </gcds-signature>
     `);
@@ -85,14 +85,14 @@ describe('gcds-signature', () => {
     expect(page.root).toEqualHtml(`
       <gcds-signature lang="fr" type="signature" has-link="true" variant="colour">
         <mock:shadow-root>
-          <a class="gcds-signature" href="https://canada.ca/fr.html">
+          <gcds-link class="gcds-signature" href="https://canada.ca/fr.html">
             <div>
               Gouvernement du Canada
             </div>
             <gcds-sr-only lang="en" tag="span">
               / Government of Canada
             </gcds-sr-only>
-          </a>
+          </gcds-link>
         </mock:shadow-root>
       </gcds-signature>
     `);

@@ -564,6 +564,49 @@ describe('handleErrors', () => {
         );
       }),
     );
+
+    const stepMessage = (lang: string, lower: string, upper: string) =>
+      I18N[lang].stepMismatch
+        .replace('{lower}', lower)
+        .replace('{upper}', upper);
+    const decimalCases: Array<{
+      attrs: Record<string, string>;
+      lower: string;
+      upper: string;
+    }> = [
+      // #1545: 0.01 steps gave 3.2800000000000002
+      {
+        attrs: { step: '0.01', value: '3.2789654444444444' },
+        lower: '3.27',
+        upper: '3.28',
+      },
+      {
+        attrs: { step: '0.2', min: '0.1', value: '0.4' },
+        lower: '0.3',
+        upper: '0.5',
+      },
+      { attrs: { step: '0.1', value: '0.35' }, lower: '0.3', upper: '0.4' },
+      { attrs: { step: '1e-3', value: '1.00049' }, lower: '1', upper: '1.001' },
+      {
+        attrs: { step: '0.5', min: '0.25', value: '1' },
+        lower: '0.75',
+        upper: '1.25',
+      },
+      { attrs: { step: '5', value: '7' }, lower: '5', upper: '10' },
+    ];
+    decimalCases.forEach(({ attrs, lower, upper }) =>
+      ['en', 'fr'].forEach(lang =>
+        it(`Should give ${lower} and ${upper} for step ${attrs.step}, value ${attrs.value} (${lang})`, () => {
+          const el = Object.assign(document.createElement('gcds-input'), {
+            type: 'number',
+            ...attrs,
+          });
+          expect(formatHTMLErrorMessage('stepMismatch', lang, el)).toEqual(
+            stepMessage(lang, lower, upper),
+          );
+        }),
+      ),
+    );
   });
 });
 
