@@ -57,6 +57,18 @@ export const config: Config = {
       type: 'dist',
       esmLoaderPath: '../loader',
       isPrimaryPackageOutputTarget: true,
+      copy: [
+        {
+          src: '../../../node_modules/@gcds-core/fonts/fonts/**/*-{latin,latin-ext,cyrillic,cyrillic-ext,greek,greek-ext,vietnamese,devanagari}{,-italic}.woff2',
+          dest: 'assets/fonts',
+          warn: true,
+        },
+        {
+          src: '../../../node_modules/@gcds-core/fonts/fonts/icons/*.{ttf,woff}',
+          dest: 'assets/fonts',
+          warn: true,
+        },
+      ],
     },
     {
       // Copy font assets from 'assets' folder to 'dist' folder to ensure they are included in the build output.
@@ -66,8 +78,13 @@ export const config: Config = {
       externalRuntime: false,
       copy: [
         {
-          src: 'assets/fonts/**/*',
-          dest: 'dist/gcds/assets/fonts',
+          src: '../../../node_modules/@gcds-core/fonts/fonts/**/*-{latin,latin-ext,cyrillic,cyrillic-ext,greek,greek-ext,vietnamese,devanagari}{,-italic}.woff2',
+          dest: 'assets/fonts',
+          warn: true,
+        },
+                {
+          src: '../../../node_modules/@gcds-core/fonts/fonts/icons/*.{ttf,woff}',
+          dest: 'assets/fonts',
           warn: true,
         },
       ],
@@ -93,7 +110,20 @@ export const config: Config = {
     {
       type: 'www',
       serviceWorker: null,
-      copy: [{ src: '**/*.e2e.html' }, { src: '**/*.visual.html' }],
+      copy: [
+        {src: '**/*.e2e.html' },
+        { src: '**/*.visual.html' },
+        {
+          src: '../../../node_modules/@gcds-core/fonts/fonts/**/*-{latin,latin-ext,cyrillic,cyrillic-ext,greek,greek-ext,vietnamese,devanagari}{,-italic}.woff2',
+          dest: 'build/assets/fonts',
+          warn: true,
+        },
+        {
+          src: '../../../node_modules/@gcds-core/fonts/fonts/icons/*.{ttf,woff}',
+          dest: 'build/assets/fonts',
+          warn: true,
+        },
+      ],
     },
   ],
   docs: {
