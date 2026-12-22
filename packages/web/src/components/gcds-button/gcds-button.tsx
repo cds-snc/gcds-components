@@ -239,6 +239,7 @@ export class GcdsButton {
           type: type,
           name,
           value,
+          'aria-disabled': disabled ? 'true' : null,
         }
         : {
           href,
@@ -261,7 +262,6 @@ export class GcdsButton {
           ref={element => (this.shadowElement = element as HTMLElement)}
           {...inheritedAttributes}
           part="button"
-          aria-disabled={type !== 'link' && disabled ? 'true' : 'false'}
         >
           <slot></slot>
 
