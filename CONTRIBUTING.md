@@ -52,6 +52,14 @@ npm run test:visual                          # repo root
 
 When the visual check fails on a pull request, download the `visual-regression-report-<run number>` artifact from the workflow run and open `index.html`. It shows expected, actual, and a diff side by side for every failing screenshot.
 
+#### Adding or changing components
+
+For what to write, regenerate and update when you add a component or change one, read [DEVELOPMENT.md](DEVELOPMENT.md).
+
+#### Previewing a pull request
+
+Every pull request gets a preview site with the web component pages, the React, Vue and Angular test apps, and a code builder for every component. Open it from the AWS Amplify check on the pull request. To build and run the same site locally, read [utils/preview/README.md](utils/preview/README.md).
+
 ### Submitting contributions to “next priorities”
 
 In the [Get Involved](https://design-system.canada.ca/en/get-involved/) page of our site, we'll be posting about our “next priorities”.  These will typically be the components or patterns that we’ve identified as priorities in our roadmap to work on next. Before developing them, we want to ensure that the community has an opportunity to submit contributions that can accelerate and inform design and delivery.
@@ -190,6 +198,14 @@ npm run test:visual                          # racine du référentiel
 **Ne versez pas d’images de référence générées localement.** `npm run test:visual:update` remplace les images de référence par des rendus provenant de votre machine, ce qui brise la suite pour tout le monde si ces rendus ne proviennent pas de Linux. Pour mettre à jour les images de référence après un changement visuel intentionnel, exécutez le flux de travail **Update visual snapshots** dans GitHub Actions sur votre branche. Si vous travaillez à partir d’une duplication (fork), ce flux de travail ne peut pas récupérer votre branche : demandez à une personne réviseure de la demande de tirage de l’exécuter pour vous.
 
 Lorsque la vérification visuelle échoue dans une demande de tirage, téléchargez l’artéfact `visual-regression-report-<numéro d’exécution>` généré par le flux de travail et ouvrez `index.html`. Pour chaque capture d'écran ayant échoué, ce fichier présente côte à côte l’image attendue, l’image obtenue et leur différence.
+
+### Ajouter ou modifier des composants
+
+Pour savoir quoi écrire, régénérer et mettre à jour lorsque vous ajoutez ou modifiez un composant, consultez [DEVELOPMENT.md](DEVELOPMENT.md) (en anglais).
+
+### Prévisualiser une demande de tirage
+
+Chaque demande de tirage dispose d’un site de prévisualisation qui contient les pages des composants Web, les applications de test React, Vue et Angular, ainsi qu’un générateur de code pour chaque composant. Ouvrez-le à partir de la vérification AWS Amplify de la demande de tirage. Pour compiler et exécuter ce même site localement, consultez [utils/preview/README.md](utils/preview/README.md) (en anglais).
 
 ### Contribuer aux « prochaines priorités »
 

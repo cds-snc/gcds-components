@@ -7,12 +7,12 @@
 
     <ul class="list-disc">
       <li>
-        <gcds-link href="/forms">
+        <gcds-link href="forms">
           Form components
         </gcds-link>
       </li>
       <li>
-        <gcds-link href="/forms-state">
+        <gcds-link href="forms-state">
           Form components with state management (Pinia)
         </gcds-link>
       </li>
@@ -20,12 +20,12 @@
         <p>Extra tests:</p>
         <ul class="list-disc">
           <li>
-            <gcds-link href="/file-uploader">
+            <gcds-link href="file-uploader">
               File uploader
             </gcds-link>
           </li>
           <li>
-            <gcds-link href="/table">
+            <gcds-link href="table">
               Table
             </gcds-link>
           </li>

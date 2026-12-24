@@ -13,18 +13,18 @@ const Home = () => {
 
       <ul className="list-disc">
         <li>
-          <GcdsLink href="/forms">Form components</GcdsLink>
+          <GcdsLink href="forms">Form components</GcdsLink>
         </li>
         <li>
           <p>Extra tests:</p>
           <ul className="list-disc">
             <li>
-              <GcdsLink href="/file-uploader">
+              <GcdsLink href="file-uploader">
                 File uploader
               </GcdsLink>
             </li>
             <li>
-              <GcdsLink href="/table">
+              <GcdsLink href="table">
                 Table
               </GcdsLink>
             </li>
