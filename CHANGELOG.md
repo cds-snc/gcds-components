@@ -1,6 +1,24 @@
 ([Français](#journal-des-modifications))
 # Changelog
 
+## [1.9.0](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.8.0...@gcds-core/components-v1.9.0)
+
+Released on: 2026-12-16
+
+
+### :rocket: New Features
+
+* **gcds-dialog:** Add new dialog component ([#1546](https://github.com/cds-snc/gcds-components/issues/1546)) ([57695e8](https://github.com/cds-snc/gcds-components/commit/57695e876881bfc8a8ae95a008f54cae666e1ebc))
+
+
+### :bug: :wrench: Bug Fixes
+
+* **gcds-card:** Render cards when required properties arrive after initial load ([#1510](https://github.com/cds-snc/gcds-components/issues/1510)) ([49933ac](https://github.com/cds-snc/gcds-components/commit/49933acb1f07a0abf508399ae94a04c023380598))
+* **gcds-input:** Refresh form validity when the value is set programmatically ([#1509](https://github.com/cds-snc/gcds-components/issues/1509)) ([15920a1](https://github.com/cds-snc/gcds-components/commit/15920a19fd11904816cfa6b9f84b2bf49490a476))
+* **gcds-input:** Round the numbers in the stepMismatch message ([#1550](https://github.com/cds-snc/gcds-components/issues/1550)) ([217cb0b](https://github.com/cds-snc/gcds-components/commit/217cb0bfe4466219a3406f0ea4cd813f6acf3656)), closes [#1545](https://github.com/cds-snc/gcds-components/issues/1545)
+* **gcds-notice:** Render notices when required properties are set after load ([#1512](https://github.com/cds-snc/gcds-components/issues/1512)) ([03aa501](https://github.com/cds-snc/gcds-components/commit/03aa501d1d415911d29cec65b2d1fb1246436612))
+* Include programmatically named form components in form submissions ([#1511](https://github.com/cds-snc/gcds-components/issues/1511)) ([9ae3b9a](https://github.com/cds-snc/gcds-components/commit/9ae3b9aa71e97be4dbc7b8e265eb5c3955d664ec))
+
 ## [1.8.0](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.7.1...@gcds-core/components-v1.8.0)
 
 Released on: 2026-12-09
@@ -24,7 +42,7 @@ Released on: 2026-12-09
 
 * remove incorrect slot comment/doc from gcds-label ([#1500](https://github.com/cds-snc/gcds-components/issues/1500)) ([7a0ebb1](https://github.com/cds-snc/gcds-components/commit/7a0ebb16dd4820e509f8bc5209e9f397a7208f3c))
 
-## [1.7.1](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.7.0...@gcds-core/components-v1.7.1)
+## [1.7.1](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.7.0...@gcds-core/components-v1.7.1) 
 
 Released on: 2026-11-16
 
@@ -56,7 +74,7 @@ Released on: 2026-10-21
 
 * **gcds-error-summary:** Adding missing styling to the list markers. ([#1421](https://github.com/cds-snc/gcds-components/issues/1421)) ([a688ca0](https://github.com/cds-snc/gcds-components/commit/a688ca0fd80fb62a76958ceeb1b95366ec57866a))
 
-## [1.6.0](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.5.0...@gcds-core/components-v1.6.0) 
+## [1.6.0](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.5.0...@gcds-core/components-v1.6.0)
 
 Released on: 2026-09-08
 
@@ -273,6 +291,7 @@ The `@cdssnc/gcds-components` package has been deprecated on npm and will no lon
 # Journal des modifications
 
 ## [1.7.1](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.7.0...@gcds-core/components-v1.7.1)
+
 Version publiée le : 2026-11-16
 
 ### :bug: :wrench: Corrections de bogues
@@ -289,6 +308,7 @@ Version publiée le : 2026-11-16
 * Ajout de la version, de la date et de la licence aux fichiers de distribution JS et CSS ([#1485](https://github.com/cds-snc/gcds-components/pull/1485)) ([11ff5a2](https://github.com/cds-snc/gcds-components/commit/11ff5a250323f94b34c24814efe9cd3052a76384))
 
 ## [1.7.0](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.6.0...@gcds-core/components-v1.7.0)
+
 Version publiée le : 2026-10-21
 
 
@@ -303,6 +323,7 @@ Version publiée le : 2026-10-21
 * **gcds-error-summary :** ajout de styles manquants aux marqueurs de liste. ([#1421](https://github.com/cds-snc/gcds-components/issues/1421)) ([a688ca0](https://github.com/cds-snc/gcds-components/commit/a688ca0fd80fb62a76958ceeb1b95366ec57866a))
 
 ## [1.6.0](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.5.0...@gcds-core/components-v1.6.0)
+
 Version publiée le : 2026-09-08
 
 
@@ -320,8 +341,8 @@ Version publiée le : 2026-09-08
 * **gcds-header :** ajout du style réactif pour l’emplacement de compte ([#1394](https://github.com/cds-snc/gcds-components/issues/1394)) ([9ce7927](https://github.com/cds-snc/gcds-components/commit/9ce79274f91d91a4dfad4670cf10f9a4b3560bfa))
 
 ## [1.5.0](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.4.0...@gcds-core/components-v1.5.0)
-Version publiée le : 2026-08-12
 
+Version publiée le : 2026-08-12
 
 ### :rocket: Nouvelles fonctionnalités
 
@@ -337,7 +358,9 @@ Version publiée le : 2026-08-12
 
 * **gcds-signature :** ajustement de la taille de la signature pour se conformer aux exigences du Programme fédéral de l’image de marque ([#1346](https://github.com/cds-snc/gcds-components/issues/1346)) ([1725b29](https://github.com/cds-snc/gcds-components/commit/1725b299060121bf6cc3042713c5b0c810cfd0ad))
 
-## [1.4.0](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.3.1...@gcds-core/components-v1.4.0) (2026-07-27)
+## [1.4.0](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.3.1...@gcds-core/components-v1.4.0)
+
+Version publiée le : 2026-07-27
 
 
 ### :rocket: Nouvelles fonctionnalités
@@ -355,6 +378,7 @@ Version publiée le : 2026-08-12
 * **gcds-topic-menu :** mise à jour des instructions dans un Aria-descripbedby ([#1311](https://github.com/cds-snc/gcds-components/issues/1311)) ([f1253a2](https://github.com/cds-snc/gcds-components/commit/f1253a2f6ae31168922d8662b8ecd89c4c7d7617))
 
 ## [1.3.1](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.3.0...@gcds-core/components-v1.3.1)
+
 Version publiée le : 2026-06-08
 
 
@@ -364,6 +388,7 @@ Version publiée le : 2026-06-08
 * **gcds-table:** correction de problèmes liés à la cible de saisie, l’interaction et l’affichage ([#1295](https://github.com/cds-snc/gcds-components/issues/1295)) ([3fc8e31](https://github.com/cds-snc/gcds-components/commit/3fc8e31aeae2b843f072f48980260ab4a51d53b0))
 * chargement du langage approprié dans Vue et React en fonction de l’attribut lang ([#1290](https://github.com/cds-snc/gcds-components/issues/1290)) ([9778afe](https://github.com/cds-snc/gcds-components/commit/9778afeb4c365189b3e5a7886dbd2cc226657097))
 * mise à jour du fichier validation-errors.ts en français ([#1283](https://github.com/cds-snc/gcds-components/issues/1283)) ([2e45daa](https://github.com/cds-snc/gcds-components/commit/2e45daaaeda66dd9a6c91e55c45b93ae415569d8))
+
 
 ## [1.3.0](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-v1.2.0...@gcds-core/components-v1.3.0) 
 

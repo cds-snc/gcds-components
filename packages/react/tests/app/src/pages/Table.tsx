@@ -67,6 +67,7 @@ const Table = () => {
           pagination={true}
           filter={true}
           sort={true}
+          striped={true}
           paginationSizeOptions={[1, 2, 10, 25, 50, 0]}
           columns={[
             {

@@ -1,6 +1,20 @@
 ([Français](#journal-des-modifications))
 # Changelog
 
+## [1.9.0](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-vue-v1.8.0...@gcds-core/components-vue-v1.9.0) (2026-12-16)
+
+
+### :rocket: New Features
+
+* **gcds-dialog:** Add new dialog component ([#1546](https://github.com/cds-snc/gcds-components/issues/1546)) ([57695e8](https://github.com/cds-snc/gcds-components/commit/57695e876881bfc8a8ae95a008f54cae666e1ebc))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @gcds-core/components bumped from ^1.8.0 to ^1.9.0
+
 ## [1.8.0](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-vue-v1.7.1...@gcds-core/components-vue-v1.8.0) (2026-12-09)
 
 

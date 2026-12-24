@@ -63,6 +63,7 @@ onMounted(async () => {
         :filter="true"
         :data="slotData"
         :sort="true"
+        :striped="true"
         :columns="[
           {
             field: 'number',
