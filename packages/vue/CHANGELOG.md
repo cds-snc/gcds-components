@@ -1,6 +1,20 @@
 ([Français](#journal-des-modifications))
 # Changelog
 
+## [1.10.0](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-vue-v1.9.0...@gcds-core/components-vue-v1.10.0) (2026-12-24)
+
+
+### :rocket: New Features
+
+* **gcds-table:** add striped attribute for alternating row backgrounds ([#1553](https://github.com/cds-snc/gcds-components/issues/1553)) ([d1977cc](https://github.com/cds-snc/gcds-components/commit/d1977ccd0327745fec3e777416bb3239a0daa0e2))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @gcds-core/components bumped from ^1.9.0 to ^1.10.0
+
 ## [1.9.0](https://github.com/cds-snc/gcds-components/compare/@gcds-core/components-vue-v1.8.0...@gcds-core/components-vue-v1.9.0) (2026-12-16)
 
 
