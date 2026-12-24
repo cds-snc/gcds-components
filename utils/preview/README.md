@@ -79,5 +79,6 @@ The general checklists are in [DEVELOPMENT.md](../../DEVELOPMENT.md). For the pr
 ## Things to know
 
 - **Links in the test apps:** the React and Vue test apps are built with a base path (`/react/`, `/vue/`), so their links must be relative. See [Links in the test apps](../../DEVELOPMENT.md#links-in-the-test-apps).
+- **CSS shortcuts:** pages link `@gcds-core/css-shortcuts@latest` on the CDN. The build replaces `@latest` with the version the test apps' `package.json` installs, so the whole preview matches the build. `code-display` comes from jsDelivr at any 1.x version.
 - **Angular test app:** the preview builds it with the development configuration. The production bundle size limits (1 MB) fail because the app bundles every component.
 - **React test app:** `vite.config.ts` dedupes `react` and `react-dom`. Without that, the linked `@gcds-core/components-react` package brings its own copy of React and the production build crashes.

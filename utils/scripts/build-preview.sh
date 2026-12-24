@@ -55,6 +55,17 @@ for markup in "$ROOT"/packages/web/src/components/*/*.code-builder.html; do
   cp "$markup" "$OUT/code-builder/markup/$(basename "$markup" .code-builder.html).html"
 done
 
+# --- CSS shortcuts ---------------------------------------------------------------
+# Pages link @gcds-core/css-shortcuts@latest on the CDN. Pin them to the version
+# the test apps' package.json installs (from the React app's `npm ci` above),
+# so the whole preview uses the same version as the build.
+css_shortcuts_version="$(node -p "require('$ROOT/packages/react/tests/app/node_modules/@gcds-core/css-shortcuts/package.json').version")"
+for page in "$OUT"/*.html "$OUT/code-builder/index.html"; do
+  # -i.bak works with both macOS and GNU sed; remove the backup right after.
+  sed -i.bak "s#css-shortcuts@latest/#css-shortcuts@$css_shortcuts_version/#g" "$page"
+  rm "$page.bak"
+done
+
 # --- Landing page ---------------------------------------------------------------
 test_pages=""
 while IFS= read -r page; do
