@@ -153,6 +153,11 @@
         }
       }
     }
+
+    /* Striped rows: alternate the background of body rows */
+    &.gcds-table--striped table tbody tr:nth-child(even) {
+      background-color: var(--gcds-bg-light);
+    }
   }
 }
 

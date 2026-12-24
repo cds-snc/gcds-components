@@ -26,6 +26,7 @@ export interface GcdsTableProps extends React.HTMLAttributes<HTMLElement> {
   paginationSize?: number;
   paginationSizeOptions?: number[];
   sort?: boolean;
+  striped?: boolean;
   captionSlot?: React.ReactNode;
   children?: React.ReactNode;
 }
@@ -60,6 +61,7 @@ export function GcdsTableWithSlots({
   paginationSize = 10,
   paginationSizeOptions = [10, 25, 50, 0],
   sort = false,
+  striped = false,
   children,
   ...rest
 }: GcdsTableProps) {
@@ -104,6 +106,7 @@ export function GcdsTableWithSlots({
       paginationSize={paginationSize}
       paginationSizeOptions={paginationSizeOptions}
       sort={sort}
+      striped={striped}
     >
       {children}
       {columnSlots}

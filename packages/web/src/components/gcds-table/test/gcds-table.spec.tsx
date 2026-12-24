@@ -932,4 +932,37 @@ describe('gcds-table', () => {
         />
       </span>`);
   });
+
+  describe('striped', () => {
+    const isStriped = (page: any) =>
+      page.root?.shadowRoot
+        ?.querySelector('section')
+        ?.classList.contains('gcds-table--striped');
+
+    it('does not add the striped class by default', async () => {
+      const page = await setup();
+      expect(isStriped(page)).toBe(false);
+    });
+
+    it('adds the striped class when striped is set', async () => {
+      const page = await setup('<gcds-table striped></gcds-table>');
+      expect(isStriped(page)).toBe(true);
+    });
+
+    it('treats striped="false" as off', async () => {
+      const page = await setup('<gcds-table striped="false"></gcds-table>');
+      expect(isStriped(page)).toBe(false);
+    });
+
+    it('toggles the striped class when the prop changes', async () => {
+      const page = await setup();
+      (page.root as any).striped = true;
+      await page.waitForChanges();
+      expect(isStriped(page)).toBe(true);
+
+      (page.root as any).striped = false;
+      await page.waitForChanges();
+      expect(isStriped(page)).toBe(false);
+    });
+  });
 });

@@ -1441,6 +1441,11 @@ export namespace Components {
           * @default false
          */
         "sort": boolean;
+        /**
+          * Alternate the background colour of body rows to help follow a row across.
+          * @default false
+         */
+        "striped": boolean;
     }
     /**
      * A tag is a static label used to categorize, identify, or describe content.
@@ -4161,6 +4166,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "sort"?: boolean;
+        /**
+          * Alternate the background colour of body rows to help follow a row across.
+          * @default false
+         */
+        "striped"?: boolean;
     }
     /**
      * A tag is a static label used to categorize, identify, or describe content.
@@ -4721,6 +4731,7 @@ declare namespace LocalJSX {
         "paginationSizeOptions": string | number[];
         "filter": boolean;
         "filterValue": string;
+        "striped": boolean;
     }
     interface GcdsTagAttributes {
         "color": | 'blue'

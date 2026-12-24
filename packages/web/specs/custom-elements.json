@@ -7285,6 +7285,15 @@
               },
               "default": "false",
               "fieldName": "sort"
+            },
+            {
+              "name": "striped",
+              "description": "Alternate the background colour of body rows to help follow a row across.",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "striped"
             }
           ],
           "members": [
@@ -7386,6 +7395,17 @@
               "default": "false",
               "readonly": true,
               "attribute": "sort"
+            },
+            {
+              "kind": "field",
+              "name": "striped",
+              "description": "Alternate the background colour of body rows to help follow a row across.",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "readonly": true,
+              "attribute": "striped"
             },
             {
               "kind": "method",
