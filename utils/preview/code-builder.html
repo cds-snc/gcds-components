@@ -84,10 +84,13 @@
     </gcds-container>
 
     <script type="module">
-      const params = new URLSearchParams(location.search);
-      const tag = params.get('component') || 'gcds-button';
-
       const { components } = await (await fetch('/code-builder/components.json')).json();
+
+      // The ?component= value is user input: only use it to look up a component.
+      // From here on, `tag` comes from components.json, never from the URL.
+      const requested = new URLSearchParams(location.search).get('component') || 'gcds-button';
+      const component = components.find(c => c.tag === requested);
+      const tag = component?.tag;
 
       // gcds-breadcrumbs-item -> "Breadcrumbs item"
       const displayName = t => {
@@ -109,11 +112,17 @@
           .join('');
       document.getElementById('nav').appendChild(sideNav);
 
-      const component = components.find(c => c.tag === tag);
       const builder = document.getElementById('builder');
 
       if (!component) {
-        builder.innerHTML = `<gcds-notice notice-role="danger" notice-title-tag="h2" notice-title="Unknown component"><gcds-text>No component named ${tag}.</gcds-text></gcds-notice>`;
+        const notice = document.createElement('gcds-notice');
+        notice.setAttribute('notice-role', 'danger');
+        notice.setAttribute('notice-title-tag', 'h2');
+        notice.setAttribute('notice-title', 'Unknown component');
+        const message = document.createElement('gcds-text');
+        message.textContent = `No component named ${requested}.`;
+        notice.appendChild(message);
+        builder.appendChild(notice);
       } else {
         const unquote = value => (value ?? '').replace(/^'(.*)'$/, '$1');
 
@@ -145,6 +154,8 @@
         }));
 
         const markupResponse = await fetch(`/code-builder/markup/${tag}.html`);
+        // The markup is our own file (packages/web/src/components/<tag>/<tag>.code-builder.html),
+        // so it's inserted as HTML. Sanitizing it would strip the gcds-* elements.
         const markup = markupResponse.ok ? await markupResponse.text() : `<${tag}></${tag}>`;
 
         // Set the data before the element is added, so it's there when the component loads.
@@ -158,7 +169,9 @@
         builder.appendChild(display);
 
         document.getElementById('title').textContent = displayName(tag);
-        document.getElementById('tag-name').innerHTML = `<code>&lt;${tag}&gt;</code>`;
+        const code = document.createElement('code');
+        code.textContent = `<${tag}>`;
+        document.getElementById('tag-name').replaceChildren(code);
         document.title = `${displayName(tag)} - Code builder - GCDS Components PR preview`;
       }
     </script>
