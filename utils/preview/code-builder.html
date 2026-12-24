@@ -1,0 +1,179 @@
+<!doctype html>
+<!--
+  Code builder for PR previews, served at /code-builder/?component=<tag>.
+  A side nav links to every component in components.json.
+
+  - Attribute, slot and event data comes from packages/web/specs/components.json,
+    which `npm run build` regenerates, so it always matches the PR.
+  - The starting markup for each component comes from
+    packages/web/src/components/<tag>/<tag>.code-builder.html. It must have the
+    component itself as its only root element: gcds-ext-code-display applies the
+    controls to its first child.
+
+  build-preview.sh copies this page, components.json and the markup files
+  (as code-builder/markup/<tag>.html) into preview-dist/code-builder/.
+  See utils/preview/README.md.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Code builder - GCDS Components PR preview</title>
+    <!-- build-preview.sh replaces @latest with the version the test apps install -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.design-system.canada.ca/@gcds-core/css-shortcuts@latest/dist/gcds-css-shortcuts.min.css"
+    />
+    <link rel="stylesheet" href="/build/gcds.css" />
+    <script type="module" src="/build/gcds.esm.js"></script>
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/@gcds-extensions/code-display@1/dist/gcds-ext-code-display/gcds-ext-code-display.esm.js"
+    ></script>
+    <style>
+      body {
+        font-family: var(--gcds-font-families-body), sans-serif;
+        margin: 0;
+      }
+
+      /* Small header with only the signature, styled like the signature row
+         of gcds-header (which also needs a language toggle and skip link). */
+      .site-header {
+        border-block-end: var(--gcds-header-brand-border-width) solid
+          var(--gcds-header-brand-border-color);
+      }
+
+      /* Side nav on the left, builder on the right. Stacks on small screens,
+         where gcds-side-nav turns into a menu button. */
+      .layout {
+        display: grid;
+        /* minmax(0, ...) so wide builder content can't stretch the page */
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--gcds-spacing-400);
+      }
+
+      @media (min-width: 64em) {
+        .layout {
+          grid-template-columns: 18rem minmax(0, 1fr);
+          gap: var(--gcds-spacing-600);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <gcds-container layout="full" padding="400">
+        <gcds-signature></gcds-signature>
+      </gcds-container>
+    </header>
+
+    <gcds-container layout="full" padding="400">
+      <gcds-breadcrumbs hide-canada-link>
+        <gcds-breadcrumbs-item href="/">PR preview</gcds-breadcrumbs-item>
+      </gcds-breadcrumbs>
+
+      <div class="layout">
+        <div id="nav"></div>
+
+        <main>
+          <gcds-heading tag="h1" id="title" margin-top="0">Code builder</gcds-heading>
+          <gcds-text id="tag-name"></gcds-text>
+          <div id="builder"></div>
+        </main>
+      </div>
+    </gcds-container>
+
+    <script type="module">
+      const { components } = await (await fetch('/code-builder/components.json')).json();
+
+      // The ?component= value is user input: only use it to look up a component.
+      // From here on, `tag` comes from components.json, never from the URL.
+      const requested = new URLSearchParams(location.search).get('component') || 'gcds-button';
+      const component = components.find(c => c.tag === requested);
+      const tag = component?.tag;
+
+      // gcds-breadcrumbs-item -> "Breadcrumbs item"
+      const displayName = t => {
+        const words = t.replace(/^gcds-/, '').replace(/-/g, ' ');
+        return words.charAt(0).toUpperCase() + words.slice(1);
+      };
+
+      // Side nav with a link to every component. It's built in full before it's
+      // added to the page, so gcds-side-nav sees all its links when it loads.
+      const sideNav = document.createElement('gcds-side-nav');
+      sideNav.setAttribute('label', 'Components');
+      sideNav.innerHTML =
+        '<gcds-nav-link slot="home" href="/">PR preview</gcds-nav-link>' +
+        components
+          .map(
+            c =>
+              `<gcds-nav-link href="?component=${c.tag}"${c.tag === tag ? ' current' : ''}>${displayName(c.tag)}</gcds-nav-link>`,
+          )
+          .join('');
+      document.getElementById('nav').appendChild(sideNav);
+
+      const builder = document.getElementById('builder');
+
+      if (!component) {
+        const notice = document.createElement('gcds-notice');
+        notice.setAttribute('notice-role', 'danger');
+        notice.setAttribute('notice-title-tag', 'h2');
+        notice.setAttribute('notice-title', 'Unknown component');
+        const message = document.createElement('gcds-text');
+        message.textContent = `No component named ${requested}.`;
+        notice.appendChild(message);
+        builder.appendChild(notice);
+      } else {
+        const unquote = value => (value ?? '').replace(/^'(.*)'$/, '$1');
+
+        // components.json props -> the format gcds-ext-code-display expects.
+        // Props without an attribute (set from JavaScript only) are left out.
+        const attrs = component.props
+          .filter(p => p.attr)
+          .map(p => {
+            const options = p.values.length && p.values.every(v => v.value !== undefined)
+              ? p.values.map(v => String(v.value))
+              : p.type === 'boolean'
+                ? ['true', 'false']
+                : null;
+            return {
+              name: p.attr,
+              control: options ? 'select' : 'text',
+              ...(options && { options }),
+              type: p.type,
+              ...(p.default !== undefined && { defaultValue: unquote(p.default) }),
+              ...(p.required && { required: true }),
+            };
+          });
+
+        const slots = component.slots.map(s => ({ name: s.name, description: s.docs }));
+        const events = component.events.map(e => ({
+          name: e.event,
+          description: e.docs,
+          details: e.detail,
+        }));
+
+        const markupResponse = await fetch(`/code-builder/markup/${tag}.html`);
+        // The markup is our own file (packages/web/src/components/<tag>/<tag>.code-builder.html),
+        // so it's inserted as HTML. Sanitizing it would strip the gcds-* elements.
+        const markup = markupResponse.ok ? await markupResponse.text() : `<${tag}></${tag}>`;
+
+        // Set the data before the element is added, so it's there when the component loads.
+        const display = document.createElement('gcds-ext-code-display');
+        display.setAttribute('accessibility', '');
+        display.setAttribute('gcds-path', '/build/');
+        display.attrs = attrs;
+        if (slots.length) display.slots = slots;
+        if (events.length) display.events = events;
+        display.innerHTML = markup;
+        builder.appendChild(display);
+
+        document.getElementById('title').textContent = displayName(tag);
+        const code = document.createElement('code');
+        code.textContent = `<${tag}>`;
+        document.getElementById('tag-name').replaceChildren(code);
+        document.title = `${displayName(tag)} - Code builder - GCDS Components PR preview`;
+      }
+    </script>
+  </body>
+</html>

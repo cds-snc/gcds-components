@@ -18,7 +18,7 @@ const FileUploader = () => {
   return (
     <>
       <GcdsBreadcrumbs hideCanadaLink>
-        <GcdsBreadcrumbsItem href="/">
+        <GcdsBreadcrumbsItem href="./">
           Home
         </GcdsBreadcrumbsItem>
       </GcdsBreadcrumbs>

@@ -1,0 +1,10 @@
+{
+  "cleanUrls": false,
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/code-builder", "destination": "/code-builder/index.html" },
+    { "source": "/react/**", "destination": "/react/index.html" },
+    { "source": "/vue/**", "destination": "/vue/index.html" },
+    { "source": "/angular/**", "destination": "/angular/index.html" }
+  ]
+}
