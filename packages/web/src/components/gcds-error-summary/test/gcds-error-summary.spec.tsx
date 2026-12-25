@@ -109,4 +109,33 @@ describe('gcds-error-summary', () => {
       </gcds-error-summary>
     `);
   });
+
+  it('focuses an input that is inside a shadow root', async () => {
+    const page = await newSpecPage({
+      components: [GcdsErrorSummary],
+      html: `<gcds-error-summary></gcds-error-summary><form><div></div></form>`,
+    });
+    const host = page.body.querySelector('div');
+    const shadow = host.attachShadow({ mode: 'open' });
+    shadow.innerHTML = `<label for="name">Name</label><input id="name" />`;
+
+    const input = shadow.querySelector('input') as any;
+    const label = shadow.querySelector('label') as any;
+    input.focus = jest.fn();
+    label.scrollIntoView = jest.fn();
+
+    page.rootInstance.focusElement('#name');
+
+    expect(label.scrollIntoView).toHaveBeenCalled();
+    expect(input.focus).toHaveBeenCalled();
+  });
+
+  it('does not throw when the linked element does not exist', async () => {
+    const page = await newSpecPage({
+      components: [GcdsErrorSummary],
+      html: `<gcds-error-summary></gcds-error-summary>`,
+    });
+
+    expect(() => page.rootInstance.focusElement('#missing')).not.toThrow();
+  });
 });
