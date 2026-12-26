@@ -35,7 +35,7 @@ test.describe('gcds-breadcrumbs a11y tests', () => {
       .evaluate(el => ((el as HTMLElement).innerText = 'Colour contrast'));
 
     const results = await new AxeBuilder({ page })
-      .withRules(['color-contrast'])
+      .withRules(['color-contrast-enhanced'])
       .analyze();
     expect(results.violations).toHaveLength(0);
   });
