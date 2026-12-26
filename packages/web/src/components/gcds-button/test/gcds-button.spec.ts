@@ -261,7 +261,7 @@ describe('gcds-button', () => {
     expect(root).toEqualHtml(`
       <gcds-button button-role="primary" disabled>
         <mock:shadow-root shadowrootdelegatesfocus>
-          <button ariadisabled="" class="gcds-button button--role-primary button--regular" part="button" type="button">
+          <button aria-disabled="true" class="gcds-button button--role-primary button--regular" part="button" type="button">
             <slot></slot>
           </button>
         </mock:shadow-root>
@@ -278,7 +278,7 @@ describe('gcds-button', () => {
     expect(root).toEqualHtml(`
       <gcds-button button-role="start" disabled>
         <mock:shadow-root shadowrootdelegatesfocus>
-          <button ariadisabled="" class="gcds-button button--role-start button--regular" part="button" type="button">
+          <button aria-disabled="true" class="gcds-button button--role-start button--regular" part="button" type="button">
             <slot></slot>
           </button>
         </mock:shadow-root>
@@ -295,7 +295,7 @@ describe('gcds-button', () => {
     expect(root).toEqualHtml(`
       <gcds-button button-role="secondary" disabled>
         <mock:shadow-root shadowrootdelegatesfocus>
-          <button ariadisabled="" class="gcds-button button--role-secondary button--regular" part="button" type="button">
+          <button aria-disabled="true" class="gcds-button button--role-secondary button--regular" part="button" type="button">
             <slot></slot>
           </button>
         </mock:shadow-root>
@@ -312,7 +312,7 @@ describe('gcds-button', () => {
     expect(root).toEqualHtml(`
       <gcds-button button-role="danger" disabled>
         <mock:shadow-root shadowrootdelegatesfocus>
-          <button ariadisabled="" class="gcds-button button--role-danger button--regular" part="button" type="button">
+          <button aria-disabled="true" class="gcds-button button--role-danger button--regular" part="button" type="button">
             <slot></slot>
           </button>
         </mock:shadow-root>

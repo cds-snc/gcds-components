@@ -9,7 +9,7 @@ import {
   EventEmitter,
   Watch,
 } from '@stencil/core';
-import { assignLanguage, observerConfig, logError, handleErrors } from '../../utils/utils';
+import { assignLanguage, logError, handleErrors } from '../../utils/utils';
 import i18n from './i18n/i18n';
 
 /**
@@ -99,6 +99,10 @@ export class GcdsCard {
    * Language of rendered component
    */
   @State() lang: string;
+  @Watch('lang')
+  onLangChange(newValue: string) {
+    this.lang = newValue.toLowerCase().startsWith('fr') ? 'fr' : 'en';
+  }
 
   /**
    * State to track validation on properties
@@ -124,18 +128,6 @@ export class GcdsCard {
    * Emitted when the card has been clicked. Contains the href in the event detail.
    */
   @Event() gcdsClick!: EventEmitter<string>;
-
-  /*
-   * Observe lang attribute change
-   */
-  updateLang() {
-    const observer = new MutationObserver(mutations => {
-      if (mutations[0].oldValue != this.el.lang) {
-        this.lang = this.el.lang;
-      }
-    });
-    observer.observe(this.el, observerConfig);
-  }
 
   /*
    * Validate required properties
@@ -230,8 +222,6 @@ export class GcdsCard {
   async componentWillLoad() {
     // Define lang attribute
     this.lang = assignLanguage(this.el);
-
-    this.updateLang();
 
     this.validateBadge();
 

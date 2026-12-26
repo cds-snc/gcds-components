@@ -20,6 +20,7 @@ A tag is a static label used to categorize, identify, or describe content.
 
 | Slot        | Description                                                                                                                  |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------- |
+|             | The default slot                                                                                                             |
 | `"default"` | Slot for the tag text. Text longer than 20 characters is truncated with an ellipsis and the full text is shown in a tooltip. |
 
 
