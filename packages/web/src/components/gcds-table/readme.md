@@ -65,6 +65,7 @@ Type: `Promise<{ rowId: string; rowIndex: number; original: Record<string, unkno
 - [gcds-pagination](../gcds-pagination)
 - [gcds-radios](../gcds-radios)
 - [gcds-sr-only](../gcds-sr-only)
+- [gcds-dialog](../gcds-dialog)
 - [gcds-input](../gcds-input)
 
 ### Graph
@@ -78,6 +79,7 @@ graph TD;
   gcds-table --> gcds-pagination
   gcds-table --> gcds-radios
   gcds-table --> gcds-sr-only
+  gcds-table --> gcds-dialog
   gcds-table --> gcds-input
   gcds-select --> gcds-label
   gcds-select --> gcds-hint
@@ -91,6 +93,8 @@ graph TD;
   gcds-radios --> gcds-hint
   gcds-radios --> gcds-error-message
   gcds-radios --> gcds-label
+  gcds-dialog --> gcds-heading
+  gcds-dialog --> gcds-icon
   gcds-input --> gcds-label
   gcds-input --> gcds-hint
   gcds-input --> gcds-error-message

@@ -1052,4 +1052,103 @@ describe('gcds-table', () => {
       expect(isStriped(page)).toBe(false);
     });
   });
+
+  it('renders gcds-dialog with filter and sort', async () => {
+    const page = await setup();
+    const el = page.root as HTMLGcdsTableElement;
+
+    el.sort = true;
+    el.filter = true;
+
+    el.columns = baseColumns as any;
+    el.data = baseData as any;
+    await page.waitForChanges();
+
+    expect(
+      page.root?.shadowRoot?.querySelector('gcds-dialog'),
+    ).toEqualHtml(`<gcds-dialog dialogtitle="Filter and sort" id="filterAndSort" layout="sheet" size="md">
+      <form class="gcds-table__modal-body" slot="body">
+        <div class="gcds-table__modal-content">
+          <gcds-input autofocus="" class="gcds-table__modal-filter" inputid="gcds-table-filter" label="Filter by keyword" name="filter" type="search" value=""></gcds-input>
+          <div class="gcds-table__modal-sort">
+            <gcds-heading margin-bottom="0" margin-top="0" tag="h3">
+              <div>
+                <gcds-icon aria-hidden="true" margin-right="100" name="sort" size="h6"></gcds-icon>
+                Sort
+              </div>
+            </gcds-heading>
+            <gcds-radios autofocus="" hide-legend="" legend="Sort" name="sort" value="null"></gcds-radios>
+          </div>
+        </div>
+      </form>
+      <gcds-button button-role="secondary" slot="footer">
+        Reset all
+      </gcds-button>
+      <gcds-button button-role="primary" slot="footer" type="submit">
+        Apply
+      </gcds-button>
+    </gcds-dialog>`);
+  });
+
+  it('renders gcds-dialog with sort', async () => {
+    const page = await setup();
+    const el = page.root as HTMLGcdsTableElement;
+
+    el.sort = true;
+
+    el.columns = baseColumns as any;
+    el.data = baseData as any;
+    await page.waitForChanges();
+
+    expect(
+      page.root?.shadowRoot?.querySelector('gcds-dialog'),
+    ).toEqualHtml(`<gcds-dialog dialogtitle="Sort" id="filterAndSort" layout="sheet" size="md">
+      <form class="gcds-table__modal-body" slot="body">
+        <div class="gcds-table__modal-content">
+          <div class="gcds-table__modal-sort">
+            <gcds-heading margin-bottom="0" margin-top="0" tag="h3">
+              <div>
+                <gcds-icon aria-hidden="true" margin-right="100" name="sort" size="h6"></gcds-icon>
+                Sort
+              </div>
+            </gcds-heading>
+            <gcds-radios autofocus="" hide-legend="" legend="Sort" name="sort" value="null"></gcds-radios>
+          </div>
+        </div>
+      </form>
+      <gcds-button button-role="secondary" slot="footer">
+        Reset all
+      </gcds-button>
+      <gcds-button button-role="primary" slot="footer" type="submit">
+        Apply
+      </gcds-button>
+    </gcds-dialog>`);
+  });
+
+  it('renders gcds-dialog with filter', async () => {
+    const page = await setup();
+    const el = page.root as HTMLGcdsTableElement;
+
+    el.filter = true;
+
+    el.columns = baseColumns as any;
+    el.data = baseData as any;
+    await page.waitForChanges();
+
+    expect(
+      page.root?.shadowRoot?.querySelector('gcds-dialog'),
+    ).toEqualHtml(`<gcds-dialog dialogtitle="Filter" id="filterAndSort" layout="sheet" size="md">
+      <form class="gcds-table__modal-body" slot="body">
+        <div class="gcds-table__modal-content">
+          <gcds-input autofocus="" class="gcds-table__modal-filter" inputid="gcds-table-filter" label="Filter by keyword" name="filter" type="search" value=""></gcds-input>
+        </div>
+      </form>
+      <gcds-button button-role="secondary" slot="footer">
+        Reset all
+      </gcds-button>
+      <gcds-button button-role="primary" slot="footer" type="submit">
+        Apply
+      </gcds-button>
+    </gcds-dialog>`);
+  });
 });
