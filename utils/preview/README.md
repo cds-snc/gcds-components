@@ -62,13 +62,29 @@ The code builder uses [`@gcds-extensions/code-display`](https://www.npmjs.com/pa
   - Everything else gets a text input.
   - Props that can only be set from JavaScript (no attribute) are left out.
 - **The side nav** lists every component in `components.json`.
-- **The starting markup** is the component's `<tag>.code-builder.html` file. It must have the component itself as its only root element, because the code builder applies the controls to its first child:
+- **The starting markup** is the component's `<tag>.code-builder.html` file. Its first top-level element must be the component itself: the builder applies controls to this element and includes it in the generated code.
 
   ```html
   <gcds-button>
     Button label
   </gcds-button>
   ```
+
+  Don't wrap the component in another element: attribute changes would apply to the wrapper, and slot edits could replace its contents.
+
+  Any later top-level elements are **preview actions**. They're shown above the builder, aren't controlled by it and aren't included in the generated code. Group related actions in a top-level `.code-builder-actions` container:
+
+  ```html
+  <gcds-dialog id="dialog-example" dialog-title="Delete this component?">
+    <gcds-text slot="body">This action cannot be undone.</gcds-text>
+  </gcds-dialog>
+
+  <div class="code-builder-actions">
+    <gcds-button data-gcds-open="dialog-example">Open dialog to preview</gcds-button>
+  </div>
+  ```
+
+  Elements nested inside the component remain part of the generated markup.
 
   If the file is missing, the builder starts from an empty `<gcds-new-thing></gcds-new-thing>`.
 

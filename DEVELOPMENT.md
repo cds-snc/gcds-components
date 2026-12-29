@@ -15,7 +15,7 @@ Write by hand:
    - `<tag>.visual.ts` and `<tag>.visual.html`: visual regression tests and their page.
    - Visual snapshots: run the **Update visual snapshots** workflow in GitHub Actions on your branch. Don't commit snapshots made on your own machine (see [Running the visual regression tests](CONTRIBUTING.md#running-the-visual-regression-tests)).
 3. **The dev page:** an example section in `packages/web/src/index.html`, the page `npm start` serves.
-4. **The code builder markup:** `packages/web/src/components/<tag>/<tag>.code-builder.html`, the starting markup for the component in the PR preview's code builder. It must have the component itself as its only root element. See [utils/preview/README.md](utils/preview/README.md#the-code-builder).
+4. **The code builder markup:** `packages/web/src/components/<tag>/<tag>.code-builder.html`, the starting markup for the component in the PR preview's code builder. The first top-level element must be the component itself so the controls target it. See [utils/preview/README.md](utils/preview/README.md#the-code-builder).
 5. **Form components only:** add the tag to `angularValueAccessorBindings` and `vueComponentModels` in `packages/web/src/utils/config/config.ts`. This makes Angular forms (`ngModel`) and Vue `v-model` work with it.
 6. **Framework test apps, if the component needs testing in React, Vue or Angular:** in each app in `packages/<framework>/tests/app`, add a page, a route, a link on the Home page and an e2e spec in `packages/<framework>/tests/e2e`. In the React and Vue apps, use relative links (`href="my-page"`, and `href="./"` back to Home), not links starting with `/` (see [Links in the test apps](#links-in-the-test-apps)).
 

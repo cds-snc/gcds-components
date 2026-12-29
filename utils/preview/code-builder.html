@@ -6,9 +6,11 @@
   - Attribute, slot and event data comes from packages/web/specs/components.json,
     which `npm run build` regenerates, so it always matches the PR.
   - The starting markup for each component comes from
-    packages/web/src/components/<tag>/<tag>.code-builder.html. It must have the
-    component itself as its only root element: gcds-ext-code-display applies the
-    controls to its first child.
+    packages/web/src/components/<tag>/<tag>.code-builder.html. The first
+    top-level element must be the component itself, because
+    gcds-ext-code-display targets it with its controls. Later top-level elements
+    are shown above the builder as preview actions and are not part of the
+    generated code. Group related actions in a top-level .code-builder-actions.
 
   build-preview.sh copies this page, components.json and the markup files
   (as code-builder/markup/<tag>.html) into preview-dist/code-builder/.
@@ -50,6 +52,17 @@
         /* minmax(0, ...) so wide builder content can't stretch the page */
         grid-template-columns: minmax(0, 1fr);
         gap: var(--gcds-spacing-400);
+      }
+
+      .preview-actions,
+      .code-builder-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--gcds-spacing-200);
+      }
+
+      .preview-actions {
+        margin-block-end: var(--gcds-spacing-300);
       }
 
       @media (min-width: 64em) {
@@ -165,7 +178,19 @@
         display.attrs = attrs;
         if (slots.length) display.slots = slots;
         if (events.length) display.events = events;
-        display.innerHTML = markup;
+        // The first element is the builder's root; later elements are preview actions.
+        const parsed = document.createElement('template');
+        parsed.innerHTML = markup;
+        const [componentMarkup, ...actions] = parsed.content.children;
+
+        if (actions.length) {
+          const actionsBar = document.createElement('div');
+          actionsBar.className = 'preview-actions';
+          actionsBar.append(...actions);
+          builder.appendChild(actionsBar);
+        }
+
+        display.appendChild(componentMarkup);
         builder.appendChild(display);
 
         document.getElementById('title').textContent = displayName(tag);
