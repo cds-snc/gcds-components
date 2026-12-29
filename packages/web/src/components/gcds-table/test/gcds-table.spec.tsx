@@ -933,6 +933,93 @@ describe('gcds-table', () => {
       </span>`);
   });
 
+  it('renders slotted elements with nested data-bind-* attributes', async () => {
+    const page = await setup();
+    const el = page.root as HTMLGcdsTableElement;
+
+    // Extend base columns
+    const extendedColumns = [
+      ...baseColumns,
+      {
+        field: 'actions',
+        header: 'Actions',
+        slotted: true,
+      },
+    ];
+
+    // Create template element with data-bind attributes that reference row data fields
+    const templateElement = document.createElement('template');
+    templateElement.setAttribute('slot', 'cell:actions');
+
+    const updateLink = document.createElement('gcds-link');
+    updateLink.setAttribute(
+      'data-bind-template-href',
+      '/update/{number}'
+    );
+    const linkLabel = document.createElement('span');
+    linkLabel.setAttribute(
+      'data-bind-template',
+      'Update {name}'
+    );
+    updateLink.appendChild(linkLabel);
+
+    const deleteBtn = document.createElement('gcds-button');
+    deleteBtn.setAttribute('button-role', 'danger');
+    deleteBtn.setAttribute('size', 'small');
+    deleteBtn.setAttribute(
+      'data-bind-template',
+      'Delete {name}'
+    );
+    templateElement.content.appendChild(updateLink);
+    templateElement.content.appendChild(deleteBtn);
+
+    el.appendChild(templateElement);
+
+    el.columns = extendedColumns as any;
+    el.data = baseData as any;
+    await page.waitForChanges();
+
+    const headers = page.root?.shadowRoot?.querySelectorAll('thead th') || [];
+    const rows = page.root?.shadowRoot?.querySelectorAll('tbody tr') || [];
+
+    expect(headers).toHaveLength(6);
+    expect(rows).toHaveLength(3);
+    expect(rows[0]?.querySelectorAll('td')[5])
+      .toEqualHtml(`<td class="gcds-table__td" data-cell="actions-0" data-column="Actions">
+        <slot name="cell-0-actions"></slot>
+      </td>`);
+    expect(rows[1]?.querySelectorAll('td')[5])
+      .toEqualHtml(`<td class="gcds-table__td" data-cell="actions-1" data-column="Actions">
+        <slot name="cell-1-actions"></slot>
+      </td>`);
+    expect(rows[2]?.querySelectorAll('td')[5])
+      .toEqualHtml(`<td class="gcds-table__td" data-cell="actions-2" data-column="Actions">
+        <slot name="cell-2-actions"></slot>
+      </td>`);
+
+    expect(page.root?.querySelector('span[slot=cell-0-actions]'))
+      .toEqualHtml(`<span slot="cell-0-actions">
+        <gcds-link data-bind-template-href="/update/{number}" href="/update/7">
+          <span data-bind-template="Update {name}">Update Squirtle</span>
+        </gcds-link>
+        <gcds-button button-role="danger" size="small" data-bind-template="Delete {name}">Delete Squirtle</gcds-button>
+      </span>`);
+    expect(page.root?.querySelector('span[slot=cell-1-actions]'))
+      .toEqualHtml(`<span slot="cell-1-actions">
+        <gcds-link data-bind-template-href="/update/{number}" href="/update/8">
+          <span data-bind-template="Update {name}">Update Wartortle</span>
+        </gcds-link>
+        <gcds-button button-role="danger" size="small" data-bind-template="Delete {name}">Delete Wartortle</gcds-button>
+      </span>`);
+    expect(page.root?.querySelector('span[slot=cell-2-actions]'))
+      .toEqualHtml(`<span slot="cell-2-actions">
+        <gcds-link data-bind-template-href="/update/{number}" href="/update/9">
+          <span data-bind-template="Update {name}">Update Blastoise</span>
+        </gcds-link>
+        <gcds-button button-role="danger" size="small" data-bind-template="Delete {name}">Delete Blastoise</gcds-button>
+      </span>`);
+  });
+
   describe('striped', () => {
     const isStriped = (page: any) =>
       page.root?.shadowRoot

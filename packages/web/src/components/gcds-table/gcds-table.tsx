@@ -18,6 +18,7 @@ import {
   type ColumnFiltersState,
   type PaginationState,
   type TableOptionsResolved,
+  type Row,
 } from '@tanstack/table-core';
 
 import { assignLanguage } from '../../utils/utils';
@@ -120,6 +121,12 @@ export class GcdsTable {
   private table: Table<Record<string, unknown>> | null = null;
 
   private lastEmittedRowIds: string = '';
+
+  // Template-authored elements of each slot wrapper, captured before child components render
+  private slotTargets = new WeakMap<
+    Element,
+    { el: HTMLElement; hasOwnValue: boolean }[]
+  >();
 
   // Flags to help stop multiple rendering on first load
   private isInitializing = true;
@@ -337,6 +344,62 @@ export class GcdsTable {
   }
 
   /*
+   * Get every template-authored element in a slot. The list is captured once, so
+   * elements later rendered by child components are never treated as targets.
+   */
+  private getSlotTargets(slot: Element) {
+    let targets = this.slotTargets.get(slot);
+    if (!targets) {
+      targets = Array.from(slot.querySelectorAll<HTMLElement>('*')).map(el => ({
+        el,
+        // Elements whose value should not be replaced with the cell value
+        hasOwnValue: el.matches(
+          '[value], [data-bind-value], [data-bind-template-value], option, li, progress, meter',
+        ),
+      }));
+      this.slotTargets.set(slot, targets);
+    }
+    return targets;
+  }
+
+  /*
+   * Assign row context and apply bindings to all elements in a slot
+   */
+  private bindSlot(
+    slot: Element,
+    row: Row<Record<string, unknown>>,
+    column: TableColumn,
+  ): void {
+    this.getSlotTargets(slot).forEach(({ el, hasOwnValue }) => {
+      (el as any).row = row.original;
+      (el as any).column = column;
+      (el as any).rowIndex = row.index;
+      if (!hasOwnValue) {
+        (el as any).value = row.getValue(column.field);
+      }
+      this.applyBindings(el, row.original);
+    });
+  }
+
+  /*
+   * Clone a column's template into a new slotted element for the given row
+   */
+  private createSlottedElement(
+    row: Row<Record<string, unknown>>,
+    column: TableColumn,
+  ): void {
+    const template = this.getTemplate(column.field);
+    if (!template) return;
+
+    const wrapper = document.createElement('span');
+    wrapper.setAttribute('slot', this.getManagedSlotName(row.id, column.field));
+    wrapper.appendChild(template.content.cloneNode(true));
+
+    this.bindSlot(wrapper, row, column);
+    this.el.appendChild(wrapper);
+  }
+
+  /*
    * Clone elements from templates to use in slots
    */
   private createSlottedElements() {
@@ -346,27 +409,7 @@ export class GcdsTable {
     const rows = this.table?.getCoreRowModel().rows ?? [];
 
     rows.forEach(row => {
-      slottedColumns.forEach(column => {
-        const slotName = this.getManagedSlotName(row.id, column.field);
-        const template = this.getTemplate(column.field);
-        if (!template) return;
-
-        const clone = template.content.cloneNode(true) as DocumentFragment;
-        const wrapper = document.createElement('span');
-        wrapper.setAttribute('slot', slotName);
-        wrapper.appendChild(clone);
-
-        const child = wrapper.querySelector('*') as HTMLElement | null;
-        if (child) {
-          this.applyBindings(child, row.original);
-          (child as any).row = row.original;
-          (child as any).column = column;
-          (child as any).rowIndex = row.index;
-          (child as any).value = row.getValue(column.field);
-        }
-
-        this.el.appendChild(wrapper);
-      });
+      slottedColumns.forEach(column => this.createSlottedElement(row, column));
     });
   }
 
@@ -392,36 +435,12 @@ export class GcdsTable {
 
         if (existing) {
           // Slot already in the DOM — just refresh its bindings.
-          const child = existing.querySelector('*') as HTMLElement | null;
-          if (child) {
-            this.applyBindings(child, row.original);
-            (child as any).row = row.original;
-            (child as any).column = column;
-            (child as any).rowIndex = row.index;
-            (child as any).value = row.getValue(column.field);
-          }
+          this.bindSlot(existing, row, column);
           // Mark as handled so it isn't removed below.
           existingMap.delete(slotName);
         } else {
           // New row/column combination — create from scratch.
-          const template = this.getTemplate(column.field);
-          if (!template) return;
-
-          const clone = template.content.cloneNode(true) as DocumentFragment;
-          const wrapper = document.createElement('span');
-          wrapper.setAttribute('slot', slotName);
-          wrapper.appendChild(clone);
-
-          const child = wrapper.querySelector('*') as HTMLElement | null;
-          if (child) {
-            this.applyBindings(child, row.original);
-            (child as any).row = row.original;
-            (child as any).column = column;
-            (child as any).rowIndex = row.index;
-            (child as any).value = row.getValue(column.field);
-          }
-
-          this.el.appendChild(wrapper);
+          this.createSlottedElement(row, column);
         }
       });
     });
