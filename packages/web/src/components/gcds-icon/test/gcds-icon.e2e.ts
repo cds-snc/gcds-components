@@ -28,7 +28,7 @@ test.describe('gcds-icon a11y tests', () => {
    */
   test('Colour contrast', async ({ page }) => {
     const results = await new AxeBuilder({ page })
-      .withRules(['color-contrast'])
+      .withRules(['color-contrast-enhanced'])
       .analyze();
     expect(results.violations).toHaveLength(0);
   });

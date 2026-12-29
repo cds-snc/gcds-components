@@ -158,7 +158,7 @@ test.describe('gcds-error-summary a11y tests', () => {
     await page.waitForChanges();
 
     const results = await new AxeBuilder({ page })
-      .withRules(['color-contrast'])
+      .withRules(['color-contrast-enhanced'])
       .analyze();
     expect(results.violations).toHaveLength(0);
   });

@@ -181,7 +181,7 @@ test.describe('gcds-tag a11y tests', () => {
         await expect(page.locator(selector).first()).toHaveClass('hydrated');
 
         const results = await new AxeBuilder({ page })
-          .withRules(['color-contrast'])
+          .withRules(['color-contrast-enhanced'])
           .include(selector)
           .analyze();
 
