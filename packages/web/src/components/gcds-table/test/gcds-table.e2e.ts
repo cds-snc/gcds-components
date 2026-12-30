@@ -94,7 +94,7 @@ test.describe('gcds-table', () => {
       );
       this.filterInput = element.locator('gcds-input input#gcds-table-filter');
       this.applyButton = element.locator(
-        '.gcds-table__modal-footer gcds-button button[type="submit"]',
+        'gcds-dialog gcds-button button[type="submit"]',
       );
       this.filterPill = element.locator(
         '.gcds-table__active-filter .gcds-table__pill',
@@ -515,7 +515,7 @@ test.describe('gcds-table', () => {
 
     await filterPage.setup({ filter: true, sort: false, pagination: false });
 
-    const filterModal = element.locator('dialog.gcds-table__modal');
+    const filterModal = element.locator('dialog');
 
     await expect(filterPage.filterButton).toBeVisible();
     await filterPage.openFilterModal();
@@ -557,7 +557,7 @@ test.describe('gcds-table', () => {
 
     // Verify modal is closed and focus returns to table after submission.
     await expect(
-      element.locator('dialog.gcds-table__modal'),
+      element.locator('dialog'),
     ).not.toHaveAttribute('open', '');
     await expect(element.locator('table')).toBeFocused();
   });

@@ -62,6 +62,10 @@ Type: `Promise<void>`
 
 ## Dependencies
 
+### Used by
+
+ - [gcds-table](../gcds-table)
+
 ### Depends on
 
 - [gcds-heading](../gcds-heading)
@@ -72,6 +76,7 @@ Type: `Promise<void>`
 graph TD;
   gcds-dialog --> gcds-heading
   gcds-dialog --> gcds-icon
+  gcds-table --> gcds-dialog
   style gcds-dialog fill:#26374a,stroke:#333,stroke-width:4px
 ```
 

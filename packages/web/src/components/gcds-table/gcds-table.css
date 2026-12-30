@@ -100,6 +100,7 @@
         th {
           border-block-end: var(--gcds-table-border-width) solid
             var(--gcds-table-cell-border-color);
+          vertical-align: top;
         }
 
         td {
@@ -340,52 +341,8 @@
 
 @layer modal {
   :host .gcds-table .gcds-table__modal {
-    width: var(--gcds-table-modal-width);
-    max-width: var(--gcds-table-modal-max-width);
-    max-height: var(--gcds-table-modal-max-height-desktop);
-    min-height: var(--gcds-table-modal-min-height);
-    border: 0;
-    background: var(--gcds-table-modal-background);
-    border-radius: var(--gcds-table-modal-border-radius-desktop);
-    box-shadow: var(--gcds-table-modal-box-shadow);
-    padding: 0;
-    overflow-y: auto;
-    overflow-x: hidden;
-
-    &::backdrop {
-      background-color: var(--gcds-table-modal-backdrop-background);
-    }
-
-    @media only screen and (width < 48em) {
-      &:modal {
-        inset: unset;
-        position: fixed;
-        left: 0;
-        bottom: 0;
-        height: var(--gcds-table-modal-height-mobile);
-        max-height: var(--gcds-table-modal-height-mobile);
-        margin: 0;
-        border-radius: var(--gcds-table-modal-border-radius-mobile);
-      }
-    }
-
     gcds-button {
       --gcds-button-font-desktop: var(--gcds-button-font-mobile);
-    }
-
-    .gcds-table__modal-header {
-      position: sticky;
-      top: 0;
-      z-index: 2;
-      display: flex;
-      background-color: var(--gcds-table-modal-background);
-      align-items: center;
-      justify-content: space-between;
-      padding: var(--gcds-table-modal-spacing);
-      border-block-end: var(--gcds-table-modal-border);
-
-      --gcds-heading-h2-desktop: var(--gcds-table-modal-header-heading);
-      --gcds-heading-h2-mobile: var(--gcds-table-modal-header-heading);
     }
 
     .gcds-table__modal-body {
@@ -431,27 +388,16 @@
       }
     }
 
-    .gcds-table__modal-footer {
-      position: sticky;
-      bottom: 0;
-      z-index: 2;
-      display: flex;
-      gap: var(--gcds-table-modal-spacing);
-      padding: var(--gcds-table-modal-spacing);
-      background-color: var(--gcds-table-modal-background);
-      box-shadow: var(--gcds-table-modal-footer-box-shadow);
+    gcds-button[slot='footer'] {
+      flex: 1;
 
       @media only screen and (width < 48em) {
-        flex-direction: column;
+        width: var(--gcds-table-modal-footer-button-width);
       }
-
-      gcds-button {
-        flex: 1;
-
-        &::part(button) {
-          width: var(--gcds-table-modal-footer-button-width);
-          padding: var(--gcds-table-modal-footer-button-padding);
-        }
+      
+      &::part(button) {
+        width: var(--gcds-table-modal-footer-button-width);
+        padding: var(--gcds-table-modal-footer-button-padding);
       }
     }
   }

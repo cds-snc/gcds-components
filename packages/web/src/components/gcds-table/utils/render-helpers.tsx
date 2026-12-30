@@ -215,15 +215,13 @@ const getSortValue = (sort: SortingState) => {
 const renderFilterSortModal = element => {
   const { filter, filterValue, lang } = element;
   let justOpened = false;
+  let formElement: HTMLFormElement | null = null;
   return (
     <div class="gcds-table__filters">
       <gcds-button
         size="small"
         button-role="primary"
-        onClick={() => {
-          justOpened = true;
-          element.filterSortModal.showModal();
-        }}
+        data-gcds-open="filterAndSort"
       >
         <div>
           {element.filter && element.sortEnabled() ? (
@@ -254,38 +252,34 @@ const renderFilterSortModal = element => {
         </div>
       </gcds-button>
 
-      <dialog
+      <gcds-dialog
+        id="filterAndSort"
+        size="md"
+        layout="sheet"
         class="gcds-table__modal"
-        aria-modal="true"
-        aria-labelledby="gcds-table__modal-heading"
+        onGcdsOpen={() => {
+          justOpened = true;
+          setTimeout(() => {
+            justOpened = false;
+          }, 100);
+        }}
+        dialogTitle={element.filter && element.sortEnabled()
+            ? I18N[lang].filterAndSort
+            : element.filter
+              ? I18N[lang].filter
+              : I18N[lang].sort}
         ref={el => (element.filterSortModal = el)}
+        onGcdsCancel={() => {
+          if (element.filter) {
+            element.filterInput.value = element.filterValue;
+          }
+          if (element.sortEnabled()) {
+            element.sortRadios.value = getSortValue(element.sorting);
+          }
+        }}
       >
-        <div class="gcds-table__modal-header">
-          <gcds-heading
-            tag="h2"
-            id="gcds-table__modal-heading"
-            marginTop="0"
-            marginBottom="0"
-          >
-            {I18N[lang].filterAndSort}
-          </gcds-heading>
-          <gcds-button
-            button-role="secondary"
-            onClick={() => {
-              element.filterSortModal.close();
-              if (element.filter) {
-                element.filterInput.value = element.initialFilter;
-              }
-              if (element.sortEnabled()) {
-                element.sortRadios.value = getSortValue(element.initialSorting);
-              }
-            }}
-          >
-            {I18N[lang].modalClose}
-          </gcds-button>
-        </div>
-
         <form
+          slot="body"
           class="gcds-table__modal-body"
           onKeyUp={ev => {
             if (ev.key === 'Enter') {
@@ -328,9 +322,12 @@ const renderFilterSortModal = element => {
 
             updateTableOptions(element);
 
-            element.filterSortModal.close();
-            element.shadowElement?.focus();
+            element.filterSortModal.closeDialog();
+            setTimeout(() => {
+              element.shadowElement?.focus();
+            }, 0);
           }}
+          ref={el => (formElement = el)}
         >
           <div class="gcds-table__modal-content">
             {element.filter && (
@@ -348,29 +345,36 @@ const renderFilterSortModal = element => {
 
             {element.sortEnabled() && renderSortRadios(element)}
           </div>
-
-          <div class="gcds-table__modal-footer">
-            <gcds-button
-              button-role="secondary"
-              onClick={() => {
-                if (element.filter) {
-                  element.filterInput.value = element.initialFilter;
-                }
-                if (element.sortEnabled()) {
-                  element.sortRadios.value = getSortValue(
-                    element.initialSorting,
-                  );
-                }
-              }}
-            >
-              {I18N[lang].modalResetAllButton}
-            </gcds-button>
-            <gcds-button button-role="primary" type="submit">
-              {I18N[lang].modalApplyButton}
-            </gcds-button>
-          </div>
         </form>
-      </dialog>
+        <gcds-button
+          slot="footer"
+          button-role="secondary"
+          onClick={() => {
+            if (element.filter) {
+              element.filterInput.value = element.initialFilter;
+            }
+            if (element.sortEnabled()) {
+              element.sortRadios.value = getSortValue(
+                element.initialSorting,
+              );
+            }
+          }}
+        >
+          {I18N[lang].modalResetAllButton}
+        </gcds-button>
+        <gcds-button
+          button-role="primary"
+          type="submit"
+          slot="footer"
+          onClick={() => {
+            formElement?.dispatchEvent(
+              new Event('submit', { cancelable: true, bubbles: true }),
+            );
+          }}
+        >
+          {I18N[lang].modalApplyButton}
+        </gcds-button>
+      </gcds-dialog>
     </div>
   );
 };
