@@ -19,13 +19,13 @@ A top navigation is a horizontal list of page links.
 
 ## Methods
 
-### `getNavSize() => Promise<"desktop" | "mobile">`
+### `getNavSize() => Promise<"mobile" | "desktop">`
 
 
 
 #### Returns
 
-Type: `Promise<"desktop" | "mobile">`
+Type: `Promise<"mobile" | "desktop">`
 
 
 
@@ -67,6 +67,7 @@ Type: `Promise<void>`
 
 | Slot        | Description                                          |
 | ----------- | ---------------------------------------------------- |
+|             | The default slot                                     |
 | `"default"` | Slot for the navigation groups and navigation links. |
 | `"home"`    | Slot for the home link or site title.                |
 
