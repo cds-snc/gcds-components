@@ -256,6 +256,7 @@ const renderFilterSortModal = element => {
         id="filterAndSort"
         size="md"
         layout="sheet"
+        class="gcds-table__modal"
         onGcdsOpen={() => {
           justOpened = true;
           setTimeout(() => {
