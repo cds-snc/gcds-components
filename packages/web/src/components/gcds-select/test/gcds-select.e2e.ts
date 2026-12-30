@@ -16,6 +16,41 @@ test.describe('gcds-select', () => {
     await expect(element).toHaveClass('hydrated');
   });
 
+  test('renders shared options supplied during and after hydration', async ({
+    page,
+  }) => {
+    const ready = page.locator('gcds-select');
+    await expect(ready).toHaveClass('hydrated');
+
+    await ready.evaluate(host => {
+      const pending = document.createElement('gcds-select');
+      pending.selectId = 'pending';
+      pending.name = 'pending';
+      pending.label = 'Pending';
+
+      // Supply the data after the first render, while the label is loading.
+      const observer = new MutationObserver(() => {
+        observer.disconnect();
+        const items = ['Alpha', 'Beta'];
+        for (const select of [pending, host]) {
+          select.replaceChildren(...items.map(item => new Option(item, item)));
+        }
+      });
+      observer.observe(pending.shadowRoot!, { childList: true });
+      document.body.append(pending);
+    });
+
+    for (const id of ['pending', 'select-default']) {
+      const select = page.locator(`gcds-select[select-id="${id}"] select`);
+      await expect(select.locator('option:enabled')).toHaveText([
+        'Alpha',
+        'Beta',
+      ]);
+      await select.selectOption('Beta');
+      await expect(select).toHaveValue('Beta');
+    }
+  });
+
   /**
    * Validation
    */

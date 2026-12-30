@@ -443,6 +443,9 @@ export class GcdsSelect {
 
     this.inheritedAttributes = inheritAttributes(this.el, this.shadowElement);
 
+    // Options can arrive while child components are still loading.
+    this.observeOptions();
+
     if (this.el.children) {
       this.options = Array.from(this.el.children);
 
@@ -462,8 +465,6 @@ export class GcdsSelect {
   }
 
   async componentDidLoad() {
-    this.observeOptions();
-
     this.updateValidity();
 
     // Logic to enable autofocus
