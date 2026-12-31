@@ -305,7 +305,7 @@ test(`State remaining after router navigation`, async ({ page }) => {
   const gcdsHeadingText = await page.locator('gcds-heading');
   await expect(gcdsHeadingText).toHaveText('GCDS Vue test app');
 
-  await page.locator('a[href="/forms-state"]').click({ force: true });
+  await page.locator('a[href="forms-state"]').click({ force: true });
 
   await expect(page.locator('#input-name')).toHaveText('John Doe');
   await expect(page.locator('input[name="name"]')).toHaveValue('John Doe');

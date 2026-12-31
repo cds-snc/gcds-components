@@ -7,7 +7,7 @@ function handleChange(event) {
 
 <template>
   <gcds-breadcrumbs hide-canada-link>
-      <gcds-breadcrumbs-item href="/">
+      <gcds-breadcrumbs-item href="./">
         Home
       </gcds-breadcrumbs-item>
     </gcds-breadcrumbs>

@@ -78,7 +78,7 @@ const Forms = () => {
   return (
     <>
       <GcdsBreadcrumbs hideCanadaLink={true}>
-        <GcdsBreadcrumbsItem href="/"> Home </GcdsBreadcrumbsItem>
+        <GcdsBreadcrumbsItem href="./"> Home </GcdsBreadcrumbsItem>
       </GcdsBreadcrumbs>
 
       <GcdsHeading tag="h1"> Form components </GcdsHeading>
