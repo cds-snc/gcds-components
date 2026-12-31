@@ -13,6 +13,26 @@ import {
 import { assignLanguage, observerConfig } from '../../utils/utils';
 import i18n from './i18n/i18n';
 
+/*
+ * Find an element in the document or in any open shadow root below it
+ */
+function findElement(
+  selector: string,
+  root: Document | ShadowRoot = document,
+): HTMLElement | null {
+  const element = root.querySelector<HTMLElement>(selector);
+  if (element) return element;
+
+  for (const child of Array.from(root.querySelectorAll('*'))) {
+    if (child.shadowRoot) {
+      const found = findElement(selector, child.shadowRoot);
+      if (found) return found;
+    }
+  }
+
+  return null;
+}
+
 /**
  * An error summary is a list of user errors in a form.
  */
@@ -170,11 +190,16 @@ export class GcdsErrorSummary {
    * Focus element on error link click with label visible
    */
   focusElement(id) {
-    const element = document.querySelector(id);
+    const element = findElement(id);
+
+    if (!element) return;
 
     const target = `[for=${id.replace('#', '')}]`;
+    // The label is in the same shadow root as the input, if it is in one
+    const root =
+      element.closest('form') || (element.getRootNode() as ParentNode);
 
-    element.closest('form').querySelector(target)?.scrollIntoView();
+    root.querySelector(target)?.scrollIntoView();
     element.focus();
   }
 
